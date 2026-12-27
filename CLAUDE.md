@@ -7,7 +7,7 @@ crate for what the HAL doesn't cover (it re-exports it as `efm32_s1_hal::pac`).
 
 This file is for people and agents who use the crate or work on it.
 
-**Status:** under development, released only on GitHub, not on crates.io, and names still change.
+**Status:** under development, and names still change between versions.
 
 | Chip feature | Device | State |
 |---|---|---|
@@ -23,7 +23,7 @@ otherwise the build stops with a `compile_error!`:
 
 ```toml
 [dependencies]
-efm32-s1-pac = { path = "../efm32-s1-pac", default-features = false, features = ["efm32gg11", "rt"] }
+efm32-s1-pac = { version = "0.2", default-features = false, features = ["efm32gg11", "rt"] }
 ```
 
 A library should always use `default-features = false`, and forward its own chip features to the ones of the PAC. For the
@@ -175,9 +175,10 @@ and some errors (`erasing_op`), about generated code which is correct.
 
 ### Releases
 
-Releases are only on GitHub, as a tag `v<version>`: `publish = false` in `Cargo.toml` prevents publishing on crates.io by
-mistake. Cargo treats `0.2` and `0.3` as incompatible, so a breaking change needs a new minor version. Change the version in
-`Cargo.toml`, the `tag` in `README.md`, and the title in `CHANGELOG.md`.
+A release is a version on crates.io, and a tag `v<version>` on the same commit. Cargo treats `0.2` and `0.3` as
+incompatible, so a breaking change needs a new minor version. Change the version in `Cargo.toml`, the dependency lines in
+`README.md` and in this file, and the title in `CHANGELOG.md`. A version on crates.io can't be changed or deleted, so check
+`cargo publish --dry-run` first. The files for generating the code aren't part of the package (`exclude` in `Cargo.toml`).
 
 The tag `hal-pre-embassy` is the last commit which works with the HAL from before its Embassy style peripherals (`5e7d222`).
 

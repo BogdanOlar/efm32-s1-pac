@@ -7,10 +7,10 @@ description = "Peripheral access API for the Silicon Labs EFM32 Gecko Series 1 m
 keywords = ["pac", "arm", "cortex-m", "efm32", "chiptool"]
 categories = ["embedded", "hardware-support", "no-std"]
 readme = "README.md"
-license = "MIT/Apache-2.0"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/BogdanOlar/efm32-s1-pac"
-# Releases are only on GitHub for now
-publish = false
+# Only needed for generating the code
+exclude = ["/svd/*.svd", "/svd/*.yaml", "/svd/*.py", "/CMSIS-SVD.xsd", "/update.sh"]
 
 [dependencies]
 cortex-m = "0.7.9"

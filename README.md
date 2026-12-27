@@ -1,9 +1,12 @@
 # EFM32 Gecko Series 1 Peripheral Access Crate (PAC)
 
+[![crates.io](https://img.shields.io/crates/v/efm32-s1-pac.svg)](https://crates.io/crates/efm32-s1-pac)
+[![docs.rs](https://docs.rs/efm32-s1-pac/badge.svg)](https://docs.rs/efm32-s1-pac)
+
 Low-level register mappings for the Series 1 of the Silicon Labs EFM32 Gecko microcontrollers (ARM Cortex-M), written in
 Rust. The code is generated automatically from vendor-supplied SVD files using [chiptool](https://github.com/embassy-rs/chiptool).
 
-This crate is under development, and its releases are only on GitHub, not on crates.io yet. Its main user is
+This crate is under development, and names still change between versions. Its main user is
 [`efm32-s1-hal`](https://github.com/BogdanOlar/efm32-s1-hal), a hardware abstraction layer which supports the EFM32PG1B so far.
 The EFM32GG11 part wasn't tested on hardware yet.
 
@@ -42,8 +45,7 @@ other chip. Both chips have the same names for the peripherals they share, and
 
 ```toml
 [dependencies.efm32-s1-pac]
-git = "https://github.com/BogdanOlar/efm32-s1-pac"
-tag = "v0.2.0"
+version = "0.2"
 default-features = false
 features = ["efm32gg11", "rt"]   # pick your chip
 ```
@@ -53,14 +55,17 @@ Optional features:
 - `rt` — interrupt vector table via `cortex-m-rt` (enabled by default)
 - `defmt` — `defmt::Format` impls for all registers and enums
 
+The documentation on docs.rs shows the EFM32PG1B. For the EFM32GG11, build it with
+`cargo doc --no-default-features --features rt,efm32gg11`.
+
 [CLAUDE.md](CLAUDE.md) has an example, the pitfalls, and more about working on this crate.
 
 ## Versions
 
-Names still change between versions, so depend on a tag, and not on the `main` branch. [CHANGELOG.md](CHANGELOG.md) lists
-the changes.
+[CHANGELOG.md](CHANGELOG.md) lists the changes. Before version 1.0, a new minor version (such as 0.3) can break code which
+uses the crate.
 
-`efm32-s1-hal` selects the commit it needs by itself. Only older versions, from when it was called `efm32-hal`, expect
+`efm32-s1-hal` selects the version it needs by itself. Only older versions, from when it was called `efm32-hal`, expect
 this repository in a folder `efm32-pac` next to them, and need a matching version of it. The last one from before the
 Embassy style peripherals, its commit `5e7d222`, works with the tag `hal-pre-embassy`.
 

@@ -4,8 +4,10 @@
 
 ## v0.2.0 - 2026-12-27
 
-Released on GitHub only. Versions of `efm32-s1-hal` (then `efm32-hal`) from before its Embassy style peripherals don't
-compile with this version. The last of them, its commit `5e7d222`, works with the tag `hal-pre-embassy` of this repository.
+The first version on crates.io under the name `efm32-s1-pac`.
+
+Versions of `efm32-s1-hal` (then `efm32-hal`) from before its Embassy style peripherals don't compile with this version. The
+last of them, its commit `5e7d222`, works with the tag `hal-pre-embassy` of this repository.
 
 The PG1B part is used by the on-device tests of the HAL. The GG11 part compiles, and is checked against the SVD file, but
 wasn't tested on hardware yet.
