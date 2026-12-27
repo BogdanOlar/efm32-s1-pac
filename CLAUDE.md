@@ -86,7 +86,8 @@ fn GPIO_EVEN() {
 
 ### Differences between the chips
 
-These come from the hardware, so code for both chips has to handle them. The first group gives compile errors:
+These come from the hardware, so code for both chips has to handle them. `svd/differences.txt` has the complete list, these
+are the most important ones. The first group gives compile errors:
 
 - The CRYPTO interrupt is `CRYPTO` on PG1B, and `CRYPTO0` on GG11.
 - Enums can have other variants: `cmu::vals::Hfclklepresc` has more on GG11, and the pin locations have less (`Loc0` to
@@ -113,6 +114,8 @@ both chips, but its counter fields are `u32` instead of `u16`.
 |---|---|
 | `svd/<chip>.svd` | Vendor register descriptions. Keep them as they are, and fix problems in the transforms |
 | `svd/<chip>.yaml` | chiptool transforms. **This is where the API is shaped** |
+| `svd/check.py` | Checks that nothing of the SVD files got lost, and writes `svd/differences.txt`. Part of `update.sh` |
+| `svd/differences.txt` | Generated: what is different between the chips. Useful for code which supports both |
 | `src/<chip>/`, `src/common.rs` | **Generated: never edit by hand**, `update.sh` deletes or overwrites them |
 | `src/lib.rs`, `build.rs` | Hand written: chip selection, and `device.x` for the linker |
 | `device-<chip>.x` | Hand maintained list of default interrupt handlers |
@@ -123,9 +126,10 @@ both chips, but its counter fields are `u32` instead of `u16`.
 # Tools. The committed code was generated with this chiptool revision, others can give a different result
 cargo install --git https://github.com/embassy-rs/chiptool --rev bcf538a2e7b8584ae874ee9ab72efb1576fc6152 --locked
 cargo install form
+# And Python 3 with PyYAML, for svd/check.py
 
-# Generate both chips again, format, and check that they compile. It needs the `target` directory, also in a new clone
-mkdir -p target && ./update.sh
+# Generate both chips again, check that nothing got lost, format, and check that they compile
+./update.sh
 
 # Check without generating
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32pg1b
@@ -154,9 +158,11 @@ and some errors (`erasing_op`), about generated code which is correct.
   values in common, don't merge them.
 - Fieldsets and blocks need `check: NoCheck`, because the types inside of them have different names until they are merged too.
   Compare them in the SVD files first.
-- After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`), and check that
-  `src/<chip>/mod.rs` still has all of the peripherals: `Delete` also removes the ones which use a deleted block, without
-  any error.
+- After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`). `Delete` also
+  removes the peripherals which use a deleted block, without any error.
+- `svd/check.py` finds what got lost, and enums which got other names or values, but not bad names. If a field has to be
+  different from the SVD file, add it to `INTENDED` in the script, with the reason.
+- Look at the diff of `svd/differences.txt`: a new line has to be a difference of the hardware.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.
 - If the interrupts change, update `device-<chip>.x` by hand: `update.sh` throws away the one which chiptool generates.

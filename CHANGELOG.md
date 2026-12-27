@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+* Renamed the crate from `efm32xg-pac` to `efm32-pac`.
+* Edition 2024, and `defmt` 1.2.
+* **Breaking:** repeated registers and fields are arrays, and their types and enums are merged:
+  * GPIO: `port(n)`, and `mode(n)` in `Model` and `Modeh`
+  * TIMER and RTCC: `cc(n)`, `ret(n)`, and the fields for the CC and DTI channels
+  * PRS: `ch_ctrl(n)`, and the fields for the channels
+  * LDMA: `ch(n)`
+  * CMU: the clock enables of numbered peripherals, such as `timer(n)` and `adc(n)`
+* **Breaking:** the PRS channel selection has an enum for each use again, instead of a shared `prs::vals::Prssel`.
+* **Breaking:** the external interrupt pin selection has an enum per group of 4 interrupts (`gpio::vals::Extipinsel0to3`,
+  `Extipinsel4to7`, `Extipinsel8to11`, `Extipinsel12to15`), instead of one per interrupt.
+* **Breaking:** the EFM32GG11 has the same names as the EFM32PG1B for the peripherals which both of them have. The TIMERs
+  have 16 bit counter fields, and IDAC, VDAC, QSPI and TRNG are now `IDAC0`, `VDAC0`, `QSPI0` and `TRNG0`.
+* `update.sh` checks that the transforms don't lose anything of the SVD files, and writes the differences between the chips
+  to `svd/differences.txt`.
 
 ## v0.1.0 - 2026-09-06
 
