@@ -1,10 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## v0.3.0 - 2026-12-27
 
 * Added the EFM32JG1B, EFM32PG12B and EFM32JG12B, with the features `efm32jg1b`, `efm32pg12b` and `efm32jg12b`. They have the
   same names as the other chips, and are checked against the SVD files, but weren't tested on hardware yet.
-* **Breaking:** the CRYPTO peripheral is `CRYPTO0` on both chips, since other chips of the series have two of them:
+* **Breaking:** the CRYPTO peripheral of the EFM32PG1B and the EFM32GG11 is now `CRYPTO0`, since other chips of the series
+  have two of them:
   * EFM32PG1B: `CRYPTO`, `Interrupt::CRYPTO` and `ldma::vals::ChReqselSourcesel::Crypto` are now `CRYPTO0`, `CRYPTO0` and
     `Crypto0`
   * EFM32GG11: `CRYPTO` is now `CRYPTO0`. The interrupt and the DMA source already had this name

@@ -53,7 +53,7 @@ other chip. The chips have the same names for the peripherals they share, and
 
 ```toml
 [dependencies.efm32-s1-pac]
-version = "0.2"
+version = "0.3"
 default-features = false
 features = ["efm32gg11", "rt"]   # pick your chip
 ```

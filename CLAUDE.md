@@ -28,7 +28,7 @@ otherwise the build stops with a `compile_error!`:
 
 ```toml
 [dependencies]
-efm32-s1-pac = { version = "0.2", default-features = false, features = ["efm32gg11", "rt"] }
+efm32-s1-pac = { version = "0.3", default-features = false, features = ["efm32gg11", "rt"] }
 ```
 
 A library should always use `default-features = false`, and forward its own chip features to the ones of the PAC. For the
