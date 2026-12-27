@@ -424,53 +424,16 @@ impl defmt::Format for If1if {
 #[doc = "Message Object Interrupt Flag Clear Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct If1ifc(pub u32);
-impl If1ifc {
-    #[doc = "Clear STATUS Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn status(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear STATUS Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_status(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-}
-impl Default for If1ifc {
-    #[inline(always)]
-    fn default() -> If1ifc {
-        If1ifc(0)
-    }
-}
-impl core::fmt::Debug for If1ifc {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("If1ifc")
-            .field("status", &self.status())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for If1ifc {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "If1ifc {{ status: {=bool:?} }}", self.status())
-    }
-}
-#[doc = "Message Object Interrupt Flag Set Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
 pub struct If1ifs(pub u32);
 impl If1ifs {
-    #[doc = "Set STATUS Interrupt Flag."]
+    #[doc = "Clear STATUS Interrupt Flag."]
     #[must_use]
     #[inline(always)]
     pub const fn status(&self) -> bool {
         let val = (self.0 >> 0usize) & 0x01;
         val != 0
     }
-    #[doc = "Set STATUS Interrupt Flag."]
+    #[doc = "Clear STATUS Interrupt Flag."]
     #[inline(always)]
     pub const fn set_status(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -553,8 +516,8 @@ impl defmt::Format for Intid {
 #[doc = "Interface Arbitration Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Arb(pub u32);
-impl Mir0Arb {
+pub struct MirArb(pub u32);
+impl MirArb {
     #[doc = "Message Identifier."]
     #[must_use]
     #[inline(always)]
@@ -604,15 +567,15 @@ impl Mir0Arb {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Mir0Arb {
+impl Default for MirArb {
     #[inline(always)]
-    fn default() -> Mir0Arb {
-        Mir0Arb(0)
+    fn default() -> MirArb {
+        MirArb(0)
     }
 }
-impl core::fmt::Debug for Mir0Arb {
+impl core::fmt::Debug for MirArb {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Arb")
+        f.debug_struct("MirArb")
             .field("id", &self.id())
             .field("dir", &self.dir())
             .field("xtd", &self.xtd())
@@ -621,11 +584,11 @@ impl core::fmt::Debug for Mir0Arb {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Arb {
+impl defmt::Format for MirArb {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Arb {{ id: {=u32:?}, dir: {=bool:?}, xtd: {=bool:?}, msgval: {=bool:?} }}",
+            "MirArb {{ id: {=u32:?}, dir: {=bool:?}, xtd: {=bool:?}, msgval: {=bool:?} }}",
             self.id(),
             self.dir(),
             self.xtd(),
@@ -636,8 +599,8 @@ impl defmt::Format for Mir0Arb {
 #[doc = "Interface Command Mask Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Cmdmask(pub u32);
-impl Mir0Cmdmask {
+pub struct MirCmdmask(pub u32);
+impl MirCmdmask {
     #[doc = "CC Channel Mode."]
     #[must_use]
     #[inline(always)]
@@ -735,15 +698,15 @@ impl Mir0Cmdmask {
         self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
     }
 }
-impl Default for Mir0Cmdmask {
+impl Default for MirCmdmask {
     #[inline(always)]
-    fn default() -> Mir0Cmdmask {
-        Mir0Cmdmask(0)
+    fn default() -> MirCmdmask {
+        MirCmdmask(0)
     }
 }
-impl core::fmt::Debug for Mir0Cmdmask {
+impl core::fmt::Debug for MirCmdmask {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Cmdmask")
+        f.debug_struct("MirCmdmask")
             .field("datab", &self.datab())
             .field("dataa", &self.dataa())
             .field("txrqstnewdat", &self.txrqstnewdat())
@@ -756,11 +719,11 @@ impl core::fmt::Debug for Mir0Cmdmask {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Cmdmask {
+impl defmt::Format for MirCmdmask {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Cmdmask {{ datab: {=bool:?}, dataa: {=bool:?}, txrqstnewdat: {=bool:?}, clrintpnd: {=bool:?}, control: {=bool:?}, arbacc: {=bool:?}, maskacc: {=bool:?}, wrrd: {=bool:?} }}",
+            "MirCmdmask {{ datab: {=bool:?}, dataa: {=bool:?}, txrqstnewdat: {=bool:?}, clrintpnd: {=bool:?}, control: {=bool:?}, arbacc: {=bool:?}, maskacc: {=bool:?}, wrrd: {=bool:?} }}",
             self.datab(),
             self.dataa(),
             self.txrqstnewdat(),
@@ -775,8 +738,8 @@ impl defmt::Format for Mir0Cmdmask {
 #[doc = "Interface Command Request Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Cmdreq(pub u32);
-impl Mir0Cmdreq {
+pub struct MirCmdreq(pub u32);
+impl MirCmdreq {
     #[doc = "Message Number."]
     #[must_use]
     #[inline(always)]
@@ -802,26 +765,26 @@ impl Mir0Cmdreq {
         self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
     }
 }
-impl Default for Mir0Cmdreq {
+impl Default for MirCmdreq {
     #[inline(always)]
-    fn default() -> Mir0Cmdreq {
-        Mir0Cmdreq(0)
+    fn default() -> MirCmdreq {
+        MirCmdreq(0)
     }
 }
-impl core::fmt::Debug for Mir0Cmdreq {
+impl core::fmt::Debug for MirCmdreq {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Cmdreq")
+        f.debug_struct("MirCmdreq")
             .field("msgnum", &self.msgnum())
             .field("busy", &self.busy())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Cmdreq {
+impl defmt::Format for MirCmdreq {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Cmdreq {{ msgnum: {=u8:?}, busy: {=bool:?} }}",
+            "MirCmdreq {{ msgnum: {=u8:?}, busy: {=bool:?} }}",
             self.msgnum(),
             self.busy()
         )
@@ -830,8 +793,8 @@ impl defmt::Format for Mir0Cmdreq {
 #[doc = "Interface Message Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Ctrl(pub u32);
-impl Mir0Ctrl {
+pub struct MirCtrl(pub u32);
+impl MirCtrl {
     #[doc = "Data Length Code."]
     #[must_use]
     #[inline(always)]
@@ -953,15 +916,15 @@ impl Mir0Ctrl {
         self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
     }
 }
-impl Default for Mir0Ctrl {
+impl Default for MirCtrl {
     #[inline(always)]
-    fn default() -> Mir0Ctrl {
-        Mir0Ctrl(0)
+    fn default() -> MirCtrl {
+        MirCtrl(0)
     }
 }
-impl core::fmt::Debug for Mir0Ctrl {
+impl core::fmt::Debug for MirCtrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Ctrl")
+        f.debug_struct("MirCtrl")
             .field("dlc", &self.dlc())
             .field("eob", &self.eob())
             .field("txrqst", &self.txrqst())
@@ -976,11 +939,11 @@ impl core::fmt::Debug for Mir0Ctrl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Ctrl {
+impl defmt::Format for MirCtrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Ctrl {{ dlc: {=u8:?}, eob: {=bool:?}, txrqst: {=bool:?}, rmten: {=bool:?}, rxie: {=bool:?}, txie: {=bool:?}, umask: {=bool:?}, intpnd: {=bool:?}, messageof: {=bool:?}, datavalid: {=bool:?} }}",
+            "MirCtrl {{ dlc: {=u8:?}, eob: {=bool:?}, txrqst: {=bool:?}, rmten: {=bool:?}, rxie: {=bool:?}, txie: {=bool:?}, umask: {=bool:?}, intpnd: {=bool:?}, messageof: {=bool:?}, datavalid: {=bool:?} }}",
             self.dlc(),
             self.eob(),
             self.txrqst(),
@@ -997,174 +960,110 @@ impl defmt::Format for Mir0Ctrl {
 #[doc = "Interface Data B Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Datah(pub u32);
-impl Mir0Datah {
+pub struct MirDatah(pub u32);
+impl MirDatah {
     #[doc = "Fifth Byte of CAN Data Frame."]
     #[must_use]
     #[inline(always)]
-    pub const fn data4(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn data(&self, n: usize) -> u8 {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "Fifth Byte of CAN Data Frame."]
     #[inline(always)]
-    pub const fn set_data4(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sixth Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data5(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sixth Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data5(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Seventh Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data6(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Seventh Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data6(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Eight Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data7(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Eight Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data7(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+    pub const fn set_data(&mut self, n: usize, val: u8) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
-impl Default for Mir0Datah {
+impl Default for MirDatah {
     #[inline(always)]
-    fn default() -> Mir0Datah {
-        Mir0Datah(0)
+    fn default() -> MirDatah {
+        MirDatah(0)
     }
 }
-impl core::fmt::Debug for Mir0Datah {
+impl core::fmt::Debug for MirDatah {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Datah")
-            .field("data4", &self.data4())
-            .field("data5", &self.data5())
-            .field("data6", &self.data6())
-            .field("data7", &self.data7())
+        f.debug_struct("MirDatah")
+            .field("data[0]", &self.data(0usize))
+            .field("data[1]", &self.data(1usize))
+            .field("data[2]", &self.data(2usize))
+            .field("data[3]", &self.data(3usize))
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Datah {
+impl defmt::Format for MirDatah {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Datah {{ data4: {=u8:?}, data5: {=u8:?}, data6: {=u8:?}, data7: {=u8:?} }}",
-            self.data4(),
-            self.data5(),
-            self.data6(),
-            self.data7()
+            "MirDatah {{ data[0]: {=u8:?}, data[1]: {=u8:?}, data[2]: {=u8:?}, data[3]: {=u8:?} }}",
+            self.data(0usize),
+            self.data(1usize),
+            self.data(2usize),
+            self.data(3usize)
         )
     }
 }
 #[doc = "Interface Data a Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Datal(pub u32);
-impl Mir0Datal {
+pub struct MirDatal(pub u32);
+impl MirDatal {
     #[doc = "First Byte of CAN Data Frame."]
     #[must_use]
     #[inline(always)]
-    pub const fn data0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn data(&self, n: usize) -> u8 {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "First Byte of CAN Data Frame."]
     #[inline(always)]
-    pub const fn set_data0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Second Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Second Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Third Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data2(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Third Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data2(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Fourth Byte of CAN Data Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data3(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Fourth Byte of CAN Data Frame."]
-    #[inline(always)]
-    pub const fn set_data3(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+    pub const fn set_data(&mut self, n: usize, val: u8) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
-impl Default for Mir0Datal {
+impl Default for MirDatal {
     #[inline(always)]
-    fn default() -> Mir0Datal {
-        Mir0Datal(0)
+    fn default() -> MirDatal {
+        MirDatal(0)
     }
 }
-impl core::fmt::Debug for Mir0Datal {
+impl core::fmt::Debug for MirDatal {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Datal")
-            .field("data0", &self.data0())
-            .field("data1", &self.data1())
-            .field("data2", &self.data2())
-            .field("data3", &self.data3())
+        f.debug_struct("MirDatal")
+            .field("data[0]", &self.data(0usize))
+            .field("data[1]", &self.data(1usize))
+            .field("data[2]", &self.data(2usize))
+            .field("data[3]", &self.data(3usize))
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Datal {
+impl defmt::Format for MirDatal {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Datal {{ data0: {=u8:?}, data1: {=u8:?}, data2: {=u8:?}, data3: {=u8:?} }}",
-            self.data0(),
-            self.data1(),
-            self.data2(),
-            self.data3()
+            "MirDatal {{ data[0]: {=u8:?}, data[1]: {=u8:?}, data[2]: {=u8:?}, data[3]: {=u8:?} }}",
+            self.data(0usize),
+            self.data(1usize),
+            self.data(2usize),
+            self.data(3usize)
         )
     }
 }
 #[doc = "Interface Mask Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Mir0Mask(pub u32);
-impl Mir0Mask {
+pub struct MirMask(pub u32);
+impl MirMask {
     #[doc = "Identifier Mask."]
     #[must_use]
     #[inline(always)]
@@ -1202,15 +1101,15 @@ impl Mir0Mask {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Mir0Mask {
+impl Default for MirMask {
     #[inline(always)]
-    fn default() -> Mir0Mask {
-        Mir0Mask(0)
+    fn default() -> MirMask {
+        MirMask(0)
     }
 }
-impl core::fmt::Debug for Mir0Mask {
+impl core::fmt::Debug for MirMask {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mir0Mask")
+        f.debug_struct("MirMask")
             .field("mask", &self.mask())
             .field("mdir", &self.mdir())
             .field("mxtd", &self.mxtd())
@@ -1218,11 +1117,11 @@ impl core::fmt::Debug for Mir0Mask {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Mir0Mask {
+impl defmt::Format for MirMask {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mir0Mask {{ mask: {=u32:?}, mdir: {=bool:?}, mxtd: {=bool:?} }}",
+            "MirMask {{ mask: {=u32:?}, mdir: {=bool:?}, mxtd: {=bool:?} }}",
             self.mask(),
             self.mdir(),
             self.mxtd()
@@ -1504,43 +1403,5 @@ impl defmt::Format for Test {
             self.tx(),
             self.rx()
         )
-    }
-}
-#[doc = "Transmission Request Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Transreq(pub u32);
-impl Transreq {
-    #[doc = "Transmission Request Bits (Of All Message Objects)."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txrqstout(&self) -> super::vals::Txrqstout {
-        let val = (self.0 >> 0usize) & 0xffff_ffff;
-        super::vals::Txrqstout::from_bits(val as u32)
-    }
-    #[doc = "Transmission Request Bits (Of All Message Objects)."]
-    #[inline(always)]
-    pub const fn set_txrqstout(&mut self, val: super::vals::Txrqstout) {
-        self.0 = (self.0 & !(0xffff_ffff << 0usize))
-            | (((val.to_bits() as u32) & 0xffff_ffff) << 0usize);
-    }
-}
-impl Default for Transreq {
-    #[inline(always)]
-    fn default() -> Transreq {
-        Transreq(0)
-    }
-}
-impl core::fmt::Debug for Transreq {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Transreq")
-            .field("txrqstout", &self.txrqstout())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Transreq {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Transreq {{ txrqstout: {:?} }}", self.txrqstout())
     }
 }

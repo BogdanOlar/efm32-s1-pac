@@ -76,83 +76,29 @@ impl Lcd {
     }
     #[doc = "Segment Data Low Register 0."]
     #[inline(always)]
-    pub const fn segd0l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 1."]
-    #[inline(always)]
-    pub const fn segd1l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 2."]
-    #[inline(always)]
-    pub const fn segd2l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 3."]
-    #[inline(always)]
-    pub const fn segd3l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
+    pub const fn segd_l(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 8usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(
+                0x40usize
+                    + ([
+                        0usize, 4usize, 8usize, 12usize, 32usize, 36usize, 40usize, 44usize,
+                    ][n] as usize),
+            ) as _)
+        }
     }
     #[doc = "Segment Data High Register 0."]
     #[inline(always)]
-    pub const fn segd0h(self) -> crate::common::Reg<regs::Segd0h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
-    }
-    #[doc = "Segment Data High Register 1."]
-    #[inline(always)]
-    pub const fn segd1h(self) -> crate::common::Reg<regs::Segd1h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
-    }
-    #[doc = "Segment Data High Register 2."]
-    #[inline(always)]
-    pub const fn segd2h(self) -> crate::common::Reg<regs::Segd2h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
-    }
-    #[doc = "Segment Data High Register 3."]
-    #[inline(always)]
-    pub const fn segd3h(self) -> crate::common::Reg<regs::Segd3h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
-    }
-    #[doc = "Segment Data Low Register 4."]
-    #[inline(always)]
-    pub const fn segd4l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 5."]
-    #[inline(always)]
-    pub const fn segd5l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 6."]
-    #[inline(always)]
-    pub const fn segd6l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
-    #[doc = "Segment Data Low Register 7."]
-    #[inline(always)]
-    pub const fn segd7l(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
-    }
-    #[doc = "Segment Data High Register 4."]
-    #[inline(always)]
-    pub const fn segd4h(self) -> crate::common::Reg<regs::Segd4h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
-    }
-    #[doc = "Segment Data High Register 5."]
-    #[inline(always)]
-    pub const fn segd5h(self) -> crate::common::Reg<regs::Segd5h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
-    }
-    #[doc = "Segment Data High Register 6."]
-    #[inline(always)]
-    pub const fn segd6h(self) -> crate::common::Reg<regs::Segd6h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize) as _) }
-    }
-    #[doc = "Segment Data High Register 7."]
-    #[inline(always)]
-    pub const fn segd7h(self) -> crate::common::Reg<regs::Segd7h, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
+    pub const fn segd_h(self, n: usize) -> crate::common::Reg<regs::SegdH, crate::common::RW> {
+        assert!(n < 8usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(
+                0x50usize
+                    + ([
+                        0usize, 4usize, 8usize, 12usize, 32usize, 36usize, 40usize, 44usize,
+                    ][n] as usize),
+            ) as _)
+        }
     }
     #[doc = "Freeze Register."]
     #[inline(always)]

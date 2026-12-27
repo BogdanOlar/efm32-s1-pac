@@ -187,38 +187,34 @@ impl Ppupatd0 {
     #[doc = "Analog Comparator 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn acmp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Analog Comparator 0 access control bit."]
     #[inline(always)]
-    pub const fn set_acmp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Analog Comparator 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Analog Comparator 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_acmp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_acmp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Analog to Digital Converter 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn adc(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 2usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Analog to Digital Converter 0 access control bit."]
     #[inline(always)]
-    pub const fn set_adc0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+    pub const fn set_adc(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 2usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clock Management Unit access control bit."]
     #[must_use]
@@ -247,26 +243,18 @@ impl Ppupatd0 {
     #[doc = "Advanced Encryption Standard Accelerator 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn crypto0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn crypto(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Advanced Encryption Standard Accelerator 0 access control bit."]
     #[inline(always)]
-    pub const fn set_crypto0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Advanced Encryption Standard Accelerator 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn crypto1(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Advanced Encryption Standard Accelerator 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_crypto1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_crypto(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Capacitive touch sense module access control bit."]
     #[must_use]
@@ -283,14 +271,18 @@ impl Ppupatd0 {
     #[doc = "Digital to Analog Converter 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn vdac0(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
+    pub const fn vdac(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 11usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Digital to Analog Converter 0 access control bit."]
     #[inline(always)]
-    pub const fn set_vdac0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_vdac(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 11usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Peripheral Reflex System access control bit."]
     #[must_use]
@@ -355,38 +347,34 @@ impl Ppupatd0 {
     #[doc = "I2C 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn i2c0(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
+    pub const fn i2c(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 18usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "I2C 0 access control bit."]
     #[inline(always)]
-    pub const fn set_i2c0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "I2C 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c1(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "I2C 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_i2c1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_i2c(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 18usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Current Digital to Analog Converter 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn idac0(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn idac(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 20usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Current Digital to Analog Converter 0 access control bit."]
     #[inline(always)]
-    pub const fn set_idac0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+    pub const fn set_idac(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 20usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Memory System Controller access control bit."]
     #[must_use]
@@ -427,62 +415,50 @@ impl Ppupatd0 {
     #[doc = "Low Energy Timer 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn letimer(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 24usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Low Energy Timer 0 access control bit."]
     #[inline(always)]
-    pub const fn set_letimer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+    pub const fn set_letimer(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 24usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Low Energy UART 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
+    pub const fn leuart(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 25usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Low Energy UART 0 access control bit."]
     #[inline(always)]
-    pub const fn set_leuart0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+    pub const fn set_leuart(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 25usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Pulse Counter 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
+    pub const fn pcnt(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 27usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Pulse Counter 0 access control bit."]
     #[inline(always)]
-    pub const fn set_pcnt0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Pulse Counter 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Pulse Counter 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_pcnt1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Pulse Counter 2 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Pulse Counter 2 access control bit."]
-    #[inline(always)]
-    pub const fn set_pcnt2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+    pub const fn set_pcnt(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 27usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ppupatd0 {
@@ -494,31 +470,31 @@ impl Default for Ppupatd0 {
 impl core::fmt::Debug for Ppupatd0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ppupatd0")
-            .field("acmp0", &self.acmp0())
-            .field("acmp1", &self.acmp1())
-            .field("adc0", &self.adc0())
+            .field("acmp[0]", &self.acmp(0usize))
+            .field("acmp[1]", &self.acmp(1usize))
+            .field("adc[0]", &self.adc(0usize))
             .field("cmu", &self.cmu())
             .field("cryotimer", &self.cryotimer())
-            .field("crypto0", &self.crypto0())
-            .field("crypto1", &self.crypto1())
+            .field("crypto[0]", &self.crypto(0usize))
+            .field("crypto[1]", &self.crypto(1usize))
             .field("csen", &self.csen())
-            .field("vdac0", &self.vdac0())
+            .field("vdac[0]", &self.vdac(0usize))
             .field("prs", &self.prs())
             .field("emu", &self.emu())
             .field("fpueh", &self.fpueh())
             .field("gpcrc", &self.gpcrc())
             .field("gpio", &self.gpio())
-            .field("i2c0", &self.i2c0())
-            .field("i2c1", &self.i2c1())
-            .field("idac0", &self.idac0())
+            .field("i2c[0]", &self.i2c(0usize))
+            .field("i2c[1]", &self.i2c(1usize))
+            .field("idac[0]", &self.idac(0usize))
             .field("msc", &self.msc())
             .field("ldma", &self.ldma())
             .field("lesense", &self.lesense())
-            .field("letimer0", &self.letimer0())
-            .field("leuart0", &self.leuart0())
-            .field("pcnt0", &self.pcnt0())
-            .field("pcnt1", &self.pcnt1())
-            .field("pcnt2", &self.pcnt2())
+            .field("letimer[0]", &self.letimer(0usize))
+            .field("leuart[0]", &self.leuart(0usize))
+            .field("pcnt[0]", &self.pcnt(0usize))
+            .field("pcnt[1]", &self.pcnt(1usize))
+            .field("pcnt[2]", &self.pcnt(2usize))
             .finish()
     }
 }
@@ -527,32 +503,32 @@ impl defmt::Format for Ppupatd0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ppupatd0 {{ acmp0: {=bool:?}, acmp1: {=bool:?}, adc0: {=bool:?}, cmu: {=bool:?}, cryotimer: {=bool:?}, crypto0: {=bool:?}, crypto1: {=bool:?}, csen: {=bool:?}, vdac0: {=bool:?}, prs: {=bool:?}, emu: {=bool:?}, fpueh: {=bool:?}, gpcrc: {=bool:?}, gpio: {=bool:?}, i2c0: {=bool:?}, i2c1: {=bool:?}, idac0: {=bool:?}, msc: {=bool:?}, ldma: {=bool:?}, lesense: {=bool:?}, letimer0: {=bool:?}, leuart0: {=bool:?}, pcnt0: {=bool:?}, pcnt1: {=bool:?}, pcnt2: {=bool:?} }}",
-            self.acmp0(),
-            self.acmp1(),
-            self.adc0(),
+            "Ppupatd0 {{ acmp[0]: {=bool:?}, acmp[1]: {=bool:?}, adc[0]: {=bool:?}, cmu: {=bool:?}, cryotimer: {=bool:?}, crypto[0]: {=bool:?}, crypto[1]: {=bool:?}, csen: {=bool:?}, vdac[0]: {=bool:?}, prs: {=bool:?}, emu: {=bool:?}, fpueh: {=bool:?}, gpcrc: {=bool:?}, gpio: {=bool:?}, i2c[0]: {=bool:?}, i2c[1]: {=bool:?}, idac[0]: {=bool:?}, msc: {=bool:?}, ldma: {=bool:?}, lesense: {=bool:?}, letimer[0]: {=bool:?}, leuart[0]: {=bool:?}, pcnt[0]: {=bool:?}, pcnt[1]: {=bool:?}, pcnt[2]: {=bool:?} }}",
+            self.acmp(0usize),
+            self.acmp(1usize),
+            self.adc(0usize),
             self.cmu(),
             self.cryotimer(),
-            self.crypto0(),
-            self.crypto1(),
+            self.crypto(0usize),
+            self.crypto(1usize),
             self.csen(),
-            self.vdac0(),
+            self.vdac(0usize),
             self.prs(),
             self.emu(),
             self.fpueh(),
             self.gpcrc(),
             self.gpio(),
-            self.i2c0(),
-            self.i2c1(),
-            self.idac0(),
+            self.i2c(0usize),
+            self.i2c(1usize),
+            self.idac(0usize),
             self.msc(),
             self.ldma(),
             self.lesense(),
-            self.letimer0(),
-            self.leuart0(),
-            self.pcnt0(),
-            self.pcnt1(),
-            self.pcnt2()
+            self.letimer(0usize),
+            self.leuart(0usize),
+            self.pcnt(0usize),
+            self.pcnt(1usize),
+            self.pcnt(2usize)
         )
     }
 }
@@ -600,26 +576,18 @@ impl Ppupatd1 {
     #[doc = "Timer 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn timer0(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn timer(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Timer 0 access control bit."]
     #[inline(always)]
-    pub const fn set_timer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Timer 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer1(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_timer1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_timer(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "True Random Number Generator 0 access control bit."]
     #[must_use]
@@ -636,98 +604,50 @@ impl Ppupatd1 {
     #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn usart0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn usart(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 0 access control bit."]
     #[inline(always)]
-    pub const fn set_usart0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart1(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_usart1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 2 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart2(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 2 access control bit."]
-    #[inline(always)]
-    pub const fn set_usart2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 3 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart3(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 3 access control bit."]
-    #[inline(always)]
-    pub const fn set_usart3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_usart(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Watchdog 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn wdog0(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
+    pub const fn wdog(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 12usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Watchdog 0 access control bit."]
     #[inline(always)]
-    pub const fn set_wdog0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "Watchdog 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wdog1(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Watchdog 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_wdog1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+    pub const fn set_wdog(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 12usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Wide Timer 0 access control bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn wtimer0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn wtimer(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Wide Timer 0 access control bit."]
     #[inline(always)]
-    pub const fn set_wtimer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "Wide Timer 1 access control bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wtimer1(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Wide Timer 1 access control bit."]
-    #[inline(always)]
-    pub const fn set_wtimer1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_wtimer(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ppupatd1 {
@@ -742,17 +662,17 @@ impl core::fmt::Debug for Ppupatd1 {
             .field("rmu", &self.rmu())
             .field("rtcc", &self.rtcc())
             .field("smu", &self.smu())
-            .field("timer0", &self.timer0())
-            .field("timer1", &self.timer1())
+            .field("timer[0]", &self.timer(0usize))
+            .field("timer[1]", &self.timer(1usize))
             .field("trng0", &self.trng0())
-            .field("usart0", &self.usart0())
-            .field("usart1", &self.usart1())
-            .field("usart2", &self.usart2())
-            .field("usart3", &self.usart3())
-            .field("wdog0", &self.wdog0())
-            .field("wdog1", &self.wdog1())
-            .field("wtimer0", &self.wtimer0())
-            .field("wtimer1", &self.wtimer1())
+            .field("usart[0]", &self.usart(0usize))
+            .field("usart[1]", &self.usart(1usize))
+            .field("usart[2]", &self.usart(2usize))
+            .field("usart[3]", &self.usart(3usize))
+            .field("wdog[0]", &self.wdog(0usize))
+            .field("wdog[1]", &self.wdog(1usize))
+            .field("wtimer[0]", &self.wtimer(0usize))
+            .field("wtimer[1]", &self.wtimer(1usize))
             .finish()
     }
 }
@@ -761,21 +681,21 @@ impl defmt::Format for Ppupatd1 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ppupatd1 {{ rmu: {=bool:?}, rtcc: {=bool:?}, smu: {=bool:?}, timer0: {=bool:?}, timer1: {=bool:?}, trng0: {=bool:?}, usart0: {=bool:?}, usart1: {=bool:?}, usart2: {=bool:?}, usart3: {=bool:?}, wdog0: {=bool:?}, wdog1: {=bool:?}, wtimer0: {=bool:?}, wtimer1: {=bool:?} }}",
+            "Ppupatd1 {{ rmu: {=bool:?}, rtcc: {=bool:?}, smu: {=bool:?}, timer[0]: {=bool:?}, timer[1]: {=bool:?}, trng0: {=bool:?}, usart[0]: {=bool:?}, usart[1]: {=bool:?}, usart[2]: {=bool:?}, usart[3]: {=bool:?}, wdog[0]: {=bool:?}, wdog[1]: {=bool:?}, wtimer[0]: {=bool:?}, wtimer[1]: {=bool:?} }}",
             self.rmu(),
             self.rtcc(),
             self.smu(),
-            self.timer0(),
-            self.timer1(),
+            self.timer(0usize),
+            self.timer(1usize),
             self.trng0(),
-            self.usart0(),
-            self.usart1(),
-            self.usart2(),
-            self.usart3(),
-            self.wdog0(),
-            self.wdog1(),
-            self.wtimer0(),
-            self.wtimer1()
+            self.usart(0usize),
+            self.usart(1usize),
+            self.usart(2usize),
+            self.usart(3usize),
+            self.wdog(0usize),
+            self.wdog(1usize),
+            self.wtimer(0usize),
+            self.wtimer(1usize)
         )
     }
 }

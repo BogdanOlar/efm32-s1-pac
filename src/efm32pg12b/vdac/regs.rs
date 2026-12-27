@@ -70,8 +70,8 @@ impl defmt::Format for Cal {
 #[doc = "Channel 0 Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch0ctrl(pub u32);
-impl Ch0ctrl {
+pub struct ChCtrl(pub u32);
+impl ChCtrl {
     #[doc = "Conversion Mode."]
     #[must_use]
     #[inline(always)]
@@ -87,13 +87,13 @@ impl Ch0ctrl {
     #[doc = "Channel 0 Trigger Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn trigmode(&self) -> super::vals::Ch0ctrlTrigmode {
+    pub const fn trigmode(&self) -> super::vals::ChCtrlTrigmode {
         let val = (self.0 >> 4usize) & 0x07;
-        super::vals::Ch0ctrlTrigmode::from_bits(val as u8)
+        super::vals::ChCtrlTrigmode::from_bits(val as u8)
     }
     #[doc = "Channel 0 Trigger Mode."]
     #[inline(always)]
-    pub const fn set_trigmode(&mut self, val: super::vals::Ch0ctrlTrigmode) {
+    pub const fn set_trigmode(&mut self, val: super::vals::ChCtrlTrigmode) {
         self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
     }
     #[doc = "Channel 0 PRS Asynchronous Enable."]
@@ -111,25 +111,25 @@ impl Ch0ctrl {
     #[doc = "Channel 0 PRS Trigger Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Ch0ctrlPrssel {
+    pub const fn prssel(&self) -> super::vals::ChCtrlPrssel {
         let val = (self.0 >> 12usize) & 0x0f;
-        super::vals::Ch0ctrlPrssel::from_bits(val as u8)
+        super::vals::ChCtrlPrssel::from_bits(val as u8)
     }
     #[doc = "Channel 0 PRS Trigger Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Ch0ctrlPrssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::ChCtrlPrssel) {
         self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
     }
 }
-impl Default for Ch0ctrl {
+impl Default for ChCtrl {
     #[inline(always)]
-    fn default() -> Ch0ctrl {
-        Ch0ctrl(0)
+    fn default() -> ChCtrl {
+        ChCtrl(0)
     }
 }
-impl core::fmt::Debug for Ch0ctrl {
+impl core::fmt::Debug for ChCtrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch0ctrl")
+        f.debug_struct("ChCtrl")
             .field("convmode", &self.convmode())
             .field("trigmode", &self.trigmode())
             .field("prsasync", &self.prsasync())
@@ -138,11 +138,11 @@ impl core::fmt::Debug for Ch0ctrl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ch0ctrl {
+impl defmt::Format for ChCtrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ch0ctrl {{ convmode: {=bool:?}, trigmode: {:?}, prsasync: {=bool:?}, prssel: {:?} }}",
+            "ChCtrl {{ convmode: {=bool:?}, trigmode: {:?}, prsasync: {=bool:?}, prssel: {:?} }}",
             self.convmode(),
             self.trigmode(),
             self.prsasync(),
@@ -153,8 +153,8 @@ impl defmt::Format for Ch0ctrl {
 #[doc = "Channel 0 Data Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch0data(pub u32);
-impl Ch0data {
+pub struct ChData(pub u32);
+impl ChData {
     #[doc = "Channel 0 Data."]
     #[must_use]
     #[inline(always)]
@@ -168,143 +168,23 @@ impl Ch0data {
         self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
     }
 }
-impl Default for Ch0data {
+impl Default for ChData {
     #[inline(always)]
-    fn default() -> Ch0data {
-        Ch0data(0)
+    fn default() -> ChData {
+        ChData(0)
     }
 }
-impl core::fmt::Debug for Ch0data {
+impl core::fmt::Debug for ChData {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch0data")
+        f.debug_struct("ChData")
             .field("data", &self.data())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ch0data {
+impl defmt::Format for ChData {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Ch0data {{ data: {=u16:?} }}", self.data())
-    }
-}
-#[doc = "Channel 1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch1ctrl(pub u32);
-impl Ch1ctrl {
-    #[doc = "Conversion Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn convmode(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Conversion Mode."]
-    #[inline(always)]
-    pub const fn set_convmode(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Channel 1 Trigger Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn trigmode(&self) -> super::vals::Ch1ctrlTrigmode {
-        let val = (self.0 >> 4usize) & 0x07;
-        super::vals::Ch1ctrlTrigmode::from_bits(val as u8)
-    }
-    #[doc = "Channel 1 Trigger Mode."]
-    #[inline(always)]
-    pub const fn set_trigmode(&mut self, val: super::vals::Ch1ctrlTrigmode) {
-        self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
-    }
-    #[doc = "Channel 1 PRS Asynchronous Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prsasync(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 PRS Asynchronous Enable."]
-    #[inline(always)]
-    pub const fn set_prsasync(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Channel 1 PRS Trigger Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Ch1ctrlPrssel {
-        let val = (self.0 >> 12usize) & 0x0f;
-        super::vals::Ch1ctrlPrssel::from_bits(val as u8)
-    }
-    #[doc = "Channel 1 PRS Trigger Select."]
-    #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Ch1ctrlPrssel) {
-        self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
-    }
-}
-impl Default for Ch1ctrl {
-    #[inline(always)]
-    fn default() -> Ch1ctrl {
-        Ch1ctrl(0)
-    }
-}
-impl core::fmt::Debug for Ch1ctrl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch1ctrl")
-            .field("convmode", &self.convmode())
-            .field("trigmode", &self.trigmode())
-            .field("prsasync", &self.prsasync())
-            .field("prssel", &self.prssel())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Ch1ctrl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Ch1ctrl {{ convmode: {=bool:?}, trigmode: {:?}, prsasync: {=bool:?}, prssel: {:?} }}",
-            self.convmode(),
-            self.trigmode(),
-            self.prsasync(),
-            self.prssel()
-        )
-    }
-}
-#[doc = "Channel 1 Data Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch1data(pub u32);
-impl Ch1data {
-    #[doc = "Channel 1 Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x0fff;
-        val as u16
-    }
-    #[doc = "Channel 1 Data."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-    }
-}
-impl Default for Ch1data {
-    #[inline(always)]
-    fn default() -> Ch1data {
-        Ch1data(0)
-    }
-}
-impl core::fmt::Debug for Ch1data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch1data")
-            .field("data", &self.data())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Ch1data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Ch1data {{ data: {=u16:?} }}", self.data())
+        defmt::write!(f, "ChData {{ data: {=u16:?} }}", self.data())
     }
 }
 #[doc = "Command Register."]
@@ -315,122 +195,66 @@ impl Cmd {
     #[doc = "DAC Channel 0 Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0en(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_en(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DAC Channel 0 Enable."]
     #[inline(always)]
-    pub const fn set_ch0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+    pub const fn set_ch_en(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DAC Channel 0 Disable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0dis(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn ch_dis(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DAC Channel 0 Disable."]
     #[inline(always)]
-    pub const fn set_ch0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "DAC Channel 1 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1en(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DAC Channel 1 Enable."]
-    #[inline(always)]
-    pub const fn set_ch1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "DAC Channel 1 Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1dis(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DAC Channel 1 Disable."]
-    #[inline(always)]
-    pub const fn set_ch1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ch_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0en(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn opa_en(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Enable."]
     #[inline(always)]
-    pub const fn set_opa0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_opa_en(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Disable."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0dis(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn opa_dis(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 17usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Disable."]
     #[inline(always)]
-    pub const fn set_opa0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OPA1 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1en(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Enable."]
-    #[inline(always)]
-    pub const fn set_opa1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "OPA1 Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1dis(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Disable."]
-    #[inline(always)]
-    pub const fn set_opa1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "OPA2 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2en(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Enable."]
-    #[inline(always)]
-    pub const fn set_opa2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OPA2 Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2dis(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Disable."]
-    #[inline(always)]
-    pub const fn set_opa2dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+    pub const fn set_opa_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 17usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Cmd {
@@ -442,16 +266,16 @@ impl Default for Cmd {
 impl core::fmt::Debug for Cmd {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Cmd")
-            .field("ch0en", &self.ch0en())
-            .field("ch0dis", &self.ch0dis())
-            .field("ch1en", &self.ch1en())
-            .field("ch1dis", &self.ch1dis())
-            .field("opa0en", &self.opa0en())
-            .field("opa0dis", &self.opa0dis())
-            .field("opa1en", &self.opa1en())
-            .field("opa1dis", &self.opa1dis())
-            .field("opa2en", &self.opa2en())
-            .field("opa2dis", &self.opa2dis())
+            .field("ch_en[0]", &self.ch_en(0usize))
+            .field("ch_en[1]", &self.ch_en(1usize))
+            .field("ch_dis[0]", &self.ch_dis(0usize))
+            .field("ch_dis[1]", &self.ch_dis(1usize))
+            .field("opa_en[0]", &self.opa_en(0usize))
+            .field("opa_en[1]", &self.opa_en(1usize))
+            .field("opa_en[2]", &self.opa_en(2usize))
+            .field("opa_dis[0]", &self.opa_dis(0usize))
+            .field("opa_dis[1]", &self.opa_dis(1usize))
+            .field("opa_dis[2]", &self.opa_dis(2usize))
             .finish()
     }
 }
@@ -460,17 +284,17 @@ impl defmt::Format for Cmd {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Cmd {{ ch0en: {=bool:?}, ch0dis: {=bool:?}, ch1en: {=bool:?}, ch1dis: {=bool:?}, opa0en: {=bool:?}, opa0dis: {=bool:?}, opa1en: {=bool:?}, opa1dis: {=bool:?}, opa2en: {=bool:?}, opa2dis: {=bool:?} }}",
-            self.ch0en(),
-            self.ch0dis(),
-            self.ch1en(),
-            self.ch1dis(),
-            self.opa0en(),
-            self.opa0dis(),
-            self.opa1en(),
-            self.opa1dis(),
-            self.opa2en(),
-            self.opa2dis()
+            "Cmd {{ ch_en[0]: {=bool:?}, ch_en[1]: {=bool:?}, ch_dis[0]: {=bool:?}, ch_dis[1]: {=bool:?}, opa_en[0]: {=bool:?}, opa_en[1]: {=bool:?}, opa_en[2]: {=bool:?}, opa_dis[0]: {=bool:?}, opa_dis[1]: {=bool:?}, opa_dis[2]: {=bool:?} }}",
+            self.ch_en(0usize),
+            self.ch_en(1usize),
+            self.ch_dis(0usize),
+            self.ch_dis(1usize),
+            self.opa_en(0usize),
+            self.opa_en(1usize),
+            self.opa_en(2usize),
+            self.opa_dis(0usize),
+            self.opa_dis(1usize),
+            self.opa_dis(2usize)
         )
     }
 }
@@ -482,26 +306,18 @@ impl Combdata {
     #[doc = "Channel 0 Data."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x0fff;
+    pub const fn ch_data(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x0fff;
         val as u16
     }
     #[doc = "Channel 0 Data."]
     #[inline(always)]
-    pub const fn set_ch0data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-    }
-    #[doc = "Channel 1 Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1data(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x0fff;
-        val as u16
-    }
-    #[doc = "Channel 1 Data."]
-    #[inline(always)]
-    pub const fn set_ch1data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
+    pub const fn set_ch_data(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        self.0 = (self.0 & !(0x0fff << offs)) | (((val as u32) & 0x0fff) << offs);
     }
 }
 impl Default for Combdata {
@@ -513,8 +329,8 @@ impl Default for Combdata {
 impl core::fmt::Debug for Combdata {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Combdata")
-            .field("ch0data", &self.ch0data())
-            .field("ch1data", &self.ch1data())
+            .field("ch_data[0]", &self.ch_data(0usize))
+            .field("ch_data[1]", &self.ch_data(1usize))
             .finish()
     }
 }
@@ -523,9 +339,9 @@ impl defmt::Format for Combdata {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Combdata {{ ch0data: {=u16:?}, ch1data: {=u16:?} }}",
-            self.ch0data(),
-            self.ch1data()
+            "Combdata {{ ch_data[0]: {=u16:?}, ch_data[1]: {=u16:?} }}",
+            self.ch_data(0usize),
+            self.ch_data(1usize)
         )
     }
 }
@@ -690,98 +506,66 @@ impl Ien {
     #[doc = "CH0CD Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0cd(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_cd(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0CD Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ch0cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "CH1CD Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1cd(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1CD Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch1cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_ch_cd(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CH0OF Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0of(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn ch_of(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0OF Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ch0of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "CH1OF Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1of(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1OF Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch1of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ch_of(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CH0UF Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0uf(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn ch_uf(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0UF Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ch0uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "CH1UF Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1uf(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1UF Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch1uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_ch_uf(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CH0BL Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0bl(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn ch_bl(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0BL Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ch0bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "CH1BL Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1bl(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1BL Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch1bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_ch_bl(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EM23ERR Interrupt Enable."]
     #[must_use]
@@ -798,110 +582,50 @@ impl Ien {
     #[doc = "OPA0APORTCONFLICT Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0aportconflict(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn opa_aportconflict(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0APORTCONFLICT Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_opa0aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "OPA1APORTCONFLICT Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1aportconflict(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1APORTCONFLICT Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa1aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OPA2APORTCONFLICT Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2aportconflict(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2APORTCONFLICT Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa2aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+    pub const fn set_opa_aportconflict(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0PRSTIMEDERR Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0prstimederr(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn opa_prstimederr(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0PRSTIMEDERR Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_opa0prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OPA1PRSTIMEDERR Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1prstimederr(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1PRSTIMEDERR Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa1prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "OPA2PRSTIMEDERR Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2prstimederr(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2PRSTIMEDERR Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa2prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_opa_prstimederr(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0OUTVALID Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0outvalid(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn opa_outvalid(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0OUTVALID Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_opa0outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "OPA1OUTVALID Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1outvalid(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1OUTVALID Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa1outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "OPA2OUTVALID Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2outvalid(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2OUTVALID Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_opa2outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+    pub const fn set_opa_outvalid(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ien {
@@ -913,24 +637,24 @@ impl Default for Ien {
 impl core::fmt::Debug for Ien {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ien")
-            .field("ch0cd", &self.ch0cd())
-            .field("ch1cd", &self.ch1cd())
-            .field("ch0of", &self.ch0of())
-            .field("ch1of", &self.ch1of())
-            .field("ch0uf", &self.ch0uf())
-            .field("ch1uf", &self.ch1uf())
-            .field("ch0bl", &self.ch0bl())
-            .field("ch1bl", &self.ch1bl())
+            .field("ch_cd[0]", &self.ch_cd(0usize))
+            .field("ch_cd[1]", &self.ch_cd(1usize))
+            .field("ch_of[0]", &self.ch_of(0usize))
+            .field("ch_of[1]", &self.ch_of(1usize))
+            .field("ch_uf[0]", &self.ch_uf(0usize))
+            .field("ch_uf[1]", &self.ch_uf(1usize))
+            .field("ch_bl[0]", &self.ch_bl(0usize))
+            .field("ch_bl[1]", &self.ch_bl(1usize))
             .field("em23err", &self.em23err())
-            .field("opa0aportconflict", &self.opa0aportconflict())
-            .field("opa1aportconflict", &self.opa1aportconflict())
-            .field("opa2aportconflict", &self.opa2aportconflict())
-            .field("opa0prstimederr", &self.opa0prstimederr())
-            .field("opa1prstimederr", &self.opa1prstimederr())
-            .field("opa2prstimederr", &self.opa2prstimederr())
-            .field("opa0outvalid", &self.opa0outvalid())
-            .field("opa1outvalid", &self.opa1outvalid())
-            .field("opa2outvalid", &self.opa2outvalid())
+            .field("opa_aportconflict[0]", &self.opa_aportconflict(0usize))
+            .field("opa_aportconflict[1]", &self.opa_aportconflict(1usize))
+            .field("opa_aportconflict[2]", &self.opa_aportconflict(2usize))
+            .field("opa_prstimederr[0]", &self.opa_prstimederr(0usize))
+            .field("opa_prstimederr[1]", &self.opa_prstimederr(1usize))
+            .field("opa_prstimederr[2]", &self.opa_prstimederr(2usize))
+            .field("opa_outvalid[0]", &self.opa_outvalid(0usize))
+            .field("opa_outvalid[1]", &self.opa_outvalid(1usize))
+            .field("opa_outvalid[2]", &self.opa_outvalid(2usize))
             .finish()
     }
 }
@@ -939,25 +663,25 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ ch0cd: {=bool:?}, ch1cd: {=bool:?}, ch0of: {=bool:?}, ch1of: {=bool:?}, ch0uf: {=bool:?}, ch1uf: {=bool:?}, ch0bl: {=bool:?}, ch1bl: {=bool:?}, em23err: {=bool:?}, opa0aportconflict: {=bool:?}, opa1aportconflict: {=bool:?}, opa2aportconflict: {=bool:?}, opa0prstimederr: {=bool:?}, opa1prstimederr: {=bool:?}, opa2prstimederr: {=bool:?}, opa0outvalid: {=bool:?}, opa1outvalid: {=bool:?}, opa2outvalid: {=bool:?} }}",
-            self.ch0cd(),
-            self.ch1cd(),
-            self.ch0of(),
-            self.ch1of(),
-            self.ch0uf(),
-            self.ch1uf(),
-            self.ch0bl(),
-            self.ch1bl(),
+            "Ien {{ ch_cd[0]: {=bool:?}, ch_cd[1]: {=bool:?}, ch_of[0]: {=bool:?}, ch_of[1]: {=bool:?}, ch_uf[0]: {=bool:?}, ch_uf[1]: {=bool:?}, ch_bl[0]: {=bool:?}, ch_bl[1]: {=bool:?}, em23err: {=bool:?}, opa_aportconflict[0]: {=bool:?}, opa_aportconflict[1]: {=bool:?}, opa_aportconflict[2]: {=bool:?}, opa_prstimederr[0]: {=bool:?}, opa_prstimederr[1]: {=bool:?}, opa_prstimederr[2]: {=bool:?}, opa_outvalid[0]: {=bool:?}, opa_outvalid[1]: {=bool:?}, opa_outvalid[2]: {=bool:?} }}",
+            self.ch_cd(0usize),
+            self.ch_cd(1usize),
+            self.ch_of(0usize),
+            self.ch_of(1usize),
+            self.ch_uf(0usize),
+            self.ch_uf(1usize),
+            self.ch_bl(0usize),
+            self.ch_bl(1usize),
             self.em23err(),
-            self.opa0aportconflict(),
-            self.opa1aportconflict(),
-            self.opa2aportconflict(),
-            self.opa0prstimederr(),
-            self.opa1prstimederr(),
-            self.opa2prstimederr(),
-            self.opa0outvalid(),
-            self.opa1outvalid(),
-            self.opa2outvalid()
+            self.opa_aportconflict(0usize),
+            self.opa_aportconflict(1usize),
+            self.opa_aportconflict(2usize),
+            self.opa_prstimederr(0usize),
+            self.opa_prstimederr(1usize),
+            self.opa_prstimederr(2usize),
+            self.opa_outvalid(0usize),
+            self.opa_outvalid(1usize),
+            self.opa_outvalid(2usize)
         )
     }
 }
@@ -969,98 +693,66 @@ impl If {
     #[doc = "Channel 0 Conversion Done Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0cd(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_cd(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Conversion Done Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Channel 1 Conversion Done Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1cd(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Conversion Done Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_ch_cd(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Channel 0 Data Overflow Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0of(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn ch_of(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Data Overflow Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Channel 1 Data Overflow Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1of(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Data Overflow Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ch_of(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Channel 0 Data Underflow Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0uf(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn ch_uf(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Data Underflow Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Channel 1 Data Underflow Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1uf(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Data Underflow Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_ch_uf(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Channel 0 Buffer Level Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0bl(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn ch_bl(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Buffer Level Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Channel 1 Buffer Level Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1bl(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Buffer Level Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_ch_bl(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EM2/3 Entry Error Flag."]
     #[must_use]
@@ -1077,110 +769,50 @@ impl If {
     #[doc = "OPA0 Bus Conflict Output Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0aportconflict(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn opa_aportconflict(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Bus Conflict Output Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "OPA1 Bus Conflict Output Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1aportconflict(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Bus Conflict Output Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OPA2 Bus Conflict Output Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2aportconflict(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Bus Conflict Output Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+    pub const fn set_opa_aportconflict(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 PRS Trigger Mode Error Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0prstimederr(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn opa_prstimederr(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 PRS Trigger Mode Error Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OPA1 PRS Trigger Mode Error Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1prstimederr(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 PRS Trigger Mode Error Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "OPA2 PRS Trigger Mode Error Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2prstimederr(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 PRS Trigger Mode Error Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_opa_prstimederr(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Output Valid Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0outvalid(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn opa_outvalid(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Output Valid Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "OPA1 Output Valid Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1outvalid(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Output Valid Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "OPA3 Output Valid Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2outvalid(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA3 Output Valid Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+    pub const fn set_opa_outvalid(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for If {
@@ -1192,24 +824,24 @@ impl Default for If {
 impl core::fmt::Debug for If {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("If")
-            .field("ch0cd", &self.ch0cd())
-            .field("ch1cd", &self.ch1cd())
-            .field("ch0of", &self.ch0of())
-            .field("ch1of", &self.ch1of())
-            .field("ch0uf", &self.ch0uf())
-            .field("ch1uf", &self.ch1uf())
-            .field("ch0bl", &self.ch0bl())
-            .field("ch1bl", &self.ch1bl())
+            .field("ch_cd[0]", &self.ch_cd(0usize))
+            .field("ch_cd[1]", &self.ch_cd(1usize))
+            .field("ch_of[0]", &self.ch_of(0usize))
+            .field("ch_of[1]", &self.ch_of(1usize))
+            .field("ch_uf[0]", &self.ch_uf(0usize))
+            .field("ch_uf[1]", &self.ch_uf(1usize))
+            .field("ch_bl[0]", &self.ch_bl(0usize))
+            .field("ch_bl[1]", &self.ch_bl(1usize))
             .field("em23err", &self.em23err())
-            .field("opa0aportconflict", &self.opa0aportconflict())
-            .field("opa1aportconflict", &self.opa1aportconflict())
-            .field("opa2aportconflict", &self.opa2aportconflict())
-            .field("opa0prstimederr", &self.opa0prstimederr())
-            .field("opa1prstimederr", &self.opa1prstimederr())
-            .field("opa2prstimederr", &self.opa2prstimederr())
-            .field("opa0outvalid", &self.opa0outvalid())
-            .field("opa1outvalid", &self.opa1outvalid())
-            .field("opa2outvalid", &self.opa2outvalid())
+            .field("opa_aportconflict[0]", &self.opa_aportconflict(0usize))
+            .field("opa_aportconflict[1]", &self.opa_aportconflict(1usize))
+            .field("opa_aportconflict[2]", &self.opa_aportconflict(2usize))
+            .field("opa_prstimederr[0]", &self.opa_prstimederr(0usize))
+            .field("opa_prstimederr[1]", &self.opa_prstimederr(1usize))
+            .field("opa_prstimederr[2]", &self.opa_prstimederr(2usize))
+            .field("opa_outvalid[0]", &self.opa_outvalid(0usize))
+            .field("opa_outvalid[1]", &self.opa_outvalid(1usize))
+            .field("opa_outvalid[2]", &self.opa_outvalid(2usize))
             .finish()
     }
 }
@@ -1218,25 +850,25 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ ch0cd: {=bool:?}, ch1cd: {=bool:?}, ch0of: {=bool:?}, ch1of: {=bool:?}, ch0uf: {=bool:?}, ch1uf: {=bool:?}, ch0bl: {=bool:?}, ch1bl: {=bool:?}, em23err: {=bool:?}, opa0aportconflict: {=bool:?}, opa1aportconflict: {=bool:?}, opa2aportconflict: {=bool:?}, opa0prstimederr: {=bool:?}, opa1prstimederr: {=bool:?}, opa2prstimederr: {=bool:?}, opa0outvalid: {=bool:?}, opa1outvalid: {=bool:?}, opa2outvalid: {=bool:?} }}",
-            self.ch0cd(),
-            self.ch1cd(),
-            self.ch0of(),
-            self.ch1of(),
-            self.ch0uf(),
-            self.ch1uf(),
-            self.ch0bl(),
-            self.ch1bl(),
+            "If {{ ch_cd[0]: {=bool:?}, ch_cd[1]: {=bool:?}, ch_of[0]: {=bool:?}, ch_of[1]: {=bool:?}, ch_uf[0]: {=bool:?}, ch_uf[1]: {=bool:?}, ch_bl[0]: {=bool:?}, ch_bl[1]: {=bool:?}, em23err: {=bool:?}, opa_aportconflict[0]: {=bool:?}, opa_aportconflict[1]: {=bool:?}, opa_aportconflict[2]: {=bool:?}, opa_prstimederr[0]: {=bool:?}, opa_prstimederr[1]: {=bool:?}, opa_prstimederr[2]: {=bool:?}, opa_outvalid[0]: {=bool:?}, opa_outvalid[1]: {=bool:?}, opa_outvalid[2]: {=bool:?} }}",
+            self.ch_cd(0usize),
+            self.ch_cd(1usize),
+            self.ch_of(0usize),
+            self.ch_of(1usize),
+            self.ch_uf(0usize),
+            self.ch_uf(1usize),
+            self.ch_bl(0usize),
+            self.ch_bl(1usize),
             self.em23err(),
-            self.opa0aportconflict(),
-            self.opa1aportconflict(),
-            self.opa2aportconflict(),
-            self.opa0prstimederr(),
-            self.opa1prstimederr(),
-            self.opa2prstimederr(),
-            self.opa0outvalid(),
-            self.opa1outvalid(),
-            self.opa2outvalid()
+            self.opa_aportconflict(0usize),
+            self.opa_aportconflict(1usize),
+            self.opa_aportconflict(2usize),
+            self.opa_prstimederr(0usize),
+            self.opa_prstimederr(1usize),
+            self.opa_prstimederr(2usize),
+            self.opa_outvalid(0usize),
+            self.opa_outvalid(1usize),
+            self.opa_outvalid(2usize)
         )
     }
 }
@@ -1248,74 +880,50 @@ impl Ifs {
     #[doc = "Set CH0CD Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0cd(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_cd(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set CH0CD Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Set CH1CD Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1cd(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH1CD Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1cd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_ch_cd(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set CH0OF Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0of(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn ch_of(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set CH0OF Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Set CH1OF Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1of(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH1OF Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1of(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ch_of(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set CH0UF Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0uf(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn ch_uf(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set CH0UF Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Set CH1UF Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1uf(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH1UF Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1uf(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_ch_uf(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set EM23ERR Interrupt Flag."]
     #[must_use]
@@ -1332,110 +940,50 @@ impl Ifs {
     #[doc = "Set OPA0APORTCONFLICT Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0aportconflict(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn opa_aportconflict(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set OPA0APORTCONFLICT Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "Set OPA1APORTCONFLICT Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1aportconflict(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA1APORTCONFLICT Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Set OPA2APORTCONFLICT Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2aportconflict(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA2APORTCONFLICT Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+    pub const fn set_opa_aportconflict(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set OPA0PRSTIMEDERR Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0prstimederr(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn opa_prstimederr(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set OPA0PRSTIMEDERR Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "Set OPA1PRSTIMEDERR Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1prstimederr(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA1PRSTIMEDERR Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Set OPA2PRSTIMEDERR Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2prstimederr(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA2PRSTIMEDERR Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2prstimederr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_opa_prstimederr(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set OPA0OUTVALID Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0outvalid(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn opa_outvalid(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set OPA0OUTVALID Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_opa0outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set OPA1OUTVALID Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1outvalid(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA1OUTVALID Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa1outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Set OPA2OUTVALID Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2outvalid(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set OPA2OUTVALID Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_opa2outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+    pub const fn set_opa_outvalid(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ifs {
@@ -1447,22 +995,22 @@ impl Default for Ifs {
 impl core::fmt::Debug for Ifs {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ifs")
-            .field("ch0cd", &self.ch0cd())
-            .field("ch1cd", &self.ch1cd())
-            .field("ch0of", &self.ch0of())
-            .field("ch1of", &self.ch1of())
-            .field("ch0uf", &self.ch0uf())
-            .field("ch1uf", &self.ch1uf())
+            .field("ch_cd[0]", &self.ch_cd(0usize))
+            .field("ch_cd[1]", &self.ch_cd(1usize))
+            .field("ch_of[0]", &self.ch_of(0usize))
+            .field("ch_of[1]", &self.ch_of(1usize))
+            .field("ch_uf[0]", &self.ch_uf(0usize))
+            .field("ch_uf[1]", &self.ch_uf(1usize))
             .field("em23err", &self.em23err())
-            .field("opa0aportconflict", &self.opa0aportconflict())
-            .field("opa1aportconflict", &self.opa1aportconflict())
-            .field("opa2aportconflict", &self.opa2aportconflict())
-            .field("opa0prstimederr", &self.opa0prstimederr())
-            .field("opa1prstimederr", &self.opa1prstimederr())
-            .field("opa2prstimederr", &self.opa2prstimederr())
-            .field("opa0outvalid", &self.opa0outvalid())
-            .field("opa1outvalid", &self.opa1outvalid())
-            .field("opa2outvalid", &self.opa2outvalid())
+            .field("opa_aportconflict[0]", &self.opa_aportconflict(0usize))
+            .field("opa_aportconflict[1]", &self.opa_aportconflict(1usize))
+            .field("opa_aportconflict[2]", &self.opa_aportconflict(2usize))
+            .field("opa_prstimederr[0]", &self.opa_prstimederr(0usize))
+            .field("opa_prstimederr[1]", &self.opa_prstimederr(1usize))
+            .field("opa_prstimederr[2]", &self.opa_prstimederr(2usize))
+            .field("opa_outvalid[0]", &self.opa_outvalid(0usize))
+            .field("opa_outvalid[1]", &self.opa_outvalid(1usize))
+            .field("opa_outvalid[2]", &self.opa_outvalid(2usize))
             .finish()
     }
 }
@@ -1471,31 +1019,31 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ ch0cd: {=bool:?}, ch1cd: {=bool:?}, ch0of: {=bool:?}, ch1of: {=bool:?}, ch0uf: {=bool:?}, ch1uf: {=bool:?}, em23err: {=bool:?}, opa0aportconflict: {=bool:?}, opa1aportconflict: {=bool:?}, opa2aportconflict: {=bool:?}, opa0prstimederr: {=bool:?}, opa1prstimederr: {=bool:?}, opa2prstimederr: {=bool:?}, opa0outvalid: {=bool:?}, opa1outvalid: {=bool:?}, opa2outvalid: {=bool:?} }}",
-            self.ch0cd(),
-            self.ch1cd(),
-            self.ch0of(),
-            self.ch1of(),
-            self.ch0uf(),
-            self.ch1uf(),
+            "Ifs {{ ch_cd[0]: {=bool:?}, ch_cd[1]: {=bool:?}, ch_of[0]: {=bool:?}, ch_of[1]: {=bool:?}, ch_uf[0]: {=bool:?}, ch_uf[1]: {=bool:?}, em23err: {=bool:?}, opa_aportconflict[0]: {=bool:?}, opa_aportconflict[1]: {=bool:?}, opa_aportconflict[2]: {=bool:?}, opa_prstimederr[0]: {=bool:?}, opa_prstimederr[1]: {=bool:?}, opa_prstimederr[2]: {=bool:?}, opa_outvalid[0]: {=bool:?}, opa_outvalid[1]: {=bool:?}, opa_outvalid[2]: {=bool:?} }}",
+            self.ch_cd(0usize),
+            self.ch_cd(1usize),
+            self.ch_of(0usize),
+            self.ch_of(1usize),
+            self.ch_uf(0usize),
+            self.ch_uf(1usize),
             self.em23err(),
-            self.opa0aportconflict(),
-            self.opa1aportconflict(),
-            self.opa2aportconflict(),
-            self.opa0prstimederr(),
-            self.opa1prstimederr(),
-            self.opa2prstimederr(),
-            self.opa0outvalid(),
-            self.opa1outvalid(),
-            self.opa2outvalid()
+            self.opa_aportconflict(0usize),
+            self.opa_aportconflict(1usize),
+            self.opa_aportconflict(2usize),
+            self.opa_prstimederr(0usize),
+            self.opa_prstimederr(1usize),
+            self.opa_prstimederr(2usize),
+            self.opa_outvalid(0usize),
+            self.opa_outvalid(1usize),
+            self.opa_outvalid(2usize)
         )
     }
 }
 #[doc = "Operational Amplifier APORT Conflict Status Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Aportconflict(pub u32);
-impl Opa0Aportconflict {
+pub struct OpaAportconflict(pub u32);
+impl OpaAportconflict {
     #[doc = "1 If the Bus Connected to APORT1X is in Conflict With Another Peripheral."]
     #[must_use]
     #[inline(always)]
@@ -1593,15 +1141,15 @@ impl Opa0Aportconflict {
         self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
     }
 }
-impl Default for Opa0Aportconflict {
+impl Default for OpaAportconflict {
     #[inline(always)]
-    fn default() -> Opa0Aportconflict {
-        Opa0Aportconflict(0)
+    fn default() -> OpaAportconflict {
+        OpaAportconflict(0)
     }
 }
-impl core::fmt::Debug for Opa0Aportconflict {
+impl core::fmt::Debug for OpaAportconflict {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Aportconflict")
+        f.debug_struct("OpaAportconflict")
             .field("aport1xconflict", &self.aport1xconflict())
             .field("aport1yconflict", &self.aport1yconflict())
             .field("aport2xconflict", &self.aport2xconflict())
@@ -1614,11 +1162,11 @@ impl core::fmt::Debug for Opa0Aportconflict {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Aportconflict {
+impl defmt::Format for OpaAportconflict {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Aportconflict {{ aport1xconflict: {=bool:?}, aport1yconflict: {=bool:?}, aport2xconflict: {=bool:?}, aport2yconflict: {=bool:?}, aport3xconflict: {=bool:?}, aport3yconflict: {=bool:?}, aport4xconflict: {=bool:?}, aport4yconflict: {=bool:?} }}",
+            "OpaAportconflict {{ aport1xconflict: {=bool:?}, aport1yconflict: {=bool:?}, aport2xconflict: {=bool:?}, aport2yconflict: {=bool:?}, aport3xconflict: {=bool:?}, aport3yconflict: {=bool:?}, aport4xconflict: {=bool:?}, aport4yconflict: {=bool:?} }}",
             self.aport1xconflict(),
             self.aport1yconflict(),
             self.aport2xconflict(),
@@ -1633,8 +1181,8 @@ impl defmt::Format for Opa0Aportconflict {
 #[doc = "Operational Amplifier APORT Request Status Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Aportreq(pub u32);
-impl Opa0Aportreq {
+pub struct OpaAportreq(pub u32);
+impl OpaAportreq {
     #[doc = "1 If the Bus Connected to APORT2X is Requested."]
     #[must_use]
     #[inline(always)]
@@ -1732,15 +1280,15 @@ impl Opa0Aportreq {
         self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
     }
 }
-impl Default for Opa0Aportreq {
+impl Default for OpaAportreq {
     #[inline(always)]
-    fn default() -> Opa0Aportreq {
-        Opa0Aportreq(0)
+    fn default() -> OpaAportreq {
+        OpaAportreq(0)
     }
 }
-impl core::fmt::Debug for Opa0Aportreq {
+impl core::fmt::Debug for OpaAportreq {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Aportreq")
+        f.debug_struct("OpaAportreq")
             .field("aport1xreq", &self.aport1xreq())
             .field("aport1yreq", &self.aport1yreq())
             .field("aport2xreq", &self.aport2xreq())
@@ -1753,11 +1301,11 @@ impl core::fmt::Debug for Opa0Aportreq {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Aportreq {
+impl defmt::Format for OpaAportreq {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Aportreq {{ aport1xreq: {=bool:?}, aport1yreq: {=bool:?}, aport2xreq: {=bool:?}, aport2yreq: {=bool:?}, aport3xreq: {=bool:?}, aport3yreq: {=bool:?}, aport4xreq: {=bool:?}, aport4yreq: {=bool:?} }}",
+            "OpaAportreq {{ aport1xreq: {=bool:?}, aport1yreq: {=bool:?}, aport2xreq: {=bool:?}, aport2yreq: {=bool:?}, aport3xreq: {=bool:?}, aport3yreq: {=bool:?}, aport4xreq: {=bool:?}, aport4yreq: {=bool:?} }}",
             self.aport1xreq(),
             self.aport1yreq(),
             self.aport2xreq(),
@@ -1772,8 +1320,8 @@ impl defmt::Format for Opa0Aportreq {
 #[doc = "Operational Amplifier Calibration Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Cal(pub u32);
-impl Opa0Cal {
+pub struct OpaCal(pub u32);
+impl OpaCal {
     #[doc = "Compensation Cap Cm1 Trim Value."]
     #[must_use]
     #[inline(always)]
@@ -1859,15 +1407,15 @@ impl Opa0Cal {
         self.0 = (self.0 & !(0x1f << 26usize)) | (((val as u32) & 0x1f) << 26usize);
     }
 }
-impl Default for Opa0Cal {
+impl Default for OpaCal {
     #[inline(always)]
-    fn default() -> Opa0Cal {
-        Opa0Cal(0)
+    fn default() -> OpaCal {
+        OpaCal(0)
     }
 }
-impl core::fmt::Debug for Opa0Cal {
+impl core::fmt::Debug for OpaCal {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Cal")
+        f.debug_struct("OpaCal")
             .field("cm1", &self.cm1())
             .field("cm2", &self.cm2())
             .field("cm3", &self.cm3())
@@ -1879,11 +1427,11 @@ impl core::fmt::Debug for Opa0Cal {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Cal {
+impl defmt::Format for OpaCal {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Cal {{ cm1: {=u8:?}, cm2: {=u8:?}, cm3: {=u8:?}, gm: {=u8:?}, gm3: {=u8:?}, offsetp: {=u8:?}, offsetn: {=u8:?} }}",
+            "OpaCal {{ cm1: {=u8:?}, cm2: {=u8:?}, cm3: {=u8:?}, gm: {=u8:?}, gm3: {=u8:?}, offsetp: {=u8:?}, offsetn: {=u8:?} }}",
             self.cm1(),
             self.cm2(),
             self.cm3(),
@@ -1897,18 +1445,18 @@ impl defmt::Format for Opa0Cal {
 #[doc = "Operational Amplifier Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Ctrl(pub u32);
-impl Opa0Ctrl {
+pub struct OpaCtrl(pub u32);
+impl OpaCtrl {
     #[doc = "OPAx Operation Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn drivestrength(&self) -> super::vals::Opa0CtrlDrivestrength {
+    pub const fn drivestrength(&self) -> super::vals::OpaCtrlDrivestrength {
         let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Opa0CtrlDrivestrength::from_bits(val as u8)
+        super::vals::OpaCtrlDrivestrength::from_bits(val as u8)
     }
     #[doc = "OPAx Operation Mode."]
     #[inline(always)]
-    pub const fn set_drivestrength(&mut self, val: super::vals::Opa0CtrlDrivestrength) {
+    pub const fn set_drivestrength(&mut self, val: super::vals::OpaCtrlDrivestrength) {
         self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
     }
     #[doc = "OPAx Unity Gain Bandwidth Scale."]
@@ -1974,13 +1522,13 @@ impl Opa0Ctrl {
     #[doc = "OPAx PRS Trigger Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Opa0CtrlPrssel {
+    pub const fn prssel(&self) -> super::vals::OpaCtrlPrssel {
         let val = (self.0 >> 10usize) & 0x0f;
-        super::vals::Opa0CtrlPrssel::from_bits(val as u8)
+        super::vals::OpaCtrlPrssel::from_bits(val as u8)
     }
     #[doc = "OPAx PRS Trigger Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Opa0CtrlPrssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::OpaCtrlPrssel) {
         self.0 = (self.0 & !(0x0f << 10usize)) | (((val.to_bits() as u32) & 0x0f) << 10usize);
     }
     #[doc = "OPAx PRS Output Select."]
@@ -2020,15 +1568,15 @@ impl Opa0Ctrl {
         self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
     }
 }
-impl Default for Opa0Ctrl {
+impl Default for OpaCtrl {
     #[inline(always)]
-    fn default() -> Opa0Ctrl {
-        Opa0Ctrl(0)
+    fn default() -> OpaCtrl {
+        OpaCtrl(0)
     }
 }
-impl core::fmt::Debug for Opa0Ctrl {
+impl core::fmt::Debug for OpaCtrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Ctrl")
+        f.debug_struct("OpaCtrl")
             .field("drivestrength", &self.drivestrength())
             .field("incbw", &self.incbw())
             .field("hcmdis", &self.hcmdis())
@@ -2043,11 +1591,11 @@ impl core::fmt::Debug for Opa0Ctrl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Ctrl {
+impl defmt::Format for OpaCtrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Ctrl {{ drivestrength: {:?}, incbw: {=bool:?}, hcmdis: {=bool:?}, outscale: {=bool:?}, prsen: {=bool:?}, prsmode: {=bool:?}, prssel: {:?}, prsoutmode: {=bool:?}, aportxmasterdis: {=bool:?}, aportymasterdis: {=bool:?} }}",
+            "OpaCtrl {{ drivestrength: {:?}, incbw: {=bool:?}, hcmdis: {=bool:?}, outscale: {=bool:?}, prsen: {=bool:?}, prsmode: {=bool:?}, prssel: {:?}, prsoutmode: {=bool:?}, aportxmasterdis: {=bool:?}, aportymasterdis: {=bool:?} }}",
             self.drivestrength(),
             self.incbw(),
             self.hcmdis(),
@@ -2064,8 +1612,8 @@ impl defmt::Format for Opa0Ctrl {
 #[doc = "Operational Amplifier Mux Configuration Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Mux(pub u32);
-impl Opa0Mux {
+pub struct OpaMux(pub u32);
+impl OpaMux {
     #[doc = "OPAx Non-inverting Input Mux."]
     #[must_use]
     #[inline(always)]
@@ -2093,13 +1641,13 @@ impl Opa0Mux {
     #[doc = "OPAx Resistor Ladder Input Mux."]
     #[must_use]
     #[inline(always)]
-    pub const fn resinmux(&self) -> super::vals::Opa0MuxResinmux {
+    pub const fn resinmux(&self) -> super::vals::OpaMuxResinmux {
         let val = (self.0 >> 16usize) & 0x07;
-        super::vals::Opa0MuxResinmux::from_bits(val as u8)
+        super::vals::OpaMuxResinmux::from_bits(val as u8)
     }
     #[doc = "OPAx Resistor Ladder Input Mux."]
     #[inline(always)]
-    pub const fn set_resinmux(&mut self, val: super::vals::Opa0MuxResinmux) {
+    pub const fn set_resinmux(&mut self, val: super::vals::OpaMuxResinmux) {
         self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
     }
     #[doc = "OPAx Dedicated 3x Gain Resistor Ladder."]
@@ -2117,25 +1665,25 @@ impl Opa0Mux {
     #[doc = "OPAx Resistor Ladder Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn ressel(&self) -> super::vals::Opa0MuxRessel {
+    pub const fn ressel(&self) -> super::vals::OpaMuxRessel {
         let val = (self.0 >> 24usize) & 0x07;
-        super::vals::Opa0MuxRessel::from_bits(val as u8)
+        super::vals::OpaMuxRessel::from_bits(val as u8)
     }
     #[doc = "OPAx Resistor Ladder Select."]
     #[inline(always)]
-    pub const fn set_ressel(&mut self, val: super::vals::Opa0MuxRessel) {
+    pub const fn set_ressel(&mut self, val: super::vals::OpaMuxRessel) {
         self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
     }
 }
-impl Default for Opa0Mux {
+impl Default for OpaMux {
     #[inline(always)]
-    fn default() -> Opa0Mux {
-        Opa0Mux(0)
+    fn default() -> OpaMux {
+        OpaMux(0)
     }
 }
-impl core::fmt::Debug for Opa0Mux {
+impl core::fmt::Debug for OpaMux {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Mux")
+        f.debug_struct("OpaMux")
             .field("possel", &self.possel())
             .field("negsel", &self.negsel())
             .field("resinmux", &self.resinmux())
@@ -2145,11 +1693,11 @@ impl core::fmt::Debug for Opa0Mux {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Mux {
+impl defmt::Format for OpaMux {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Mux {{ possel: {=u8:?}, negsel: {=u8:?}, resinmux: {:?}, gain3x: {=bool:?}, ressel: {:?} }}",
+            "OpaMux {{ possel: {=u8:?}, negsel: {=u8:?}, resinmux: {:?}, gain3x: {=bool:?}, ressel: {:?} }}",
             self.possel(),
             self.negsel(),
             self.resinmux(),
@@ -2161,8 +1709,8 @@ impl defmt::Format for Opa0Mux {
 #[doc = "Operational Amplifier Output Configuration Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Out(pub u32);
-impl Opa0Out {
+pub struct OpaOut(pub u32);
+impl OpaOut {
     #[doc = "OPAx Main Output Enable."]
     #[must_use]
     #[inline(always)]
@@ -2214,13 +1762,13 @@ impl Opa0Out {
     #[doc = "OPAx Output Enable Value."]
     #[must_use]
     #[inline(always)]
-    pub const fn altoutpaden(&self) -> super::vals::Opa0OutAltoutpaden {
+    pub const fn altoutpaden(&self) -> super::vals::OpaOutAltoutpaden {
         let val = (self.0 >> 4usize) & 0x1f;
-        super::vals::Opa0OutAltoutpaden::from_bits(val as u8)
+        super::vals::OpaOutAltoutpaden::from_bits(val as u8)
     }
     #[doc = "OPAx Output Enable Value."]
     #[inline(always)]
-    pub const fn set_altoutpaden(&mut self, val: super::vals::Opa0OutAltoutpaden) {
+    pub const fn set_altoutpaden(&mut self, val: super::vals::OpaOutAltoutpaden) {
         self.0 = (self.0 & !(0x1f << 4usize)) | (((val.to_bits() as u32) & 0x1f) << 4usize);
     }
     #[doc = "OPAx APORT Output."]
@@ -2236,15 +1784,15 @@ impl Opa0Out {
         self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
     }
 }
-impl Default for Opa0Out {
+impl Default for OpaOut {
     #[inline(always)]
-    fn default() -> Opa0Out {
-        Opa0Out(0)
+    fn default() -> OpaOut {
+        OpaOut(0)
     }
 }
-impl core::fmt::Debug for Opa0Out {
+impl core::fmt::Debug for OpaOut {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Out")
+        f.debug_struct("OpaOut")
             .field("mainouten", &self.mainouten())
             .field("altouten", &self.altouten())
             .field("aportouten", &self.aportouten())
@@ -2255,11 +1803,11 @@ impl core::fmt::Debug for Opa0Out {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Out {
+impl defmt::Format for OpaOut {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Out {{ mainouten: {=bool:?}, altouten: {=bool:?}, aportouten: {=bool:?}, short: {=bool:?}, altoutpaden: {:?}, aportoutsel: {=u8:?} }}",
+            "OpaOut {{ mainouten: {=bool:?}, altouten: {=bool:?}, aportouten: {=bool:?}, short: {=bool:?}, altoutpaden: {:?}, aportoutsel: {=u8:?} }}",
             self.mainouten(),
             self.altouten(),
             self.aportouten(),
@@ -2272,8 +1820,8 @@ impl defmt::Format for Opa0Out {
 #[doc = "Operational Amplifier Timer Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Opa0Timer(pub u32);
-impl Opa0Timer {
+pub struct OpaTimer(pub u32);
+impl OpaTimer {
     #[doc = "OPAx Startup Delay Count Value."]
     #[must_use]
     #[inline(always)]
@@ -2311,15 +1859,15 @@ impl Opa0Timer {
         self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
     }
 }
-impl Default for Opa0Timer {
+impl Default for OpaTimer {
     #[inline(always)]
-    fn default() -> Opa0Timer {
-        Opa0Timer(0)
+    fn default() -> OpaTimer {
+        OpaTimer(0)
     }
 }
-impl core::fmt::Debug for Opa0Timer {
+impl core::fmt::Debug for OpaTimer {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Opa0Timer")
+        f.debug_struct("OpaTimer")
             .field("startupdly", &self.startupdly())
             .field("warmuptime", &self.warmuptime())
             .field("settletime", &self.settletime())
@@ -2327,11 +1875,11 @@ impl core::fmt::Debug for Opa0Timer {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Opa0Timer {
+impl defmt::Format for OpaTimer {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Opa0Timer {{ startupdly: {=u8:?}, warmuptime: {=u8:?}, settletime: {=u16:?} }}",
+            "OpaTimer {{ startupdly: {=u8:?}, warmuptime: {=u8:?}, settletime: {=u16:?} }}",
             self.startupdly(),
             self.warmuptime(),
             self.settletime()
@@ -2346,218 +1894,114 @@ impl Status {
     #[doc = "Channel 0 Enabled Status."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0ens(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_ens(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Enabled Status."]
     #[inline(always)]
-    pub const fn set_ch0ens(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Channel 1 Enabled Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1ens(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Enabled Status."]
-    #[inline(always)]
-    pub const fn set_ch1ens(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_ch_ens(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Channel 0 Buffer Level."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0bl(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn ch_bl(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Buffer Level."]
     #[inline(always)]
-    pub const fn set_ch0bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Channel 1 Buffer Level."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1bl(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Buffer Level."]
-    #[inline(always)]
-    pub const fn set_ch1bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ch_bl(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Channel 0 Warm."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0warm(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn ch_warm(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Warm."]
     #[inline(always)]
-    pub const fn set_ch0warm(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Channel 1 Warm."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1warm(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Warm."]
-    #[inline(always)]
-    pub const fn set_ch1warm(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_ch_warm(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Bus Conflict Output."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0aportconflict(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn opa_aportconflict(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Bus Conflict Output."]
     #[inline(always)]
-    pub const fn set_opa0aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "OPA1 Bus Conflict Output."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1aportconflict(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Bus Conflict Output."]
-    #[inline(always)]
-    pub const fn set_opa1aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OPA2 Bus Conflict Output."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2aportconflict(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Bus Conflict Output."]
-    #[inline(always)]
-    pub const fn set_opa2aportconflict(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+    pub const fn set_opa_aportconflict(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Enabled Status."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0ens(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn opa_ens(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Enabled Status."]
     #[inline(always)]
-    pub const fn set_opa0ens(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OPA1 Enabled Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1ens(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Enabled Status."]
-    #[inline(always)]
-    pub const fn set_opa1ens(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "OPA2 Enabled Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2ens(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Enabled Status."]
-    #[inline(always)]
-    pub const fn set_opa2ens(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_opa_ens(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 20usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Warm Status."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0warm(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn opa_warm(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 24usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Warm Status."]
     #[inline(always)]
-    pub const fn set_opa0warm(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-    #[doc = "OPA1 Warm Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1warm(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Warm Status."]
-    #[inline(always)]
-    pub const fn set_opa1warm(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-    }
-    #[doc = "OPA2 Warm Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2warm(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Warm Status."]
-    #[inline(always)]
-    pub const fn set_opa2warm(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+    pub const fn set_opa_warm(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 24usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OPA0 Output Valid Status."]
     #[must_use]
     #[inline(always)]
-    pub const fn opa0outvalid(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn opa_outvalid(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OPA0 Output Valid Status."]
     #[inline(always)]
-    pub const fn set_opa0outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "OPA1 Output Valid Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa1outvalid(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA1 Output Valid Status."]
-    #[inline(always)]
-    pub const fn set_opa1outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "OPA2 Output Valid Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opa2outvalid(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OPA2 Output Valid Status."]
-    #[inline(always)]
-    pub const fn set_opa2outvalid(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+    pub const fn set_opa_outvalid(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Status {
@@ -2569,24 +2013,24 @@ impl Default for Status {
 impl core::fmt::Debug for Status {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Status")
-            .field("ch0ens", &self.ch0ens())
-            .field("ch1ens", &self.ch1ens())
-            .field("ch0bl", &self.ch0bl())
-            .field("ch1bl", &self.ch1bl())
-            .field("ch0warm", &self.ch0warm())
-            .field("ch1warm", &self.ch1warm())
-            .field("opa0aportconflict", &self.opa0aportconflict())
-            .field("opa1aportconflict", &self.opa1aportconflict())
-            .field("opa2aportconflict", &self.opa2aportconflict())
-            .field("opa0ens", &self.opa0ens())
-            .field("opa1ens", &self.opa1ens())
-            .field("opa2ens", &self.opa2ens())
-            .field("opa0warm", &self.opa0warm())
-            .field("opa1warm", &self.opa1warm())
-            .field("opa2warm", &self.opa2warm())
-            .field("opa0outvalid", &self.opa0outvalid())
-            .field("opa1outvalid", &self.opa1outvalid())
-            .field("opa2outvalid", &self.opa2outvalid())
+            .field("ch_ens[0]", &self.ch_ens(0usize))
+            .field("ch_ens[1]", &self.ch_ens(1usize))
+            .field("ch_bl[0]", &self.ch_bl(0usize))
+            .field("ch_bl[1]", &self.ch_bl(1usize))
+            .field("ch_warm[0]", &self.ch_warm(0usize))
+            .field("ch_warm[1]", &self.ch_warm(1usize))
+            .field("opa_aportconflict[0]", &self.opa_aportconflict(0usize))
+            .field("opa_aportconflict[1]", &self.opa_aportconflict(1usize))
+            .field("opa_aportconflict[2]", &self.opa_aportconflict(2usize))
+            .field("opa_ens[0]", &self.opa_ens(0usize))
+            .field("opa_ens[1]", &self.opa_ens(1usize))
+            .field("opa_ens[2]", &self.opa_ens(2usize))
+            .field("opa_warm[0]", &self.opa_warm(0usize))
+            .field("opa_warm[1]", &self.opa_warm(1usize))
+            .field("opa_warm[2]", &self.opa_warm(2usize))
+            .field("opa_outvalid[0]", &self.opa_outvalid(0usize))
+            .field("opa_outvalid[1]", &self.opa_outvalid(1usize))
+            .field("opa_outvalid[2]", &self.opa_outvalid(2usize))
             .finish()
     }
 }
@@ -2595,25 +2039,25 @@ impl defmt::Format for Status {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Status {{ ch0ens: {=bool:?}, ch1ens: {=bool:?}, ch0bl: {=bool:?}, ch1bl: {=bool:?}, ch0warm: {=bool:?}, ch1warm: {=bool:?}, opa0aportconflict: {=bool:?}, opa1aportconflict: {=bool:?}, opa2aportconflict: {=bool:?}, opa0ens: {=bool:?}, opa1ens: {=bool:?}, opa2ens: {=bool:?}, opa0warm: {=bool:?}, opa1warm: {=bool:?}, opa2warm: {=bool:?}, opa0outvalid: {=bool:?}, opa1outvalid: {=bool:?}, opa2outvalid: {=bool:?} }}",
-            self.ch0ens(),
-            self.ch1ens(),
-            self.ch0bl(),
-            self.ch1bl(),
-            self.ch0warm(),
-            self.ch1warm(),
-            self.opa0aportconflict(),
-            self.opa1aportconflict(),
-            self.opa2aportconflict(),
-            self.opa0ens(),
-            self.opa1ens(),
-            self.opa2ens(),
-            self.opa0warm(),
-            self.opa1warm(),
-            self.opa2warm(),
-            self.opa0outvalid(),
-            self.opa1outvalid(),
-            self.opa2outvalid()
+            "Status {{ ch_ens[0]: {=bool:?}, ch_ens[1]: {=bool:?}, ch_bl[0]: {=bool:?}, ch_bl[1]: {=bool:?}, ch_warm[0]: {=bool:?}, ch_warm[1]: {=bool:?}, opa_aportconflict[0]: {=bool:?}, opa_aportconflict[1]: {=bool:?}, opa_aportconflict[2]: {=bool:?}, opa_ens[0]: {=bool:?}, opa_ens[1]: {=bool:?}, opa_ens[2]: {=bool:?}, opa_warm[0]: {=bool:?}, opa_warm[1]: {=bool:?}, opa_warm[2]: {=bool:?}, opa_outvalid[0]: {=bool:?}, opa_outvalid[1]: {=bool:?}, opa_outvalid[2]: {=bool:?} }}",
+            self.ch_ens(0usize),
+            self.ch_ens(1usize),
+            self.ch_bl(0usize),
+            self.ch_bl(1usize),
+            self.ch_warm(0usize),
+            self.ch_warm(1usize),
+            self.opa_aportconflict(0usize),
+            self.opa_aportconflict(1usize),
+            self.opa_aportconflict(2usize),
+            self.opa_ens(0usize),
+            self.opa_ens(1usize),
+            self.opa_ens(2usize),
+            self.opa_warm(0usize),
+            self.opa_warm(1usize),
+            self.opa_warm(2usize),
+            self.opa_outvalid(0usize),
+            self.opa_outvalid(1usize),
+            self.opa_outvalid(2usize)
         )
     }
 }

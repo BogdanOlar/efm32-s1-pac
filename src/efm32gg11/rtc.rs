@@ -46,33 +46,9 @@ impl Rtc {
     }
     #[doc = "Compare Value Register X."]
     #[inline(always)]
-    pub const fn compa_comp(self) -> crate::common::Reg<regs::CompaComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "Compare Value Register X."]
-    #[inline(always)]
-    pub const fn compb_comp(self) -> crate::common::Reg<regs::CompbComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Compare Value Register X."]
-    #[inline(always)]
-    pub const fn compc_comp(self) -> crate::common::Reg<regs::CompcComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "Compare Value Register X."]
-    #[inline(always)]
-    pub const fn compd_comp(self) -> crate::common::Reg<regs::CompdComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "Compare Value Register X."]
-    #[inline(always)]
-    pub const fn compe_comp(self) -> crate::common::Reg<regs::CompeComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "Compare Value Register X."]
-    #[inline(always)]
-    pub const fn compf_comp(self) -> crate::common::Reg<regs::CompfComp, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
+    pub const fn comp(self, n: usize) -> crate::common::Reg<regs::Comp, crate::common::RW> {
+        assert!(n < 6usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
 }
 pub mod regs;

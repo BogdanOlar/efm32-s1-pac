@@ -688,297 +688,38 @@ impl defmt::Format for Ifs {
 #[doc = "Segment Data High Register 0."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd0h(pub u32);
-impl Segd0h {
+pub struct SegdH(pub u32);
+impl SegdH {
     #[doc = "COM0 Segment Data High."]
     #[must_use]
     #[inline(always)]
-    pub const fn segd0h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM0 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd0h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd0h {
-    #[inline(always)]
-    fn default() -> Segd0h {
-        Segd0h(0)
-    }
-}
-impl core::fmt::Debug for Segd0h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd0h")
-            .field("segd0h", &self.segd0h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd0h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd0h {{ segd0h: {=u8:?} }}", self.segd0h())
-    }
-}
-#[doc = "Segment Data High Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd1h(pub u32);
-impl Segd1h {
-    #[doc = "COM1 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd1h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM1 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd1h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd1h {
-    #[inline(always)]
-    fn default() -> Segd1h {
-        Segd1h(0)
-    }
-}
-impl core::fmt::Debug for Segd1h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd1h")
-            .field("segd1h", &self.segd1h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd1h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd1h {{ segd1h: {=u8:?} }}", self.segd1h())
-    }
-}
-#[doc = "Segment Data High Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd2h(pub u32);
-impl Segd2h {
-    #[doc = "COM2 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd2h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM2 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd2h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd2h {
-    #[inline(always)]
-    fn default() -> Segd2h {
-        Segd2h(0)
-    }
-}
-impl core::fmt::Debug for Segd2h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd2h")
-            .field("segd2h", &self.segd2h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd2h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd2h {{ segd2h: {=u8:?} }}", self.segd2h())
-    }
-}
-#[doc = "Segment Data High Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd3h(pub u32);
-impl Segd3h {
-    #[doc = "COM3 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd3h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM3 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd3h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd3h {
-    #[inline(always)]
-    fn default() -> Segd3h {
-        Segd3h(0)
-    }
-}
-impl core::fmt::Debug for Segd3h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd3h")
-            .field("segd3h", &self.segd3h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd3h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd3h {{ segd3h: {=u8:?} }}", self.segd3h())
-    }
-}
-#[doc = "Segment Data High Register 4."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd4h(pub u32);
-impl Segd4h {
-    #[doc = "COM0 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd4h(&self) -> u8 {
+    pub const fn segdh(&self) -> u8 {
         let val = (self.0 >> 0usize) & 0xff;
         val as u8
     }
     #[doc = "COM0 Segment Data High."]
     #[inline(always)]
-    pub const fn set_segd4h(&mut self, val: u8) {
+    pub const fn set_segdh(&mut self, val: u8) {
         self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
     }
 }
-impl Default for Segd4h {
+impl Default for SegdH {
     #[inline(always)]
-    fn default() -> Segd4h {
-        Segd4h(0)
+    fn default() -> SegdH {
+        SegdH(0)
     }
 }
-impl core::fmt::Debug for Segd4h {
+impl core::fmt::Debug for SegdH {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd4h")
-            .field("segd4h", &self.segd4h())
+        f.debug_struct("SegdH")
+            .field("segdh", &self.segdh())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Segd4h {
+impl defmt::Format for SegdH {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd4h {{ segd4h: {=u8:?} }}", self.segd4h())
-    }
-}
-#[doc = "Segment Data High Register 5."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd5h(pub u32);
-impl Segd5h {
-    #[doc = "COM1 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd5h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM1 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd5h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd5h {
-    #[inline(always)]
-    fn default() -> Segd5h {
-        Segd5h(0)
-    }
-}
-impl core::fmt::Debug for Segd5h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd5h")
-            .field("segd5h", &self.segd5h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd5h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd5h {{ segd5h: {=u8:?} }}", self.segd5h())
-    }
-}
-#[doc = "Segment Data High Register 6."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd6h(pub u32);
-impl Segd6h {
-    #[doc = "COM2 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd6h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM2 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd6h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd6h {
-    #[inline(always)]
-    fn default() -> Segd6h {
-        Segd6h(0)
-    }
-}
-impl core::fmt::Debug for Segd6h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd6h")
-            .field("segd6h", &self.segd6h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd6h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd6h {{ segd6h: {=u8:?} }}", self.segd6h())
-    }
-}
-#[doc = "Segment Data High Register 7."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Segd7h(pub u32);
-impl Segd7h {
-    #[doc = "COM3 Segment Data High."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd7h(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "COM3 Segment Data High."]
-    #[inline(always)]
-    pub const fn set_segd7h(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Segd7h {
-    #[inline(always)]
-    fn default() -> Segd7h {
-        Segd7h(0)
-    }
-}
-impl core::fmt::Debug for Segd7h {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Segd7h")
-            .field("segd7h", &self.segd7h())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Segd7h {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Segd7h {{ segd7h: {=u8:?} }}", self.segd7h())
+        defmt::write!(f, "SegdH {{ segdh: {=u8:?} }}", self.segdh())
     }
 }
 #[doc = "Segment Enable (32 to 39)."]
@@ -1129,194 +870,46 @@ impl Syncbusy {
     #[doc = "SEGD0L Register Busy."]
     #[must_use]
     #[inline(always)]
-    pub const fn segd0l(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn segd_l(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 4usize
+            + ([
+                0usize, 1usize, 2usize, 3usize, 8usize, 9usize, 10usize, 11usize,
+            ][n] as usize);
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "SEGD0L Register Busy."]
     #[inline(always)]
-    pub const fn set_segd0l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "SEGD1L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd1l(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD1L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd1l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "SEGD2L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd2l(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD2L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd2l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "SEGD3L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd3l(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD3L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd3l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_segd_l(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 4usize
+            + ([
+                0usize, 1usize, 2usize, 3usize, 8usize, 9usize, 10usize, 11usize,
+            ][n] as usize);
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "SEGD0H Register Busy."]
     #[must_use]
     #[inline(always)]
-    pub const fn segd0h(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn segd_h(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 8usize
+            + ([
+                0usize, 1usize, 2usize, 3usize, 8usize, 9usize, 10usize, 11usize,
+            ][n] as usize);
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "SEGD0H Register Busy."]
     #[inline(always)]
-    pub const fn set_segd0h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "SEGD1H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd1h(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD1H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd1h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "SEGD2H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd2h(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD2H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd2h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "SEGD3H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd3h(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD3H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd3h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "SEGD4L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd4l(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD4L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd4l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "SEGD5L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd5l(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD5L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd5l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "SEGD6L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd6l(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD6L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd6l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "SEGD7L Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd7l(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD7L Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd7l(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "SEGD4H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd4h(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD4H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd4h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "SEGD5H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd5h(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD5H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd5h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "SEGD6H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd6h(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD6H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd6h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "SEGD7H Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn segd7h(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "SEGD7H Register Busy."]
-    #[inline(always)]
-    pub const fn set_segd7h(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_segd_h(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 8usize
+            + ([
+                0usize, 1usize, 2usize, 3usize, 8usize, 9usize, 10usize, 11usize,
+            ][n] as usize);
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Syncbusy {
@@ -1332,22 +925,22 @@ impl core::fmt::Debug for Syncbusy {
             .field("bactrl", &self.bactrl())
             .field("arega", &self.arega())
             .field("aregb", &self.aregb())
-            .field("segd0l", &self.segd0l())
-            .field("segd1l", &self.segd1l())
-            .field("segd2l", &self.segd2l())
-            .field("segd3l", &self.segd3l())
-            .field("segd0h", &self.segd0h())
-            .field("segd1h", &self.segd1h())
-            .field("segd2h", &self.segd2h())
-            .field("segd3h", &self.segd3h())
-            .field("segd4l", &self.segd4l())
-            .field("segd5l", &self.segd5l())
-            .field("segd6l", &self.segd6l())
-            .field("segd7l", &self.segd7l())
-            .field("segd4h", &self.segd4h())
-            .field("segd5h", &self.segd5h())
-            .field("segd6h", &self.segd6h())
-            .field("segd7h", &self.segd7h())
+            .field("segd_l[0]", &self.segd_l(0usize))
+            .field("segd_l[1]", &self.segd_l(1usize))
+            .field("segd_l[2]", &self.segd_l(2usize))
+            .field("segd_l[3]", &self.segd_l(3usize))
+            .field("segd_l[4]", &self.segd_l(4usize))
+            .field("segd_l[5]", &self.segd_l(5usize))
+            .field("segd_l[6]", &self.segd_l(6usize))
+            .field("segd_l[7]", &self.segd_l(7usize))
+            .field("segd_h[0]", &self.segd_h(0usize))
+            .field("segd_h[1]", &self.segd_h(1usize))
+            .field("segd_h[2]", &self.segd_h(2usize))
+            .field("segd_h[3]", &self.segd_h(3usize))
+            .field("segd_h[4]", &self.segd_h(4usize))
+            .field("segd_h[5]", &self.segd_h(5usize))
+            .field("segd_h[6]", &self.segd_h(6usize))
+            .field("segd_h[7]", &self.segd_h(7usize))
             .finish()
     }
 }
@@ -1356,27 +949,27 @@ impl defmt::Format for Syncbusy {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Syncbusy {{ ctrl: {=bool:?}, bactrl: {=bool:?}, arega: {=bool:?}, aregb: {=bool:?}, segd0l: {=bool:?}, segd1l: {=bool:?}, segd2l: {=bool:?}, segd3l: {=bool:?}, segd0h: {=bool:?}, segd1h: {=bool:?}, segd2h: {=bool:?}, segd3h: {=bool:?}, segd4l: {=bool:?}, segd5l: {=bool:?}, segd6l: {=bool:?}, segd7l: {=bool:?}, segd4h: {=bool:?}, segd5h: {=bool:?}, segd6h: {=bool:?}, segd7h: {=bool:?} }}",
+            "Syncbusy {{ ctrl: {=bool:?}, bactrl: {=bool:?}, arega: {=bool:?}, aregb: {=bool:?}, segd_l[0]: {=bool:?}, segd_l[1]: {=bool:?}, segd_l[2]: {=bool:?}, segd_l[3]: {=bool:?}, segd_l[4]: {=bool:?}, segd_l[5]: {=bool:?}, segd_l[6]: {=bool:?}, segd_l[7]: {=bool:?}, segd_h[0]: {=bool:?}, segd_h[1]: {=bool:?}, segd_h[2]: {=bool:?}, segd_h[3]: {=bool:?}, segd_h[4]: {=bool:?}, segd_h[5]: {=bool:?}, segd_h[6]: {=bool:?}, segd_h[7]: {=bool:?} }}",
             self.ctrl(),
             self.bactrl(),
             self.arega(),
             self.aregb(),
-            self.segd0l(),
-            self.segd1l(),
-            self.segd2l(),
-            self.segd3l(),
-            self.segd0h(),
-            self.segd1h(),
-            self.segd2h(),
-            self.segd3h(),
-            self.segd4l(),
-            self.segd5l(),
-            self.segd6l(),
-            self.segd7l(),
-            self.segd4h(),
-            self.segd5h(),
-            self.segd6h(),
-            self.segd7h()
+            self.segd_l(0usize),
+            self.segd_l(1usize),
+            self.segd_l(2usize),
+            self.segd_l(3usize),
+            self.segd_l(4usize),
+            self.segd_l(5usize),
+            self.segd_l(6usize),
+            self.segd_l(7usize),
+            self.segd_h(0usize),
+            self.segd_h(1usize),
+            self.segd_h(2usize),
+            self.segd_h(3usize),
+            self.segd_h(4usize),
+            self.segd_h(5usize),
+            self.segd_h(6usize),
+            self.segd_h(7usize)
         )
     }
 }

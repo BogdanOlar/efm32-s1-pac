@@ -1,10 +1,10 @@
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc {
+pub struct HostChannel {
     ptr: *mut u8,
 }
-unsafe impl Send for Hc {}
-unsafe impl Sync for Hc {}
-impl Hc {
+unsafe impl Send for HostChannel {}
+unsafe impl Sync for HostChannel {}
+impl HostChannel {
     #[inline(always)]
     pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
         Self { ptr: ptr as _ }
@@ -15,30 +15,107 @@ impl Hc {
     }
     #[doc = "Host Channel x Characteristics Register."]
     #[inline(always)]
-    pub const fn char(self) -> crate::common::Reg<regs::Hc0Char, crate::common::RW> {
+    pub const fn char(self) -> crate::common::Reg<regs::HcChar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Host Channel x Split Control Register."]
     #[inline(always)]
-    pub const fn splt(self) -> crate::common::Reg<regs::Hc0Splt, crate::common::RW> {
+    pub const fn splt(self) -> crate::common::Reg<regs::HcSplt, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Host Channel x Interrupt Register."]
     #[inline(always)]
-    pub const fn int(self) -> crate::common::Reg<regs::Hc0Int, crate::common::RW> {
+    pub const fn int(self) -> crate::common::Reg<regs::HcInt, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Host Channel x Interrupt Mask Register."]
     #[inline(always)]
-    pub const fn intmsk(self) -> crate::common::Reg<regs::Hc0Intmsk, crate::common::RW> {
+    pub const fn intmsk(self) -> crate::common::Reg<regs::HcIntmsk, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Host Channel x Transfer Size Register."]
     #[inline(always)]
-    pub const fn tsiz(self) -> crate::common::Reg<regs::Hc0Tsiz, crate::common::RW> {
+    pub const fn tsiz(self) -> crate::common::Reg<regs::HcTsiz, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Host Channel x DMA Address Register."]
+    #[inline(always)]
+    pub const fn dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    }
+}
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct InEndpoint {
+    ptr: *mut u8,
+}
+unsafe impl Send for InEndpoint {}
+unsafe impl Sync for InEndpoint {}
+impl InEndpoint {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Device Control IN Endpoint x+1 Control Register."]
+    #[inline(always)]
+    pub const fn ctl(self) -> crate::common::Reg<regs::DiepCtl, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
+    #[inline(always)]
+    pub const fn int(self) -> crate::common::Reg<regs::DiepInt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
+    #[inline(always)]
+    pub const fn tsiz(self) -> crate::common::Reg<regs::DiepTsiz, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    }
+    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
+    #[inline(always)]
+    pub const fn dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    }
+    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
+    #[inline(always)]
+    pub const fn dtxfsts(self) -> crate::common::Reg<regs::DiepDtxfsts, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    }
+}
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct OutEndpoint {
+    ptr: *mut u8,
+}
+unsafe impl Send for OutEndpoint {}
+unsafe impl Sync for OutEndpoint {}
+impl OutEndpoint {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
+    #[inline(always)]
+    pub const fn ctl(self) -> crate::common::Reg<regs::DoepCtl, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
+    #[inline(always)]
+    pub const fn int(self) -> crate::common::Reg<regs::DoepInt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
+    #[inline(always)]
+    pub const fn tsiz(self) -> crate::common::Reg<regs::DoepTsiz, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    }
+    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
     #[inline(always)]
     pub const fn dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
@@ -152,12 +229,12 @@ impl Usb {
     }
     #[doc = "Receive Status Debug Read Register."]
     #[inline(always)]
-    pub const fn grxstsr(self) -> crate::common::Reg<regs::Grxstsr, crate::common::R> {
+    pub const fn grxstsr(self) -> crate::common::Reg<regs::Grxsts, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e01cusize) as _) }
     }
     #[doc = "Receive Status Read /Pop Register."]
     #[inline(always)]
-    pub const fn grxstsp(self) -> crate::common::Reg<regs::Grxstsp, crate::common::R> {
+    pub const fn grxstsp(self) -> crate::common::Reg<regs::Grxsts, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e020usize) as _) }
     }
     #[doc = "Receive FIFO Size Register."]
@@ -192,33 +269,11 @@ impl Usb {
     }
     #[doc = "Device IN Endpoint Transmit FIFO Size Register 1."]
     #[inline(always)]
-    pub const fn dieptxf1(self) -> crate::common::Reg<regs::Dieptxf1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e104usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Size Register 2."]
-    #[inline(always)]
-    pub const fn dieptxf2(self) -> crate::common::Reg<regs::Dieptxf2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e108usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Size Register 3."]
-    #[inline(always)]
-    pub const fn dieptxf3(self) -> crate::common::Reg<regs::Dieptxf3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e10cusize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Size Register 4."]
-    #[inline(always)]
-    pub const fn dieptxf4(self) -> crate::common::Reg<regs::Dieptxf4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e110usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Size Register 5."]
-    #[inline(always)]
-    pub const fn dieptxf5(self) -> crate::common::Reg<regs::Dieptxf5, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e114usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Size Register 6."]
-    #[inline(always)]
-    pub const fn dieptxf6(self) -> crate::common::Reg<regs::Dieptxf6, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e118usize) as _) }
+    pub const fn dieptxf(self, n: usize) -> crate::common::Reg<regs::Dieptxf, crate::common::RW> {
+        assert!(n < 6usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e104usize + n * 4usize) as _)
+        }
     }
     #[doc = "Host Configuration Register."]
     #[inline(always)]
@@ -256,60 +311,9 @@ impl Usb {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e440usize) as _) }
     }
     #[inline(always)]
-    pub const fn hc0(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e500usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc1(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e520usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc2(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e540usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc3(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e560usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc4(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e580usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc5(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e5a0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc6(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e5c0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc7(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e5e0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc8(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e600usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc9(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e620usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc10(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e640usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc11(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e660usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc12(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e680usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn hc13(self) -> Hc {
-        unsafe { Hc::from_ptr(self.ptr.wrapping_add(0x000d_e6a0usize) as _) }
+    pub const fn hc(self, n: usize) -> HostChannel {
+        assert!(n < 14usize);
+        unsafe { HostChannel::from_ptr(self.ptr.wrapping_add(0x000d_e500usize + n * 32usize) as _) }
     }
     #[doc = "Device Configuration Register."]
     #[inline(always)]
@@ -366,320 +370,15 @@ impl Usb {
     pub const fn diepempmsk(self) -> crate::common::Reg<regs::Diepempmsk, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e834usize) as _) }
     }
-    #[doc = "Device Control IN Endpoint 0 Control Register."]
     #[inline(always)]
-    pub const fn diep0ctl(self) -> crate::common::Reg<regs::Diep0ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e900usize) as _) }
+    pub const fn diep(self, n: usize) -> InEndpoint {
+        assert!(n < 7usize);
+        unsafe { InEndpoint::from_ptr(self.ptr.wrapping_add(0x000d_e900usize + n * 32usize) as _) }
     }
-    #[doc = "Device IN Endpoint 0 Interrupt Register."]
     #[inline(always)]
-    pub const fn diep0int(self) -> crate::common::Reg<regs::Diep0int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e908usize) as _) }
-    }
-    #[doc = "Device IN Endpoint 0 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep0tsiz(self) -> crate::common::Reg<regs::Diep0tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e910usize) as _) }
-    }
-    #[doc = "Device IN Endpoint 0 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep0dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e914usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 0."]
-    #[inline(always)]
-    pub const fn diep0txfsts(self) -> crate::common::Reg<regs::Diep0txfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e918usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep0_ctl(self) -> crate::common::Reg<regs::Diep0Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e920usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep0_int(self) -> crate::common::Reg<regs::Diep0Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e928usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep0_tsiz(self) -> crate::common::Reg<regs::Diep0Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e930usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep0_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e934usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep0_dtxfsts(self) -> crate::common::Reg<regs::Diep0Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e938usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep1_ctl(self) -> crate::common::Reg<regs::Diep1Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e940usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep1_int(self) -> crate::common::Reg<regs::Diep1Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e948usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep1_tsiz(self) -> crate::common::Reg<regs::Diep1Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e950usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep1_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e954usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep1_dtxfsts(self) -> crate::common::Reg<regs::Diep1Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e958usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep2_ctl(self) -> crate::common::Reg<regs::Diep2Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e960usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep2_int(self) -> crate::common::Reg<regs::Diep2Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e968usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep2_tsiz(self) -> crate::common::Reg<regs::Diep2Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e970usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep2_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e974usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep2_dtxfsts(self) -> crate::common::Reg<regs::Diep2Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e978usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep3_ctl(self) -> crate::common::Reg<regs::Diep3Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e980usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep3_int(self) -> crate::common::Reg<regs::Diep3Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e988usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep3_tsiz(self) -> crate::common::Reg<regs::Diep3Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e990usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep3_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e994usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep3_dtxfsts(self) -> crate::common::Reg<regs::Diep3Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e998usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep4_ctl(self) -> crate::common::Reg<regs::Diep4Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9a0usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep4_int(self) -> crate::common::Reg<regs::Diep4Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9a8usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep4_tsiz(self) -> crate::common::Reg<regs::Diep4Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9b0usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep4_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9b4usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep4_dtxfsts(self) -> crate::common::Reg<regs::Diep4Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9b8usize) as _) }
-    }
-    #[doc = "Device Control IN Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn diep5_ctl(self) -> crate::common::Reg<regs::Diep5Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9c0usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn diep5_int(self) -> crate::common::Reg<regs::Diep5Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9c8usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn diep5_tsiz(self) -> crate::common::Reg<regs::Diep5Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9d0usize) as _) }
-    }
-    #[doc = "Device IN Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn diep5_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9d4usize) as _) }
-    }
-    #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-    #[inline(always)]
-    pub const fn diep5_dtxfsts(self) -> crate::common::Reg<regs::Diep5Dtxfsts, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_e9d8usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint 0 Control Register."]
-    #[inline(always)]
-    pub const fn doep0ctl(self) -> crate::common::Reg<regs::Doep0ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb00usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint 0 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep0int(self) -> crate::common::Reg<regs::Doep0int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb08usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint 0 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep0tsiz(self) -> crate::common::Reg<regs::Doep0tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb10usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint 0 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep0dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb14usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep0_ctl(self) -> crate::common::Reg<regs::Doep0Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb20usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep0_int(self) -> crate::common::Reg<regs::Doep0Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb28usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep0_tsiz(self) -> crate::common::Reg<regs::Doep0Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb30usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep0_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb34usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep1_ctl(self) -> crate::common::Reg<regs::Doep1Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb40usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep1_int(self) -> crate::common::Reg<regs::Doep1Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb48usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep1_tsiz(self) -> crate::common::Reg<regs::Doep1Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb50usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep1_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb54usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep2_ctl(self) -> crate::common::Reg<regs::Doep2Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb60usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep2_int(self) -> crate::common::Reg<regs::Doep2Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb68usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep2_tsiz(self) -> crate::common::Reg<regs::Doep2Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb70usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep2_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb74usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep3_ctl(self) -> crate::common::Reg<regs::Doep3Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb80usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep3_int(self) -> crate::common::Reg<regs::Doep3Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb88usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep3_tsiz(self) -> crate::common::Reg<regs::Doep3Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb90usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep3_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eb94usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep4_ctl(self) -> crate::common::Reg<regs::Doep4Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eba0usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep4_int(self) -> crate::common::Reg<regs::Doep4Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_eba8usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep4_tsiz(self) -> crate::common::Reg<regs::Doep4Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebb0usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep4_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebb4usize) as _) }
-    }
-    #[doc = "Device Control OUT Endpoint x+1 Control Register."]
-    #[inline(always)]
-    pub const fn doep5_ctl(self) -> crate::common::Reg<regs::Doep5Ctl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebc0usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-    #[inline(always)]
-    pub const fn doep5_int(self) -> crate::common::Reg<regs::Doep5Int, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebc8usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-    #[inline(always)]
-    pub const fn doep5_tsiz(self) -> crate::common::Reg<regs::Doep5Tsiz, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebd0usize) as _) }
-    }
-    #[doc = "Device OUT Endpoint x+1 DMA Address Register."]
-    #[inline(always)]
-    pub const fn doep5_dmaaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x000d_ebd4usize) as _) }
+    pub const fn doep(self, n: usize) -> OutEndpoint {
+        assert!(n < 7usize);
+        unsafe { OutEndpoint::from_ptr(self.ptr.wrapping_add(0x000d_eb00usize + n * 32usize) as _) }
     }
     #[doc = "Power and Clock Gating Control Register."]
     #[inline(always)]

@@ -1,3 +1,39 @@
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct Bank {
+    ptr: *mut u8,
+}
+unsafe impl Send for Bank {}
+unsafe impl Sync for Bank {}
+impl Bank {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Address Timing Register 3."]
+    #[inline(always)]
+    pub const fn addrtiming(self) -> crate::common::Reg<regs::Addrtiming, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Read Timing Register 3."]
+    #[inline(always)]
+    pub const fn rdtiming(self) -> crate::common::Reg<regs::Rdtiming, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "Write Timing Register 3."]
+    #[inline(always)]
+    pub const fn wrtiming(self) -> crate::common::Reg<regs::Wrtiming, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "Polarity Register 3."]
+    #[inline(always)]
+    pub const fn polarity(self) -> crate::common::Reg<regs::Polarity, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    }
+}
 #[doc = "EBI."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ebi {
@@ -19,85 +55,16 @@ impl Ebi {
     pub const fn ctrl(self) -> crate::common::Reg<regs::Ctrl, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Address Timing Register."]
     #[inline(always)]
-    pub const fn addrtiming(self) -> crate::common::Reg<regs::Addrtiming, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Read Timing Register."]
-    #[inline(always)]
-    pub const fn rdtiming(self) -> crate::common::Reg<regs::Rdtiming, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Write Timing Register."]
-    #[inline(always)]
-    pub const fn wrtiming(self) -> crate::common::Reg<regs::Wrtiming, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "Polarity Register."]
-    #[inline(always)]
-    pub const fn polarity(self) -> crate::common::Reg<regs::Polarity, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Address Timing Register 1."]
-    #[inline(always)]
-    pub const fn addrtiming1(self) -> crate::common::Reg<regs::Addrtiming1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "Read Timing Register 1."]
-    #[inline(always)]
-    pub const fn rdtiming1(self) -> crate::common::Reg<regs::Rdtiming1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
-    }
-    #[doc = "Write Timing Register 1."]
-    #[inline(always)]
-    pub const fn wrtiming1(self) -> crate::common::Reg<regs::Wrtiming1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "Polarity Register 1."]
-    #[inline(always)]
-    pub const fn polarity1(self) -> crate::common::Reg<regs::Polarity1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Address Timing Register 2."]
-    #[inline(always)]
-    pub const fn addrtiming2(self) -> crate::common::Reg<regs::Addrtiming2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "Read Timing Register 2."]
-    #[inline(always)]
-    pub const fn rdtiming2(self) -> crate::common::Reg<regs::Rdtiming2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "Write Timing Register 2."]
-    #[inline(always)]
-    pub const fn wrtiming2(self) -> crate::common::Reg<regs::Wrtiming2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "Polarity Register 2."]
-    #[inline(always)]
-    pub const fn polarity2(self) -> crate::common::Reg<regs::Polarity2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "Address Timing Register 3."]
-    #[inline(always)]
-    pub const fn addrtiming3(self) -> crate::common::Reg<regs::Addrtiming3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "Read Timing Register 3."]
-    #[inline(always)]
-    pub const fn rdtiming3(self) -> crate::common::Reg<regs::Rdtiming3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-    #[doc = "Write Timing Register 3."]
-    #[inline(always)]
-    pub const fn wrtiming3(self) -> crate::common::Reg<regs::Wrtiming3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "Polarity Register 3."]
-    #[inline(always)]
-    pub const fn polarity3(self) -> crate::common::Reg<regs::Polarity3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
+    pub const fn bank(self, n: usize) -> Bank {
+        assert!(n < 4usize);
+        unsafe {
+            Bank::from_ptr(
+                self.ptr
+                    .wrapping_add(0x04usize + ([0usize, 20usize, 36usize, 52usize][n] as usize))
+                    as _,
+            )
+        }
     }
     #[doc = "Page Control Register."]
     #[inline(always)]
@@ -188,12 +155,12 @@ impl Ebi {
     }
     #[doc = "TFT Pixel 0 Register."]
     #[inline(always)]
-    pub const fn tftpixel0(self) -> crate::common::Reg<regs::Tftpixel0, crate::common::RW> {
+    pub const fn tftpixel0(self) -> crate::common::Reg<regs::Tftpixel, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
     }
     #[doc = "TFT Pixel 1 Register."]
     #[inline(always)]
-    pub const fn tftpixel1(self) -> crate::common::Reg<regs::Tftpixel1, crate::common::RW> {
+    pub const fn tftpixel1(self) -> crate::common::Reg<regs::Tftpixel, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
     }
     #[doc = "TFT Alpha Blending Result Pixel Register."]

@@ -278,24 +278,15 @@ gpio::vals::Etmtd0loc: missing
 gpio::vals::Etmtd1loc: missing
 gpio::vals::Etmtd2loc: missing
 gpio::vals::Etmtd3loc: missing
-lesense::vals::Prssel0: also has Prsch12..Prsch23
-lesense::vals::Prssel1: also has Prsch12..Prsch23
-lesense::vals::Prssel2: also has Prsch12..Prsch23
-lesense::vals::Prssel3: also has Prsch12..Prsch23
+lesense::vals::DecctrlPrssel: also has Prsch12..Prsch23
 lesense::vals::Prssel: also has Prsch12..Prsch23
 msc::regs::Ramctrl.ram1cacheen(): missing
 msc::regs::Ramctrl.ramcacheen(): missing
-smu::regs::Ppupatd0.crypto1(): missing
-smu::regs::Ppupatd0.pcnt0(): missing
-smu::regs::Ppupatd0.pcnt1(): missing
-smu::regs::Ppupatd0.pcnt2(): missing
+smu::regs::Ppupatd0.pcnt(): missing
 smu::vals::Periphid: also has Acmp2..Acmp3, Adc1, Can0..Can1, Ebi, Eth, I2c2, Lcd, Letimer1, Leuart1, Qspi0, Rtc, Sdio, Timer2..Timer6, Uart0..Uart1, Usart4..Usart5, Usb, Wtimer2..Wtimer3
 smu::vals::Periphid: missing Crypto1
-vdac::vals::Ch0ctrlPrssel: also has Prsch12..Prsch23
-vdac::vals::Ch1ctrlPrssel: also has Prsch12..Prsch23
-vdac::vals::Opa0CtrlPrssel: also has Prsch12..Prsch23
-vdac::vals::Opa1CtrlPrssel: also has Prsch12..Prsch23
-vdac::vals::Opa2CtrlPrssel: also has Prsch12..Prsch23
+vdac::vals::ChCtrlPrssel: also has Prsch12..Prsch23
+vdac::vals::OpaCtrlPrssel: also has Prsch12..Prsch23
 
 # efm32pg12b -> efm32gg11, what efm32pg1b doesn't have: compiles, but the positions, values or sizes are different
 
@@ -306,37 +297,31 @@ cmu::regs::Lfbclken0.csen(): bit 2 -> 3
 cmu::regs::Lfbclken0.systick(): bit 0 -> 2
 cmu::regs::Lfbpresc0.csen(): bit 8 -> 12
 cmu::regs::Lfbpresc0.systick(): bit 0 -> 8
-smu::regs::Ppupatd0.adc0(): bit 2 -> 4
+smu::regs::Ppupatd0.adc(): bit 2 -> 4
 smu::regs::Ppupatd0.cmu(): bit 5 -> 8
 smu::regs::Ppupatd0.cryotimer(): bit 7 -> 9
-smu::regs::Ppupatd0.crypto0(): bit 8 -> 10
+smu::regs::Ppupatd0.crypto(): bit 8 -> 10
+smu::regs::Ppupatd0.crypto(n): 2 -> 1 elements
 smu::regs::Ppupatd0.csen(): bit 10 -> 11
 smu::regs::Ppupatd0.emu(): bit 13 -> 15
 smu::regs::Ppupatd0.fpueh(): bit 14 -> 17
 smu::regs::Ppupatd0.gpcrc(): bit 16 -> 18
 smu::regs::Ppupatd0.gpio(): bit 17 -> 19
-smu::regs::Ppupatd0.i2c0(): bit 18 -> 20
-smu::regs::Ppupatd0.i2c1(): bit 19 -> 21
-smu::regs::Ppupatd0.idac0(): bit 20 -> 23
+smu::regs::Ppupatd0.i2c(): bit 18 -> 20
+smu::regs::Ppupatd0.idac(): bit 20 -> 23
 smu::regs::Ppupatd0.ldma(): bit 22 -> 26
 smu::regs::Ppupatd0.lesense(): bit 23 -> 27
-smu::regs::Ppupatd0.letimer0(): bit 24 -> 28
-smu::regs::Ppupatd0.leuart0(): bit 25 -> 30
+smu::regs::Ppupatd0.letimer(): bit 24 -> 28
+smu::regs::Ppupatd0.leuart(): bit 25 -> 30
 smu::regs::Ppupatd0.msc(): bit 21 -> 24
 smu::regs::Ppupatd0.prs(): bit 12 -> 13
-smu::regs::Ppupatd0.vdac0(): bit 11 -> 12
+smu::regs::Ppupatd0.vdac(): bit 11 -> 12
 smu::regs::Ppupatd1.rmu(): bit 1 -> 4
 smu::regs::Ppupatd1.rtcc(): bit 2 -> 6
 smu::regs::Ppupatd1.smu(): bit 3 -> 8
-smu::regs::Ppupatd1.timer0(): bit 5 -> 9
-smu::regs::Ppupatd1.timer1(): bit 6 -> 10
+smu::regs::Ppupatd1.timer(): bit 5 -> 9
 smu::regs::Ppupatd1.trng0(): bit 7 -> 16
-smu::regs::Ppupatd1.usart0(): bit 8 -> 19
-smu::regs::Ppupatd1.usart1(): bit 9 -> 20
-smu::regs::Ppupatd1.usart2(): bit 10 -> 21
-smu::regs::Ppupatd1.usart3(): bit 11 -> 22
-smu::regs::Ppupatd1.wdog0(): bit 12 -> 26
-smu::regs::Ppupatd1.wdog1(): bit 13 -> 27
-smu::regs::Ppupatd1.wtimer0(): bit 14 -> 28
-smu::regs::Ppupatd1.wtimer1(): bit 15 -> 29
+smu::regs::Ppupatd1.usart(): bit 8 -> 19
+smu::regs::Ppupatd1.wdog(): bit 12 -> 26
+smu::regs::Ppupatd1.wtimer(): bit 14 -> 28
 smu::vals::Periphid: Adc0 2 -> 4, Cmu 5 -> 8, Cryotimer 7 -> 9, Crypto0 8 -> 10, Csen 10 -> 11, Emu 13 -> 15, Fpueh 14 -> 17, Gpcrc 16 -> 18, Gpio 17 -> 19, I2c0 18 -> 20, I2c1 19 -> 21, Idac0 20 -> 23, Ldma 22 -> 26, Lesense 23 -> 27, Letimer0 24 -> 28, Leuart0 25 -> 30, Msc 21 -> 24, Pcnt0 27 -> 32, Pcnt1 28 -> 33, Pcnt2 29 -> 34, Prs 12 -> 13, Rmu 33 -> 36, Rtcc 34 -> 38, Smu 35 -> 40, Timer0 37 -> 41, Timer1 38 -> 42, Trng0 39 -> 48, Usart0 40 -> 51, Usart1 41 -> 52, Usart2 42 -> 53, Usart3 43 -> 54, Vdac0 11 -> 12, Wdog0 44 -> 58, Wdog1 45 -> 59, Wtimer0 46 -> 60, Wtimer1 47 -> 61

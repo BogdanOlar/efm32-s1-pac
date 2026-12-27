@@ -6,194 +6,34 @@ impl Altexconf {
     #[doc = "ALTEX0 Idle Phase Configuration."]
     #[must_use]
     #[inline(always)]
-    pub const fn idleconf0(&self) -> super::vals::Idleconf0 {
-        let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Idleconf0::from_bits(val as u8)
+    pub const fn idleconf(&self, n: usize) -> super::vals::AltexconfIdleconf {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::AltexconfIdleconf::from_bits(val as u8)
     }
     #[doc = "ALTEX0 Idle Phase Configuration."]
     #[inline(always)]
-    pub const fn set_idleconf0(&mut self, val: super::vals::Idleconf0) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "ALTEX1 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf1(&self) -> super::vals::Idleconf1 {
-        let val = (self.0 >> 2usize) & 0x03;
-        super::vals::Idleconf1::from_bits(val as u8)
-    }
-    #[doc = "ALTEX1 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf1(&mut self, val: super::vals::Idleconf1) {
-        self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-    }
-    #[doc = "ALTEX2 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf2(&self) -> super::vals::Idleconf2 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Idleconf2::from_bits(val as u8)
-    }
-    #[doc = "ALTEX2 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf2(&mut self, val: super::vals::Idleconf2) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-    }
-    #[doc = "ALTEX3 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf3(&self) -> super::vals::Idleconf3 {
-        let val = (self.0 >> 6usize) & 0x03;
-        super::vals::Idleconf3::from_bits(val as u8)
-    }
-    #[doc = "ALTEX3 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf3(&mut self, val: super::vals::Idleconf3) {
-        self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
-    }
-    #[doc = "ALTEX4 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf4(&self) -> super::vals::Idleconf4 {
-        let val = (self.0 >> 8usize) & 0x03;
-        super::vals::Idleconf4::from_bits(val as u8)
-    }
-    #[doc = "ALTEX4 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf4(&mut self, val: super::vals::Idleconf4) {
-        self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
-    }
-    #[doc = "ALTEX5 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf5(&self) -> super::vals::Idleconf5 {
-        let val = (self.0 >> 10usize) & 0x03;
-        super::vals::Idleconf5::from_bits(val as u8)
-    }
-    #[doc = "ALTEX5 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf5(&mut self, val: super::vals::Idleconf5) {
-        self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
-    }
-    #[doc = "ALTEX6 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf6(&self) -> super::vals::Idleconf6 {
-        let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Idleconf6::from_bits(val as u8)
-    }
-    #[doc = "ALTEX6 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf6(&mut self, val: super::vals::Idleconf6) {
-        self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
-    }
-    #[doc = "ALTEX7 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn idleconf7(&self) -> super::vals::Idleconf7 {
-        let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Idleconf7::from_bits(val as u8)
-    }
-    #[doc = "ALTEX7 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_idleconf7(&mut self, val: super::vals::Idleconf7) {
-        self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
+    pub const fn set_idleconf(&mut self, n: usize, val: super::vals::AltexconfIdleconf) {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "ALTEX0 Always Excite Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn aex0(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn aex(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ALTEX0 Always Excite Enable."]
     #[inline(always)]
-    pub const fn set_aex0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "ALTEX1 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex1(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX1 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "ALTEX2 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex2(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX2 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "ALTEX3 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex3(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX3 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "ALTEX4 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex4(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX4 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "ALTEX5 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex5(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX5 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "ALTEX6 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex6(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX6 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-    }
-    #[doc = "ALTEX7 Always Excite Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn aex7(&self) -> bool {
-        let val = (self.0 >> 23usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX7 Always Excite Enable."]
-    #[inline(always)]
-    pub const fn set_aex7(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+    pub const fn set_aex(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Altexconf {
@@ -205,22 +45,22 @@ impl Default for Altexconf {
 impl core::fmt::Debug for Altexconf {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Altexconf")
-            .field("idleconf0", &self.idleconf0())
-            .field("idleconf1", &self.idleconf1())
-            .field("idleconf2", &self.idleconf2())
-            .field("idleconf3", &self.idleconf3())
-            .field("idleconf4", &self.idleconf4())
-            .field("idleconf5", &self.idleconf5())
-            .field("idleconf6", &self.idleconf6())
-            .field("idleconf7", &self.idleconf7())
-            .field("aex0", &self.aex0())
-            .field("aex1", &self.aex1())
-            .field("aex2", &self.aex2())
-            .field("aex3", &self.aex3())
-            .field("aex4", &self.aex4())
-            .field("aex5", &self.aex5())
-            .field("aex6", &self.aex6())
-            .field("aex7", &self.aex7())
+            .field("idleconf[0]", &self.idleconf(0usize))
+            .field("idleconf[1]", &self.idleconf(1usize))
+            .field("idleconf[2]", &self.idleconf(2usize))
+            .field("idleconf[3]", &self.idleconf(3usize))
+            .field("idleconf[4]", &self.idleconf(4usize))
+            .field("idleconf[5]", &self.idleconf(5usize))
+            .field("idleconf[6]", &self.idleconf(6usize))
+            .field("idleconf[7]", &self.idleconf(7usize))
+            .field("aex[0]", &self.aex(0usize))
+            .field("aex[1]", &self.aex(1usize))
+            .field("aex[2]", &self.aex(2usize))
+            .field("aex[3]", &self.aex(3usize))
+            .field("aex[4]", &self.aex(4usize))
+            .field("aex[5]", &self.aex(5usize))
+            .field("aex[6]", &self.aex(6usize))
+            .field("aex[7]", &self.aex(7usize))
             .finish()
     }
 }
@@ -229,23 +69,23 @@ impl defmt::Format for Altexconf {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Altexconf {{ idleconf0: {:?}, idleconf1: {:?}, idleconf2: {:?}, idleconf3: {:?}, idleconf4: {:?}, idleconf5: {:?}, idleconf6: {:?}, idleconf7: {:?}, aex0: {=bool:?}, aex1: {=bool:?}, aex2: {=bool:?}, aex3: {=bool:?}, aex4: {=bool:?}, aex5: {=bool:?}, aex6: {=bool:?}, aex7: {=bool:?} }}",
-            self.idleconf0(),
-            self.idleconf1(),
-            self.idleconf2(),
-            self.idleconf3(),
-            self.idleconf4(),
-            self.idleconf5(),
-            self.idleconf6(),
-            self.idleconf7(),
-            self.aex0(),
-            self.aex1(),
-            self.aex2(),
-            self.aex3(),
-            self.aex4(),
-            self.aex5(),
-            self.aex6(),
-            self.aex7()
+            "Altexconf {{ idleconf[0]: {:?}, idleconf[1]: {:?}, idleconf[2]: {:?}, idleconf[3]: {:?}, idleconf[4]: {:?}, idleconf[5]: {:?}, idleconf[6]: {:?}, idleconf[7]: {:?}, aex[0]: {=bool:?}, aex[1]: {=bool:?}, aex[2]: {=bool:?}, aex[3]: {=bool:?}, aex[4]: {=bool:?}, aex[5]: {=bool:?}, aex[6]: {=bool:?}, aex[7]: {=bool:?} }}",
+            self.idleconf(0usize),
+            self.idleconf(1usize),
+            self.idleconf(2usize),
+            self.idleconf(3usize),
+            self.idleconf(4usize),
+            self.idleconf(5usize),
+            self.idleconf(6usize),
+            self.idleconf(7usize),
+            self.aex(0usize),
+            self.aex(1usize),
+            self.aex(2usize),
+            self.aex(3usize),
+            self.aex(4usize),
+            self.aex(5usize),
+            self.aex(6usize),
+            self.aex(7usize)
         )
     }
 }
@@ -289,8 +129,8 @@ impl defmt::Format for Biasctrl {
 #[doc = "Scan Results."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf0Data(pub u32);
-impl Buf0Data {
+pub struct Buf(pub u32);
+impl Buf {
     #[doc = "Scan Result Buffer."]
     #[must_use]
     #[inline(always)]
@@ -316,851 +156,26 @@ impl Buf0Data {
         self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
     }
 }
-impl Default for Buf0Data {
+impl Default for Buf {
     #[inline(always)]
-    fn default() -> Buf0Data {
-        Buf0Data(0)
+    fn default() -> Buf {
+        Buf(0)
     }
 }
-impl core::fmt::Debug for Buf0Data {
+impl core::fmt::Debug for Buf {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf0Data")
+        f.debug_struct("Buf")
             .field("data", &self.data())
             .field("datasrc", &self.datasrc())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Buf0Data {
+impl defmt::Format for Buf {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Buf0Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf10Data(pub u32);
-impl Buf10Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf10Data {
-    #[inline(always)]
-    fn default() -> Buf10Data {
-        Buf10Data(0)
-    }
-}
-impl core::fmt::Debug for Buf10Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf10Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf10Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf10Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf11Data(pub u32);
-impl Buf11Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf11Data {
-    #[inline(always)]
-    fn default() -> Buf11Data {
-        Buf11Data(0)
-    }
-}
-impl core::fmt::Debug for Buf11Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf11Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf11Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf11Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf12Data(pub u32);
-impl Buf12Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf12Data {
-    #[inline(always)]
-    fn default() -> Buf12Data {
-        Buf12Data(0)
-    }
-}
-impl core::fmt::Debug for Buf12Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf12Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf12Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf12Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf13Data(pub u32);
-impl Buf13Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf13Data {
-    #[inline(always)]
-    fn default() -> Buf13Data {
-        Buf13Data(0)
-    }
-}
-impl core::fmt::Debug for Buf13Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf13Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf13Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf13Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf14Data(pub u32);
-impl Buf14Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf14Data {
-    #[inline(always)]
-    fn default() -> Buf14Data {
-        Buf14Data(0)
-    }
-}
-impl core::fmt::Debug for Buf14Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf14Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf14Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf14Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf15Data(pub u32);
-impl Buf15Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf15Data {
-    #[inline(always)]
-    fn default() -> Buf15Data {
-        Buf15Data(0)
-    }
-}
-impl core::fmt::Debug for Buf15Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf15Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf15Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf15Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf1Data(pub u32);
-impl Buf1Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf1Data {
-    #[inline(always)]
-    fn default() -> Buf1Data {
-        Buf1Data(0)
-    }
-}
-impl core::fmt::Debug for Buf1Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf1Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf1Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf1Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf2Data(pub u32);
-impl Buf2Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf2Data {
-    #[inline(always)]
-    fn default() -> Buf2Data {
-        Buf2Data(0)
-    }
-}
-impl core::fmt::Debug for Buf2Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf2Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf2Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf2Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf3Data(pub u32);
-impl Buf3Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf3Data {
-    #[inline(always)]
-    fn default() -> Buf3Data {
-        Buf3Data(0)
-    }
-}
-impl core::fmt::Debug for Buf3Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf3Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf3Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf3Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf4Data(pub u32);
-impl Buf4Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf4Data {
-    #[inline(always)]
-    fn default() -> Buf4Data {
-        Buf4Data(0)
-    }
-}
-impl core::fmt::Debug for Buf4Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf4Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf4Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf4Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf5Data(pub u32);
-impl Buf5Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf5Data {
-    #[inline(always)]
-    fn default() -> Buf5Data {
-        Buf5Data(0)
-    }
-}
-impl core::fmt::Debug for Buf5Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf5Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf5Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf5Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf6Data(pub u32);
-impl Buf6Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf6Data {
-    #[inline(always)]
-    fn default() -> Buf6Data {
-        Buf6Data(0)
-    }
-}
-impl core::fmt::Debug for Buf6Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf6Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf6Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf6Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf7Data(pub u32);
-impl Buf7Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf7Data {
-    #[inline(always)]
-    fn default() -> Buf7Data {
-        Buf7Data(0)
-    }
-}
-impl core::fmt::Debug for Buf7Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf7Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf7Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf7Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf8Data(pub u32);
-impl Buf8Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf8Data {
-    #[inline(always)]
-    fn default() -> Buf8Data {
-        Buf8Data(0)
-    }
-}
-impl core::fmt::Debug for Buf8Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf8Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf8Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf8Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
-            self.data(),
-            self.datasrc()
-        )
-    }
-}
-#[doc = "Scan Results."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Buf9Data(pub u32);
-impl Buf9Data {
-    #[doc = "Scan Result Buffer."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Scan Result Buffer."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Result Data Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn datasrc(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Result Data Source."]
-    #[inline(always)]
-    pub const fn set_datasrc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-    }
-}
-impl Default for Buf9Data {
-    #[inline(always)]
-    fn default() -> Buf9Data {
-        Buf9Data(0)
-    }
-}
-impl core::fmt::Debug for Buf9Data {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Buf9Data")
-            .field("data", &self.data())
-            .field("datasrc", &self.datasrc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Buf9Data {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Buf9Data {{ data: {=u16:?}, datasrc: {=u8:?} }}",
+            "Buf {{ data: {=u16:?}, datasrc: {=u8:?} }}",
             self.data(),
             self.datasrc()
         )
@@ -1224,8 +239,8 @@ impl defmt::Format for Bufdata {
 #[doc = "Scan Configuration."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch0Eval(pub u32);
-impl Ch0Eval {
+pub struct ChEval(pub u32);
+impl ChEval {
     #[doc = "Decision Threshold for Sensor Data."]
     #[must_use]
     #[inline(always)]
@@ -1265,13 +280,13 @@ impl Ch0Eval {
     #[doc = "Enable Storing of Sensor Sample in Result Buffer."]
     #[must_use]
     #[inline(always)]
-    pub const fn strsample(&self) -> super::vals::Ch0EvalStrsample {
+    pub const fn strsample(&self) -> super::vals::ChEvalStrsample {
         let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Ch0EvalStrsample::from_bits(val as u8)
+        super::vals::ChEvalStrsample::from_bits(val as u8)
     }
     #[doc = "Enable Storing of Sensor Sample in Result Buffer."]
     #[inline(always)]
-    pub const fn set_strsample(&mut self, val: super::vals::Ch0EvalStrsample) {
+    pub const fn set_strsample(&mut self, val: super::vals::ChEvalStrsample) {
         self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
     }
     #[doc = "Enable Inversion of Result."]
@@ -1289,25 +304,25 @@ impl Ch0Eval {
     #[doc = "Configure Evaluation Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn mode(&self) -> super::vals::Ch0EvalMode {
+    pub const fn mode(&self) -> super::vals::ChEvalMode {
         let val = (self.0 >> 21usize) & 0x03;
-        super::vals::Ch0EvalMode::from_bits(val as u8)
+        super::vals::ChEvalMode::from_bits(val as u8)
     }
     #[doc = "Configure Evaluation Mode."]
     #[inline(always)]
-    pub const fn set_mode(&mut self, val: super::vals::Ch0EvalMode) {
+    pub const fn set_mode(&mut self, val: super::vals::ChEvalMode) {
         self.0 = (self.0 & !(0x03 << 21usize)) | (((val.to_bits() as u32) & 0x03) << 21usize);
     }
 }
-impl Default for Ch0Eval {
+impl Default for ChEval {
     #[inline(always)]
-    fn default() -> Ch0Eval {
-        Ch0Eval(0)
+    fn default() -> ChEval {
+        ChEval(0)
     }
 }
-impl core::fmt::Debug for Ch0Eval {
+impl core::fmt::Debug for ChEval {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch0Eval")
+        f.debug_struct("ChEval")
             .field("compthres", &self.compthres())
             .field("comp", &self.comp())
             .field("decode", &self.decode())
@@ -1318,11 +333,11 @@ impl core::fmt::Debug for Ch0Eval {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ch0Eval {
+impl defmt::Format for ChEval {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ch0Eval {{ compthres: {=u16:?}, comp: {=bool:?}, decode: {=bool:?}, strsample: {:?}, scanresinv: {=bool:?}, mode: {:?} }}",
+            "ChEval {{ compthres: {=u16:?}, comp: {=bool:?}, decode: {=bool:?}, strsample: {:?}, scanresinv: {=bool:?}, mode: {:?} }}",
             self.compthres(),
             self.comp(),
             self.decode(),
@@ -1335,8 +350,8 @@ impl defmt::Format for Ch0Eval {
 #[doc = "Scan Configuration."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch0Interact(pub u32);
-impl Ch0Interact {
+pub struct ChInteract(pub u32);
+impl ChInteract {
     #[doc = "ACMP Threshold or VDAC Data."]
     #[must_use]
     #[inline(always)]
@@ -1352,37 +367,37 @@ impl Ch0Interact {
     #[doc = "Select Sample Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn sample(&self) -> super::vals::Ch0InteractSample {
+    pub const fn sample(&self) -> super::vals::ChInteractSample {
         let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Ch0InteractSample::from_bits(val as u8)
+        super::vals::ChInteractSample::from_bits(val as u8)
     }
     #[doc = "Select Sample Mode."]
     #[inline(always)]
-    pub const fn set_sample(&mut self, val: super::vals::Ch0InteractSample) {
+    pub const fn set_sample(&mut self, val: super::vals::ChInteractSample) {
         self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
     }
     #[doc = "Enable Interrupt Generation."]
     #[must_use]
     #[inline(always)]
-    pub const fn setif(&self) -> super::vals::Ch0InteractSetif {
+    pub const fn setif(&self) -> super::vals::ChInteractSetif {
         let val = (self.0 >> 14usize) & 0x07;
-        super::vals::Ch0InteractSetif::from_bits(val as u8)
+        super::vals::ChInteractSetif::from_bits(val as u8)
     }
     #[doc = "Enable Interrupt Generation."]
     #[inline(always)]
-    pub const fn set_setif(&mut self, val: super::vals::Ch0InteractSetif) {
+    pub const fn set_setif(&mut self, val: super::vals::ChInteractSetif) {
         self.0 = (self.0 & !(0x07 << 14usize)) | (((val.to_bits() as u32) & 0x07) << 14usize);
     }
     #[doc = "Set GPIO Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn exmode(&self) -> super::vals::Ch0InteractExmode {
+    pub const fn exmode(&self) -> super::vals::ChInteractExmode {
         let val = (self.0 >> 17usize) & 0x03;
-        super::vals::Ch0InteractExmode::from_bits(val as u8)
+        super::vals::ChInteractExmode::from_bits(val as u8)
     }
     #[doc = "Set GPIO Mode."]
     #[inline(always)]
-    pub const fn set_exmode(&mut self, val: super::vals::Ch0InteractExmode) {
+    pub const fn set_exmode(&mut self, val: super::vals::ChInteractExmode) {
         self.0 = (self.0 & !(0x03 << 17usize)) | (((val.to_bits() as u32) & 0x03) << 17usize);
     }
     #[doc = "Select Clock Used for Excitation Timing."]
@@ -1422,15 +437,15 @@ impl Ch0Interact {
         self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
     }
 }
-impl Default for Ch0Interact {
+impl Default for ChInteract {
     #[inline(always)]
-    fn default() -> Ch0Interact {
-        Ch0Interact(0)
+    fn default() -> ChInteract {
+        ChInteract(0)
     }
 }
-impl core::fmt::Debug for Ch0Interact {
+impl core::fmt::Debug for ChInteract {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch0Interact")
+        f.debug_struct("ChInteract")
             .field("thres", &self.thres())
             .field("sample", &self.sample())
             .field("setif", &self.setif())
@@ -1442,11 +457,11 @@ impl core::fmt::Debug for Ch0Interact {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ch0Interact {
+impl defmt::Format for ChInteract {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ch0Interact {{ thres: {=u16:?}, sample: {:?}, setif: {:?}, exmode: {:?}, exclk: {=bool:?}, sampleclk: {=bool:?}, altex: {=bool:?} }}",
+            "ChInteract {{ thres: {=u16:?}, sample: {:?}, setif: {:?}, exmode: {:?}, exclk: {=bool:?}, sampleclk: {=bool:?}, altex: {=bool:?} }}",
             self.thres(),
             self.sample(),
             self.setif(),
@@ -1460,8 +475,8 @@ impl defmt::Format for Ch0Interact {
 #[doc = "Scan Configuration."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch0Timing(pub u32);
-impl Ch0Timing {
+pub struct ChTiming(pub u32);
+impl ChTiming {
     #[doc = "Set Excitation Time."]
     #[must_use]
     #[inline(always)]
@@ -1499,15 +514,15 @@ impl Ch0Timing {
         self.0 = (self.0 & !(0x03ff << 14usize)) | (((val as u32) & 0x03ff) << 14usize);
     }
 }
-impl Default for Ch0Timing {
+impl Default for ChTiming {
     #[inline(always)]
-    fn default() -> Ch0Timing {
-        Ch0Timing(0)
+    fn default() -> ChTiming {
+        ChTiming(0)
     }
 }
-impl core::fmt::Debug for Ch0Timing {
+impl core::fmt::Debug for ChTiming {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ch0Timing")
+        f.debug_struct("ChTiming")
             .field("extime", &self.extime())
             .field("sampledly", &self.sampledly())
             .field("measuredly", &self.measuredly())
@@ -1515,11 +530,11 @@ impl core::fmt::Debug for Ch0Timing {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ch0Timing {
+impl defmt::Format for ChTiming {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ch0Timing {{ extime: {=u8:?}, sampledly: {=u8:?}, measuredly: {=u16:?} }}",
+            "ChTiming {{ extime: {=u8:?}, sampledly: {=u8:?}, measuredly: {=u16:?} }}",
             self.extime(),
             self.sampledly(),
             self.measuredly()
@@ -1892,38 +907,18 @@ impl Decctrl {
     #[doc = "Enable Decoder Hysteresis on PRS0 Output."]
     #[must_use]
     #[inline(always)]
-    pub const fn hystprs0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn hystprs(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Enable Decoder Hysteresis on PRS0 Output."]
     #[inline(always)]
-    pub const fn set_hystprs0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Enable Decoder Hysteresis on PRS1 Output."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn hystprs1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Decoder Hysteresis on PRS1 Output."]
-    #[inline(always)]
-    pub const fn set_hystprs1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Enable Decoder Hysteresis on PRS2 Output."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn hystprs2(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Decoder Hysteresis on PRS2 Output."]
-    #[inline(always)]
-    pub const fn set_hystprs2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_hystprs(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enable Decoder Hysteresis on Interrupt Requests."]
     #[must_use]
@@ -1964,50 +959,18 @@ impl Decctrl {
     #[doc = "LESENSE Decoder PRS Input 0 Configuration."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel0(&self) -> super::vals::Prssel0 {
-        let val = (self.0 >> 10usize) & 0x0f;
-        super::vals::Prssel0::from_bits(val as u8)
+    pub const fn prssel(&self, n: usize) -> super::vals::DecctrlPrssel {
+        assert!(n < 4usize);
+        let offs = 10usize + n * 5usize;
+        let val = (self.0 >> offs) & 0x0f;
+        super::vals::DecctrlPrssel::from_bits(val as u8)
     }
     #[doc = "LESENSE Decoder PRS Input 0 Configuration."]
     #[inline(always)]
-    pub const fn set_prssel0(&mut self, val: super::vals::Prssel0) {
-        self.0 = (self.0 & !(0x0f << 10usize)) | (((val.to_bits() as u32) & 0x0f) << 10usize);
-    }
-    #[doc = "LESENSE Decoder PRS Input 1 Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prssel1(&self) -> super::vals::Prssel1 {
-        let val = (self.0 >> 15usize) & 0x0f;
-        super::vals::Prssel1::from_bits(val as u8)
-    }
-    #[doc = "LESENSE Decoder PRS Input 1 Configuration."]
-    #[inline(always)]
-    pub const fn set_prssel1(&mut self, val: super::vals::Prssel1) {
-        self.0 = (self.0 & !(0x0f << 15usize)) | (((val.to_bits() as u32) & 0x0f) << 15usize);
-    }
-    #[doc = "LESENSE Decoder PRS Input 2 Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prssel2(&self) -> super::vals::Prssel2 {
-        let val = (self.0 >> 20usize) & 0x0f;
-        super::vals::Prssel2::from_bits(val as u8)
-    }
-    #[doc = "LESENSE Decoder PRS Input 2 Configuration."]
-    #[inline(always)]
-    pub const fn set_prssel2(&mut self, val: super::vals::Prssel2) {
-        self.0 = (self.0 & !(0x0f << 20usize)) | (((val.to_bits() as u32) & 0x0f) << 20usize);
-    }
-    #[doc = "LESENSE Decoder PRS Input 3 Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prssel3(&self) -> super::vals::Prssel3 {
-        let val = (self.0 >> 25usize) & 0x0f;
-        super::vals::Prssel3::from_bits(val as u8)
-    }
-    #[doc = "LESENSE Decoder PRS Input 3 Configuration."]
-    #[inline(always)]
-    pub const fn set_prssel3(&mut self, val: super::vals::Prssel3) {
-        self.0 = (self.0 & !(0x0f << 25usize)) | (((val.to_bits() as u32) & 0x0f) << 25usize);
+    pub const fn set_prssel(&mut self, n: usize, val: super::vals::DecctrlPrssel) {
+        assert!(n < 4usize);
+        let offs = 10usize + n * 5usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
 }
 impl Default for Decctrl {
@@ -2022,16 +985,16 @@ impl core::fmt::Debug for Decctrl {
             .field("disable", &self.disable())
             .field("errchk", &self.errchk())
             .field("intmap", &self.intmap())
-            .field("hystprs0", &self.hystprs0())
-            .field("hystprs1", &self.hystprs1())
-            .field("hystprs2", &self.hystprs2())
+            .field("hystprs[0]", &self.hystprs(0usize))
+            .field("hystprs[1]", &self.hystprs(1usize))
+            .field("hystprs[2]", &self.hystprs(2usize))
             .field("hystirq", &self.hystirq())
             .field("prscnt", &self.prscnt())
             .field("input", &self.input())
-            .field("prssel0", &self.prssel0())
-            .field("prssel1", &self.prssel1())
-            .field("prssel2", &self.prssel2())
-            .field("prssel3", &self.prssel3())
+            .field("prssel[0]", &self.prssel(0usize))
+            .field("prssel[1]", &self.prssel(1usize))
+            .field("prssel[2]", &self.prssel(2usize))
+            .field("prssel[3]", &self.prssel(3usize))
             .finish()
     }
 }
@@ -2040,20 +1003,20 @@ impl defmt::Format for Decctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Decctrl {{ disable: {=bool:?}, errchk: {=bool:?}, intmap: {=bool:?}, hystprs0: {=bool:?}, hystprs1: {=bool:?}, hystprs2: {=bool:?}, hystirq: {=bool:?}, prscnt: {=bool:?}, input: {=bool:?}, prssel0: {:?}, prssel1: {:?}, prssel2: {:?}, prssel3: {:?} }}",
+            "Decctrl {{ disable: {=bool:?}, errchk: {=bool:?}, intmap: {=bool:?}, hystprs[0]: {=bool:?}, hystprs[1]: {=bool:?}, hystprs[2]: {=bool:?}, hystirq: {=bool:?}, prscnt: {=bool:?}, input: {=bool:?}, prssel[0]: {:?}, prssel[1]: {:?}, prssel[2]: {:?}, prssel[3]: {:?} }}",
             self.disable(),
             self.errchk(),
             self.intmap(),
-            self.hystprs0(),
-            self.hystprs1(),
-            self.hystprs2(),
+            self.hystprs(0usize),
+            self.hystprs(1usize),
+            self.hystprs(2usize),
             self.hystirq(),
             self.prscnt(),
             self.input(),
-            self.prssel0(),
-            self.prssel1(),
-            self.prssel2(),
-            self.prssel3()
+            self.prssel(0usize),
+            self.prssel(1usize),
+            self.prssel(2usize),
+            self.prssel(3usize)
         )
     }
 }
@@ -2139,194 +1102,18 @@ impl Idleconf {
     #[doc = "Channel 0 Idle Phase Configuration."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0(&self) -> super::vals::Ch0 {
-        let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Ch0::from_bits(val as u8)
+    pub const fn ch(&self, n: usize) -> super::vals::IdleconfCh {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::IdleconfCh::from_bits(val as u8)
     }
     #[doc = "Channel 0 Idle Phase Configuration."]
     #[inline(always)]
-    pub const fn set_ch0(&mut self, val: super::vals::Ch0) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "Channel 1 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1(&self) -> super::vals::Ch1 {
-        let val = (self.0 >> 2usize) & 0x03;
-        super::vals::Ch1::from_bits(val as u8)
-    }
-    #[doc = "Channel 1 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch1(&mut self, val: super::vals::Ch1) {
-        self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-    }
-    #[doc = "Channel 2 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2(&self) -> super::vals::Ch2 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Ch2::from_bits(val as u8)
-    }
-    #[doc = "Channel 2 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch2(&mut self, val: super::vals::Ch2) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-    }
-    #[doc = "Channel 3 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3(&self) -> super::vals::Ch3 {
-        let val = (self.0 >> 6usize) & 0x03;
-        super::vals::Ch3::from_bits(val as u8)
-    }
-    #[doc = "Channel 3 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch3(&mut self, val: super::vals::Ch3) {
-        self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
-    }
-    #[doc = "Channel 4 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4(&self) -> super::vals::Ch4 {
-        let val = (self.0 >> 8usize) & 0x03;
-        super::vals::Ch4::from_bits(val as u8)
-    }
-    #[doc = "Channel 4 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch4(&mut self, val: super::vals::Ch4) {
-        self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
-    }
-    #[doc = "Channel 5 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5(&self) -> super::vals::Ch5 {
-        let val = (self.0 >> 10usize) & 0x03;
-        super::vals::Ch5::from_bits(val as u8)
-    }
-    #[doc = "Channel 5 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch5(&mut self, val: super::vals::Ch5) {
-        self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
-    }
-    #[doc = "Channel 6 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6(&self) -> super::vals::Ch6 {
-        let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Ch6::from_bits(val as u8)
-    }
-    #[doc = "Channel 6 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch6(&mut self, val: super::vals::Ch6) {
-        self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
-    }
-    #[doc = "Channel 7 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7(&self) -> super::vals::Ch7 {
-        let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Ch7::from_bits(val as u8)
-    }
-    #[doc = "Channel 7 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch7(&mut self, val: super::vals::Ch7) {
-        self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
-    }
-    #[doc = "Channel 8 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8(&self) -> super::vals::Ch8 {
-        let val = (self.0 >> 16usize) & 0x03;
-        super::vals::Ch8::from_bits(val as u8)
-    }
-    #[doc = "Channel 8 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch8(&mut self, val: super::vals::Ch8) {
-        self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-    }
-    #[doc = "Channel 9 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9(&self) -> super::vals::Ch9 {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Ch9::from_bits(val as u8)
-    }
-    #[doc = "Channel 9 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch9(&mut self, val: super::vals::Ch9) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Channel 10 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10(&self) -> super::vals::Ch10 {
-        let val = (self.0 >> 20usize) & 0x03;
-        super::vals::Ch10::from_bits(val as u8)
-    }
-    #[doc = "Channel 10 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch10(&mut self, val: super::vals::Ch10) {
-        self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-    }
-    #[doc = "Channel 11 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11(&self) -> super::vals::Ch11 {
-        let val = (self.0 >> 22usize) & 0x03;
-        super::vals::Ch11::from_bits(val as u8)
-    }
-    #[doc = "Channel 11 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch11(&mut self, val: super::vals::Ch11) {
-        self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
-    }
-    #[doc = "Channel 12 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12(&self) -> super::vals::Ch12 {
-        let val = (self.0 >> 24usize) & 0x03;
-        super::vals::Ch12::from_bits(val as u8)
-    }
-    #[doc = "Channel 12 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch12(&mut self, val: super::vals::Ch12) {
-        self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
-    }
-    #[doc = "Channel 13 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13(&self) -> super::vals::Ch13 {
-        let val = (self.0 >> 26usize) & 0x03;
-        super::vals::Ch13::from_bits(val as u8)
-    }
-    #[doc = "Channel 13 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch13(&mut self, val: super::vals::Ch13) {
-        self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
-    }
-    #[doc = "Channel 14 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14(&self) -> super::vals::Ch14 {
-        let val = (self.0 >> 28usize) & 0x03;
-        super::vals::Ch14::from_bits(val as u8)
-    }
-    #[doc = "Channel 14 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch14(&mut self, val: super::vals::Ch14) {
-        self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
-    }
-    #[doc = "Channel 15 Idle Phase Configuration."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15(&self) -> super::vals::Ch15 {
-        let val = (self.0 >> 30usize) & 0x03;
-        super::vals::Ch15::from_bits(val as u8)
-    }
-    #[doc = "Channel 15 Idle Phase Configuration."]
-    #[inline(always)]
-    pub const fn set_ch15(&mut self, val: super::vals::Ch15) {
-        self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
+    pub const fn set_ch(&mut self, n: usize, val: super::vals::IdleconfCh) {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
 }
 impl Default for Idleconf {
@@ -2338,22 +1125,22 @@ impl Default for Idleconf {
 impl core::fmt::Debug for Idleconf {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Idleconf")
-            .field("ch0", &self.ch0())
-            .field("ch1", &self.ch1())
-            .field("ch2", &self.ch2())
-            .field("ch3", &self.ch3())
-            .field("ch4", &self.ch4())
-            .field("ch5", &self.ch5())
-            .field("ch6", &self.ch6())
-            .field("ch7", &self.ch7())
-            .field("ch8", &self.ch8())
-            .field("ch9", &self.ch9())
-            .field("ch10", &self.ch10())
-            .field("ch11", &self.ch11())
-            .field("ch12", &self.ch12())
-            .field("ch13", &self.ch13())
-            .field("ch14", &self.ch14())
-            .field("ch15", &self.ch15())
+            .field("ch[0]", &self.ch(0usize))
+            .field("ch[1]", &self.ch(1usize))
+            .field("ch[2]", &self.ch(2usize))
+            .field("ch[3]", &self.ch(3usize))
+            .field("ch[4]", &self.ch(4usize))
+            .field("ch[5]", &self.ch(5usize))
+            .field("ch[6]", &self.ch(6usize))
+            .field("ch[7]", &self.ch(7usize))
+            .field("ch[8]", &self.ch(8usize))
+            .field("ch[9]", &self.ch(9usize))
+            .field("ch[10]", &self.ch(10usize))
+            .field("ch[11]", &self.ch(11usize))
+            .field("ch[12]", &self.ch(12usize))
+            .field("ch[13]", &self.ch(13usize))
+            .field("ch[14]", &self.ch(14usize))
+            .field("ch[15]", &self.ch(15usize))
             .finish()
     }
 }
@@ -2362,23 +1149,23 @@ impl defmt::Format for Idleconf {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Idleconf {{ ch0: {:?}, ch1: {:?}, ch2: {:?}, ch3: {:?}, ch4: {:?}, ch5: {:?}, ch6: {:?}, ch7: {:?}, ch8: {:?}, ch9: {:?}, ch10: {:?}, ch11: {:?}, ch12: {:?}, ch13: {:?}, ch14: {:?}, ch15: {:?} }}",
-            self.ch0(),
-            self.ch1(),
-            self.ch2(),
-            self.ch3(),
-            self.ch4(),
-            self.ch5(),
-            self.ch6(),
-            self.ch7(),
-            self.ch8(),
-            self.ch9(),
-            self.ch10(),
-            self.ch11(),
-            self.ch12(),
-            self.ch13(),
-            self.ch14(),
-            self.ch15()
+            "Idleconf {{ ch[0]: {:?}, ch[1]: {:?}, ch[2]: {:?}, ch[3]: {:?}, ch[4]: {:?}, ch[5]: {:?}, ch[6]: {:?}, ch[7]: {:?}, ch[8]: {:?}, ch[9]: {:?}, ch[10]: {:?}, ch[11]: {:?}, ch[12]: {:?}, ch[13]: {:?}, ch[14]: {:?}, ch[15]: {:?} }}",
+            self.ch(0usize),
+            self.ch(1usize),
+            self.ch(2usize),
+            self.ch(3usize),
+            self.ch(4usize),
+            self.ch(5usize),
+            self.ch(6usize),
+            self.ch(7usize),
+            self.ch(8usize),
+            self.ch(9usize),
+            self.ch(10usize),
+            self.ch(11usize),
+            self.ch(12usize),
+            self.ch(13usize),
+            self.ch(14usize),
+            self.ch(15usize)
         )
     }
 }
@@ -2390,194 +1177,18 @@ impl Ien {
     #[doc = "CH0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch(&self, n: usize) -> bool {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ch0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "CH1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "CH2 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH2 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "CH3 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH3 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "CH4 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH4 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "CH5 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH5 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "CH6 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH6 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "CH7 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH7 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch7(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "CH8 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH8 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch8(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "CH9 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH9 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch9(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "CH10 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH10 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch10(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "CH11 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH11 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch11(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "CH12 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH12 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch12(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "CH13 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH13 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch13(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "CH14 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH14 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch14(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "CH15 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH15 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ch15(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_ch(&mut self, n: usize, val: bool) {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "SCANCOMPLETE Interrupt Enable."]
     #[must_use]
@@ -2673,22 +1284,22 @@ impl Default for Ien {
 impl core::fmt::Debug for Ien {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ien")
-            .field("ch0", &self.ch0())
-            .field("ch1", &self.ch1())
-            .field("ch2", &self.ch2())
-            .field("ch3", &self.ch3())
-            .field("ch4", &self.ch4())
-            .field("ch5", &self.ch5())
-            .field("ch6", &self.ch6())
-            .field("ch7", &self.ch7())
-            .field("ch8", &self.ch8())
-            .field("ch9", &self.ch9())
-            .field("ch10", &self.ch10())
-            .field("ch11", &self.ch11())
-            .field("ch12", &self.ch12())
-            .field("ch13", &self.ch13())
-            .field("ch14", &self.ch14())
-            .field("ch15", &self.ch15())
+            .field("ch[0]", &self.ch(0usize))
+            .field("ch[1]", &self.ch(1usize))
+            .field("ch[2]", &self.ch(2usize))
+            .field("ch[3]", &self.ch(3usize))
+            .field("ch[4]", &self.ch(4usize))
+            .field("ch[5]", &self.ch(5usize))
+            .field("ch[6]", &self.ch(6usize))
+            .field("ch[7]", &self.ch(7usize))
+            .field("ch[8]", &self.ch(8usize))
+            .field("ch[9]", &self.ch(9usize))
+            .field("ch[10]", &self.ch(10usize))
+            .field("ch[11]", &self.ch(11usize))
+            .field("ch[12]", &self.ch(12usize))
+            .field("ch[13]", &self.ch(13usize))
+            .field("ch[14]", &self.ch(14usize))
+            .field("ch[15]", &self.ch(15usize))
             .field("scancomplete", &self.scancomplete())
             .field("dec", &self.dec())
             .field("decerr", &self.decerr())
@@ -2704,23 +1315,23 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ ch0: {=bool:?}, ch1: {=bool:?}, ch2: {=bool:?}, ch3: {=bool:?}, ch4: {=bool:?}, ch5: {=bool:?}, ch6: {=bool:?}, ch7: {=bool:?}, ch8: {=bool:?}, ch9: {=bool:?}, ch10: {=bool:?}, ch11: {=bool:?}, ch12: {=bool:?}, ch13: {=bool:?}, ch14: {=bool:?}, ch15: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
-            self.ch0(),
-            self.ch1(),
-            self.ch2(),
-            self.ch3(),
-            self.ch4(),
-            self.ch5(),
-            self.ch6(),
-            self.ch7(),
-            self.ch8(),
-            self.ch9(),
-            self.ch10(),
-            self.ch11(),
-            self.ch12(),
-            self.ch13(),
-            self.ch14(),
-            self.ch15(),
+            "Ien {{ ch[0]: {=bool:?}, ch[1]: {=bool:?}, ch[2]: {=bool:?}, ch[3]: {=bool:?}, ch[4]: {=bool:?}, ch[5]: {=bool:?}, ch[6]: {=bool:?}, ch[7]: {=bool:?}, ch[8]: {=bool:?}, ch[9]: {=bool:?}, ch[10]: {=bool:?}, ch[11]: {=bool:?}, ch[12]: {=bool:?}, ch[13]: {=bool:?}, ch[14]: {=bool:?}, ch[15]: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
+            self.ch(0usize),
+            self.ch(1usize),
+            self.ch(2usize),
+            self.ch(3usize),
+            self.ch(4usize),
+            self.ch(5usize),
+            self.ch(6usize),
+            self.ch(7usize),
+            self.ch(8usize),
+            self.ch(9usize),
+            self.ch(10usize),
+            self.ch(11usize),
+            self.ch(12usize),
+            self.ch(13usize),
+            self.ch(14usize),
+            self.ch(15usize),
             self.scancomplete(),
             self.dec(),
             self.decerr(),
@@ -2739,194 +1350,18 @@ impl If {
     #[doc = "CH0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch(&self, n: usize) -> bool {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "CH1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "CH2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "CH3 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH3 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "CH4 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH4 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "CH5 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH5 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "CH6 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH6 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "CH7 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH7 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch7(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "CH8 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH8 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch8(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "CH9 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH9 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch9(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "CH10 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH10 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch10(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "CH11 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH11 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch11(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "CH12 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH12 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch12(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "CH13 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH13 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch13(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "CH14 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH14 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch14(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "CH15 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH15 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch15(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_ch(&mut self, n: usize, val: bool) {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "SCANCOMPLETE Interrupt Flag."]
     #[must_use]
@@ -3022,22 +1457,22 @@ impl Default for If {
 impl core::fmt::Debug for If {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("If")
-            .field("ch0", &self.ch0())
-            .field("ch1", &self.ch1())
-            .field("ch2", &self.ch2())
-            .field("ch3", &self.ch3())
-            .field("ch4", &self.ch4())
-            .field("ch5", &self.ch5())
-            .field("ch6", &self.ch6())
-            .field("ch7", &self.ch7())
-            .field("ch8", &self.ch8())
-            .field("ch9", &self.ch9())
-            .field("ch10", &self.ch10())
-            .field("ch11", &self.ch11())
-            .field("ch12", &self.ch12())
-            .field("ch13", &self.ch13())
-            .field("ch14", &self.ch14())
-            .field("ch15", &self.ch15())
+            .field("ch[0]", &self.ch(0usize))
+            .field("ch[1]", &self.ch(1usize))
+            .field("ch[2]", &self.ch(2usize))
+            .field("ch[3]", &self.ch(3usize))
+            .field("ch[4]", &self.ch(4usize))
+            .field("ch[5]", &self.ch(5usize))
+            .field("ch[6]", &self.ch(6usize))
+            .field("ch[7]", &self.ch(7usize))
+            .field("ch[8]", &self.ch(8usize))
+            .field("ch[9]", &self.ch(9usize))
+            .field("ch[10]", &self.ch(10usize))
+            .field("ch[11]", &self.ch(11usize))
+            .field("ch[12]", &self.ch(12usize))
+            .field("ch[13]", &self.ch(13usize))
+            .field("ch[14]", &self.ch(14usize))
+            .field("ch[15]", &self.ch(15usize))
             .field("scancomplete", &self.scancomplete())
             .field("dec", &self.dec())
             .field("decerr", &self.decerr())
@@ -3053,23 +1488,23 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ ch0: {=bool:?}, ch1: {=bool:?}, ch2: {=bool:?}, ch3: {=bool:?}, ch4: {=bool:?}, ch5: {=bool:?}, ch6: {=bool:?}, ch7: {=bool:?}, ch8: {=bool:?}, ch9: {=bool:?}, ch10: {=bool:?}, ch11: {=bool:?}, ch12: {=bool:?}, ch13: {=bool:?}, ch14: {=bool:?}, ch15: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
-            self.ch0(),
-            self.ch1(),
-            self.ch2(),
-            self.ch3(),
-            self.ch4(),
-            self.ch5(),
-            self.ch6(),
-            self.ch7(),
-            self.ch8(),
-            self.ch9(),
-            self.ch10(),
-            self.ch11(),
-            self.ch12(),
-            self.ch13(),
-            self.ch14(),
-            self.ch15(),
+            "If {{ ch[0]: {=bool:?}, ch[1]: {=bool:?}, ch[2]: {=bool:?}, ch[3]: {=bool:?}, ch[4]: {=bool:?}, ch[5]: {=bool:?}, ch[6]: {=bool:?}, ch[7]: {=bool:?}, ch[8]: {=bool:?}, ch[9]: {=bool:?}, ch[10]: {=bool:?}, ch[11]: {=bool:?}, ch[12]: {=bool:?}, ch[13]: {=bool:?}, ch[14]: {=bool:?}, ch[15]: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
+            self.ch(0usize),
+            self.ch(1usize),
+            self.ch(2usize),
+            self.ch(3usize),
+            self.ch(4usize),
+            self.ch(5usize),
+            self.ch(6usize),
+            self.ch(7usize),
+            self.ch(8usize),
+            self.ch(9usize),
+            self.ch(10usize),
+            self.ch(11usize),
+            self.ch(12usize),
+            self.ch(13usize),
+            self.ch(14usize),
+            self.ch(15usize),
             self.scancomplete(),
             self.dec(),
             self.decerr(),
@@ -3088,194 +1523,18 @@ impl Ifs {
     #[doc = "Set CH0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch(&self, n: usize) -> bool {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set CH0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ch0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Set CH1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Set CH2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Set CH3 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH3 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Set CH4 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH4 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Set CH5 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH5 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Set CH6 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH6 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Set CH7 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH7 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch7(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Set CH8 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH8 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch8(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Set CH9 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH9 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch9(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "Set CH10 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH10 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch10(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "Set CH11 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH11 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch11(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Set CH12 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH12 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch12(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "Set CH13 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH13 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch13(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "Set CH14 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH14 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch14(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "Set CH15 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CH15 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ch15(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_ch(&mut self, n: usize, val: bool) {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set SCANCOMPLETE Interrupt Flag."]
     #[must_use]
@@ -3371,22 +1630,22 @@ impl Default for Ifs {
 impl core::fmt::Debug for Ifs {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ifs")
-            .field("ch0", &self.ch0())
-            .field("ch1", &self.ch1())
-            .field("ch2", &self.ch2())
-            .field("ch3", &self.ch3())
-            .field("ch4", &self.ch4())
-            .field("ch5", &self.ch5())
-            .field("ch6", &self.ch6())
-            .field("ch7", &self.ch7())
-            .field("ch8", &self.ch8())
-            .field("ch9", &self.ch9())
-            .field("ch10", &self.ch10())
-            .field("ch11", &self.ch11())
-            .field("ch12", &self.ch12())
-            .field("ch13", &self.ch13())
-            .field("ch14", &self.ch14())
-            .field("ch15", &self.ch15())
+            .field("ch[0]", &self.ch(0usize))
+            .field("ch[1]", &self.ch(1usize))
+            .field("ch[2]", &self.ch(2usize))
+            .field("ch[3]", &self.ch(3usize))
+            .field("ch[4]", &self.ch(4usize))
+            .field("ch[5]", &self.ch(5usize))
+            .field("ch[6]", &self.ch(6usize))
+            .field("ch[7]", &self.ch(7usize))
+            .field("ch[8]", &self.ch(8usize))
+            .field("ch[9]", &self.ch(9usize))
+            .field("ch[10]", &self.ch(10usize))
+            .field("ch[11]", &self.ch(11usize))
+            .field("ch[12]", &self.ch(12usize))
+            .field("ch[13]", &self.ch(13usize))
+            .field("ch[14]", &self.ch(14usize))
+            .field("ch[15]", &self.ch(15usize))
             .field("scancomplete", &self.scancomplete())
             .field("dec", &self.dec())
             .field("decerr", &self.decerr())
@@ -3402,23 +1661,23 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ ch0: {=bool:?}, ch1: {=bool:?}, ch2: {=bool:?}, ch3: {=bool:?}, ch4: {=bool:?}, ch5: {=bool:?}, ch6: {=bool:?}, ch7: {=bool:?}, ch8: {=bool:?}, ch9: {=bool:?}, ch10: {=bool:?}, ch11: {=bool:?}, ch12: {=bool:?}, ch13: {=bool:?}, ch14: {=bool:?}, ch15: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
-            self.ch0(),
-            self.ch1(),
-            self.ch2(),
-            self.ch3(),
-            self.ch4(),
-            self.ch5(),
-            self.ch6(),
-            self.ch7(),
-            self.ch8(),
-            self.ch9(),
-            self.ch10(),
-            self.ch11(),
-            self.ch12(),
-            self.ch13(),
-            self.ch14(),
-            self.ch15(),
+            "Ifs {{ ch[0]: {=bool:?}, ch[1]: {=bool:?}, ch[2]: {=bool:?}, ch[3]: {=bool:?}, ch[4]: {=bool:?}, ch[5]: {=bool:?}, ch[6]: {=bool:?}, ch[7]: {=bool:?}, ch[8]: {=bool:?}, ch[9]: {=bool:?}, ch[10]: {=bool:?}, ch[11]: {=bool:?}, ch[12]: {=bool:?}, ch[13]: {=bool:?}, ch[14]: {=bool:?}, ch[15]: {=bool:?}, scancomplete: {=bool:?}, dec: {=bool:?}, decerr: {=bool:?}, bufdatav: {=bool:?}, buflevel: {=bool:?}, bufof: {=bool:?}, cntof: {=bool:?} }}",
+            self.ch(0usize),
+            self.ch(1usize),
+            self.ch(2usize),
+            self.ch(3usize),
+            self.ch(4usize),
+            self.ch(5usize),
+            self.ch(6usize),
+            self.ch(7usize),
+            self.ch(8usize),
+            self.ch(9usize),
+            self.ch(10usize),
+            self.ch(11usize),
+            self.ch(12usize),
+            self.ch(13usize),
+            self.ch(14usize),
+            self.ch(15usize),
             self.scancomplete(),
             self.dec(),
             self.decerr(),
@@ -3437,50 +1696,34 @@ impl Perctrl {
     #[doc = "VDAC CH0 Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn dacch0en(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn dacch_en(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VDAC CH0 Enable."]
     #[inline(always)]
-    pub const fn set_dacch0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "VDAC CH1 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dacch1en(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "VDAC CH1 Enable."]
-    #[inline(always)]
-    pub const fn set_dacch1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_dacch_en(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VDAC CH0 Data Selection."]
     #[must_use]
     #[inline(always)]
-    pub const fn dacch0data(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn dacch_data(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VDAC CH0 Data Selection."]
     #[inline(always)]
-    pub const fn set_dacch0data(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "VDAC CH1 Data Selection."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dacch1data(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "VDAC CH1 Data Selection."]
-    #[inline(always)]
-    pub const fn set_dacch1data(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_dacch_data(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VDAC Startup Configuration."]
     #[must_use]
@@ -3509,74 +1752,50 @@ impl Perctrl {
     #[doc = "ACMP0 Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0mode(&self) -> super::vals::Acmp0mode {
-        let val = (self.0 >> 20usize) & 0x03;
-        super::vals::Acmp0mode::from_bits(val as u8)
+    pub const fn acmp_mode(&self, n: usize) -> super::vals::AcmpMode {
+        assert!(n < 2usize);
+        let offs = 20usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::AcmpMode::from_bits(val as u8)
     }
     #[doc = "ACMP0 Mode."]
     #[inline(always)]
-    pub const fn set_acmp0mode(&mut self, val: super::vals::Acmp0mode) {
-        self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-    }
-    #[doc = "ACMP1 Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1mode(&self) -> super::vals::Acmp1mode {
-        let val = (self.0 >> 22usize) & 0x03;
-        super::vals::Acmp1mode::from_bits(val as u8)
-    }
-    #[doc = "ACMP1 Mode."]
-    #[inline(always)]
-    pub const fn set_acmp1mode(&mut self, val: super::vals::Acmp1mode) {
-        self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
+    pub const fn set_acmp_mode(&mut self, n: usize, val: super::vals::AcmpMode) {
+        assert!(n < 2usize);
+        let offs = 20usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "Invert Analog Comparator 0 Output."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0inv(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn acmp_inv(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Invert Analog Comparator 0 Output."]
     #[inline(always)]
-    pub const fn set_acmp0inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-    #[doc = "Invert Analog Comparator 1 Output."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1inv(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Invert Analog Comparator 1 Output."]
-    #[inline(always)]
-    pub const fn set_acmp1inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+    pub const fn set_acmp_inv(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "ACMP0 Hysteresis Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0hysten(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
+    pub const fn acmp_hysten(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 26usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ACMP0 Hysteresis Enable."]
     #[inline(always)]
-    pub const fn set_acmp0hysten(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "ACMP1 Hysteresis Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1hysten(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ACMP1 Hysteresis Enable."]
-    #[inline(always)]
-    pub const fn set_acmp1hysten(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+    pub const fn set_acmp_hysten(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 26usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "ACMP and VDAC Duty Cycle Mode."]
     #[must_use]
@@ -3600,18 +1819,18 @@ impl Default for Perctrl {
 impl core::fmt::Debug for Perctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Perctrl")
-            .field("dacch0en", &self.dacch0en())
-            .field("dacch1en", &self.dacch1en())
-            .field("dacch0data", &self.dacch0data())
-            .field("dacch1data", &self.dacch1data())
+            .field("dacch_en[0]", &self.dacch_en(0usize))
+            .field("dacch_en[1]", &self.dacch_en(1usize))
+            .field("dacch_data[0]", &self.dacch_data(0usize))
+            .field("dacch_data[1]", &self.dacch_data(1usize))
             .field("dacstartup", &self.dacstartup())
             .field("dacconvtrig", &self.dacconvtrig())
-            .field("acmp0mode", &self.acmp0mode())
-            .field("acmp1mode", &self.acmp1mode())
-            .field("acmp0inv", &self.acmp0inv())
-            .field("acmp1inv", &self.acmp1inv())
-            .field("acmp0hysten", &self.acmp0hysten())
-            .field("acmp1hysten", &self.acmp1hysten())
+            .field("acmp_mode[0]", &self.acmp_mode(0usize))
+            .field("acmp_mode[1]", &self.acmp_mode(1usize))
+            .field("acmp_inv[0]", &self.acmp_inv(0usize))
+            .field("acmp_inv[1]", &self.acmp_inv(1usize))
+            .field("acmp_hysten[0]", &self.acmp_hysten(0usize))
+            .field("acmp_hysten[1]", &self.acmp_hysten(1usize))
             .field("warmupmode", &self.warmupmode())
             .finish()
     }
@@ -3621,19 +1840,19 @@ impl defmt::Format for Perctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Perctrl {{ dacch0en: {=bool:?}, dacch1en: {=bool:?}, dacch0data: {=bool:?}, dacch1data: {=bool:?}, dacstartup: {=bool:?}, dacconvtrig: {=bool:?}, acmp0mode: {:?}, acmp1mode: {:?}, acmp0inv: {=bool:?}, acmp1inv: {=bool:?}, acmp0hysten: {=bool:?}, acmp1hysten: {=bool:?}, warmupmode: {:?} }}",
-            self.dacch0en(),
-            self.dacch1en(),
-            self.dacch0data(),
-            self.dacch1data(),
+            "Perctrl {{ dacch_en[0]: {=bool:?}, dacch_en[1]: {=bool:?}, dacch_data[0]: {=bool:?}, dacch_data[1]: {=bool:?}, dacstartup: {=bool:?}, dacconvtrig: {=bool:?}, acmp_mode[0]: {:?}, acmp_mode[1]: {:?}, acmp_inv[0]: {=bool:?}, acmp_inv[1]: {=bool:?}, acmp_hysten[0]: {=bool:?}, acmp_hysten[1]: {=bool:?}, warmupmode: {:?} }}",
+            self.dacch_en(0usize),
+            self.dacch_en(1usize),
+            self.dacch_data(0usize),
+            self.dacch_data(1usize),
             self.dacstartup(),
             self.dacconvtrig(),
-            self.acmp0mode(),
-            self.acmp1mode(),
-            self.acmp0inv(),
-            self.acmp1inv(),
-            self.acmp0hysten(),
-            self.acmp1hysten(),
+            self.acmp_mode(0usize),
+            self.acmp_mode(1usize),
+            self.acmp_inv(0usize),
+            self.acmp_inv(1usize),
+            self.acmp_hysten(0usize),
+            self.acmp_hysten(1usize),
             self.warmupmode()
         )
     }
@@ -3770,290 +1989,34 @@ impl Routepen {
     #[doc = "CH0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0pen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ch_pen(&self, n: usize) -> bool {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CH0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_ch0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "CH1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1pen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "CH2 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2pen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH2 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "CH3 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3pen(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH3 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "CH4 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4pen(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH4 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch4pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "CH5 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5pen(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH5 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch5pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "CH6 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6pen(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH6 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch6pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "CH7 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7pen(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH7 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch7pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "CH8 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8pen(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH8 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch8pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "CH9 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9pen(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH9 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch9pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "CH10 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10pen(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH10 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch10pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "CH11 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11pen(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH11 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch11pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "CH12 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12pen(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH12 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch12pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "CH13 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13pen(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH13 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch13pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "CH14 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14pen(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH14 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch14pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "CH15 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15pen(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CH15 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_ch15pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_ch_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 16usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "ALTEX0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn altex0pen(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn altex_pen(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ALTEX0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_altex0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "ALTEX1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex1pen(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "ALTEX2 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex2pen(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX2 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "ALTEX3 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex3pen(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX3 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "ALTEX4 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex4pen(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX4 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex4pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "ALTEX5 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex5pen(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX5 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex5pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "ALTEX6 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex6pen(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX6 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex6pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-    }
-    #[doc = "ALTEX7 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn altex7pen(&self) -> bool {
-        let val = (self.0 >> 23usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ALTEX7 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_altex7pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+    pub const fn set_altex_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Routepen {
@@ -4065,30 +2028,30 @@ impl Default for Routepen {
 impl core::fmt::Debug for Routepen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routepen")
-            .field("ch0pen", &self.ch0pen())
-            .field("ch1pen", &self.ch1pen())
-            .field("ch2pen", &self.ch2pen())
-            .field("ch3pen", &self.ch3pen())
-            .field("ch4pen", &self.ch4pen())
-            .field("ch5pen", &self.ch5pen())
-            .field("ch6pen", &self.ch6pen())
-            .field("ch7pen", &self.ch7pen())
-            .field("ch8pen", &self.ch8pen())
-            .field("ch9pen", &self.ch9pen())
-            .field("ch10pen", &self.ch10pen())
-            .field("ch11pen", &self.ch11pen())
-            .field("ch12pen", &self.ch12pen())
-            .field("ch13pen", &self.ch13pen())
-            .field("ch14pen", &self.ch14pen())
-            .field("ch15pen", &self.ch15pen())
-            .field("altex0pen", &self.altex0pen())
-            .field("altex1pen", &self.altex1pen())
-            .field("altex2pen", &self.altex2pen())
-            .field("altex3pen", &self.altex3pen())
-            .field("altex4pen", &self.altex4pen())
-            .field("altex5pen", &self.altex5pen())
-            .field("altex6pen", &self.altex6pen())
-            .field("altex7pen", &self.altex7pen())
+            .field("ch_pen[0]", &self.ch_pen(0usize))
+            .field("ch_pen[1]", &self.ch_pen(1usize))
+            .field("ch_pen[2]", &self.ch_pen(2usize))
+            .field("ch_pen[3]", &self.ch_pen(3usize))
+            .field("ch_pen[4]", &self.ch_pen(4usize))
+            .field("ch_pen[5]", &self.ch_pen(5usize))
+            .field("ch_pen[6]", &self.ch_pen(6usize))
+            .field("ch_pen[7]", &self.ch_pen(7usize))
+            .field("ch_pen[8]", &self.ch_pen(8usize))
+            .field("ch_pen[9]", &self.ch_pen(9usize))
+            .field("ch_pen[10]", &self.ch_pen(10usize))
+            .field("ch_pen[11]", &self.ch_pen(11usize))
+            .field("ch_pen[12]", &self.ch_pen(12usize))
+            .field("ch_pen[13]", &self.ch_pen(13usize))
+            .field("ch_pen[14]", &self.ch_pen(14usize))
+            .field("ch_pen[15]", &self.ch_pen(15usize))
+            .field("altex_pen[0]", &self.altex_pen(0usize))
+            .field("altex_pen[1]", &self.altex_pen(1usize))
+            .field("altex_pen[2]", &self.altex_pen(2usize))
+            .field("altex_pen[3]", &self.altex_pen(3usize))
+            .field("altex_pen[4]", &self.altex_pen(4usize))
+            .field("altex_pen[5]", &self.altex_pen(5usize))
+            .field("altex_pen[6]", &self.altex_pen(6usize))
+            .field("altex_pen[7]", &self.altex_pen(7usize))
             .finish()
     }
 }
@@ -4097,31 +2060,31 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ ch0pen: {=bool:?}, ch1pen: {=bool:?}, ch2pen: {=bool:?}, ch3pen: {=bool:?}, ch4pen: {=bool:?}, ch5pen: {=bool:?}, ch6pen: {=bool:?}, ch7pen: {=bool:?}, ch8pen: {=bool:?}, ch9pen: {=bool:?}, ch10pen: {=bool:?}, ch11pen: {=bool:?}, ch12pen: {=bool:?}, ch13pen: {=bool:?}, ch14pen: {=bool:?}, ch15pen: {=bool:?}, altex0pen: {=bool:?}, altex1pen: {=bool:?}, altex2pen: {=bool:?}, altex3pen: {=bool:?}, altex4pen: {=bool:?}, altex5pen: {=bool:?}, altex6pen: {=bool:?}, altex7pen: {=bool:?} }}",
-            self.ch0pen(),
-            self.ch1pen(),
-            self.ch2pen(),
-            self.ch3pen(),
-            self.ch4pen(),
-            self.ch5pen(),
-            self.ch6pen(),
-            self.ch7pen(),
-            self.ch8pen(),
-            self.ch9pen(),
-            self.ch10pen(),
-            self.ch11pen(),
-            self.ch12pen(),
-            self.ch13pen(),
-            self.ch14pen(),
-            self.ch15pen(),
-            self.altex0pen(),
-            self.altex1pen(),
-            self.altex2pen(),
-            self.altex3pen(),
-            self.altex4pen(),
-            self.altex5pen(),
-            self.altex6pen(),
-            self.altex7pen()
+            "Routepen {{ ch_pen[0]: {=bool:?}, ch_pen[1]: {=bool:?}, ch_pen[2]: {=bool:?}, ch_pen[3]: {=bool:?}, ch_pen[4]: {=bool:?}, ch_pen[5]: {=bool:?}, ch_pen[6]: {=bool:?}, ch_pen[7]: {=bool:?}, ch_pen[8]: {=bool:?}, ch_pen[9]: {=bool:?}, ch_pen[10]: {=bool:?}, ch_pen[11]: {=bool:?}, ch_pen[12]: {=bool:?}, ch_pen[13]: {=bool:?}, ch_pen[14]: {=bool:?}, ch_pen[15]: {=bool:?}, altex_pen[0]: {=bool:?}, altex_pen[1]: {=bool:?}, altex_pen[2]: {=bool:?}, altex_pen[3]: {=bool:?}, altex_pen[4]: {=bool:?}, altex_pen[5]: {=bool:?}, altex_pen[6]: {=bool:?}, altex_pen[7]: {=bool:?} }}",
+            self.ch_pen(0usize),
+            self.ch_pen(1usize),
+            self.ch_pen(2usize),
+            self.ch_pen(3usize),
+            self.ch_pen(4usize),
+            self.ch_pen(5usize),
+            self.ch_pen(6usize),
+            self.ch_pen(7usize),
+            self.ch_pen(8usize),
+            self.ch_pen(9usize),
+            self.ch_pen(10usize),
+            self.ch_pen(11usize),
+            self.ch_pen(12usize),
+            self.ch_pen(13usize),
+            self.ch_pen(14usize),
+            self.ch_pen(15usize),
+            self.altex_pen(0usize),
+            self.altex_pen(1usize),
+            self.altex_pen(2usize),
+            self.altex_pen(3usize),
+            self.altex_pen(4usize),
+            self.altex_pen(5usize),
+            self.altex_pen(6usize),
+            self.altex_pen(7usize)
         )
     }
 }
@@ -4224,8 +2187,8 @@ impl defmt::Format for Sensorstate {
 #[doc = "State Transition Configuration a."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct St0Tconfa(pub u32);
-impl St0Tconfa {
+pub struct StTconfa(pub u32);
+impl StTconfa {
     #[doc = "Sensor Compare Value."]
     #[must_use]
     #[inline(always)]
@@ -4299,15 +2262,15 @@ impl St0Tconfa {
         self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
     }
 }
-impl Default for St0Tconfa {
+impl Default for StTconfa {
     #[inline(always)]
-    fn default() -> St0Tconfa {
-        St0Tconfa(0)
+    fn default() -> StTconfa {
+        StTconfa(0)
     }
 }
-impl core::fmt::Debug for St0Tconfa {
+impl core::fmt::Debug for StTconfa {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("St0Tconfa")
+        f.debug_struct("StTconfa")
             .field("comp", &self.comp())
             .field("mask", &self.mask())
             .field("nextstate", &self.nextstate())
@@ -4318,11 +2281,11 @@ impl core::fmt::Debug for St0Tconfa {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for St0Tconfa {
+impl defmt::Format for StTconfa {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "St0Tconfa {{ comp: {=u8:?}, mask: {=u8:?}, nextstate: {=u8:?}, chain: {=bool:?}, setif: {=bool:?}, prsact: {=u8:?} }}",
+            "StTconfa {{ comp: {=u8:?}, mask: {=u8:?}, nextstate: {=u8:?}, chain: {=bool:?}, setif: {=bool:?}, prsact: {=u8:?} }}",
             self.comp(),
             self.mask(),
             self.nextstate(),
@@ -4335,8 +2298,8 @@ impl defmt::Format for St0Tconfa {
 #[doc = "State Transition Configuration B."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct St0Tconfb(pub u32);
-impl St0Tconfb {
+pub struct StTconfb(pub u32);
+impl StTconfb {
     #[doc = "Sensor Compare Value."]
     #[must_use]
     #[inline(always)]
@@ -4398,15 +2361,15 @@ impl St0Tconfb {
         self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
     }
 }
-impl Default for St0Tconfb {
+impl Default for StTconfb {
     #[inline(always)]
-    fn default() -> St0Tconfb {
-        St0Tconfb(0)
+    fn default() -> StTconfb {
+        StTconfb(0)
     }
 }
-impl core::fmt::Debug for St0Tconfb {
+impl core::fmt::Debug for StTconfb {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("St0Tconfb")
+        f.debug_struct("StTconfb")
             .field("comp", &self.comp())
             .field("mask", &self.mask())
             .field("nextstate", &self.nextstate())
@@ -4416,11 +2379,11 @@ impl core::fmt::Debug for St0Tconfb {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for St0Tconfb {
+impl defmt::Format for StTconfb {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "St0Tconfb {{ comp: {=u8:?}, mask: {=u8:?}, nextstate: {=u8:?}, setif: {=bool:?}, prsact: {=u8:?} }}",
+            "StTconfb {{ comp: {=u8:?}, mask: {=u8:?}, nextstate: {=u8:?}, setif: {=bool:?}, prsact: {=u8:?} }}",
             self.comp(),
             self.mask(),
             self.nextstate(),

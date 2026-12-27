@@ -67,213 +67,6 @@ impl defmt::Format for Addrtiming {
         )
     }
 }
-#[doc = "Address Timing Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Addrtiming1(pub u32);
-impl Addrtiming1 {
-    #[doc = "Address Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Setup Time."]
-    #[inline(always)]
-    pub const fn set_addrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Address Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrhold(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Hold Time."]
-    #[inline(always)]
-    pub const fn set_addrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfale(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfale(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-}
-impl Default for Addrtiming1 {
-    #[inline(always)]
-    fn default() -> Addrtiming1 {
-        Addrtiming1(0)
-    }
-}
-impl core::fmt::Debug for Addrtiming1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Addrtiming1")
-            .field("addrsetup", &self.addrsetup())
-            .field("addrhold", &self.addrhold())
-            .field("halfale", &self.halfale())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Addrtiming1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Addrtiming1 {{ addrsetup: {=u8:?}, addrhold: {=u8:?}, halfale: {=bool:?} }}",
-            self.addrsetup(),
-            self.addrhold(),
-            self.halfale()
-        )
-    }
-}
-#[doc = "Address Timing Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Addrtiming2(pub u32);
-impl Addrtiming2 {
-    #[doc = "Address Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Setup Time."]
-    #[inline(always)]
-    pub const fn set_addrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Address Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrhold(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Hold Time."]
-    #[inline(always)]
-    pub const fn set_addrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfale(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfale(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-}
-impl Default for Addrtiming2 {
-    #[inline(always)]
-    fn default() -> Addrtiming2 {
-        Addrtiming2(0)
-    }
-}
-impl core::fmt::Debug for Addrtiming2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Addrtiming2")
-            .field("addrsetup", &self.addrsetup())
-            .field("addrhold", &self.addrhold())
-            .field("halfale", &self.halfale())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Addrtiming2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Addrtiming2 {{ addrsetup: {=u8:?}, addrhold: {=u8:?}, halfale: {=bool:?} }}",
-            self.addrsetup(),
-            self.addrhold(),
-            self.halfale()
-        )
-    }
-}
-#[doc = "Address Timing Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Addrtiming3(pub u32);
-impl Addrtiming3 {
-    #[doc = "Address Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Setup Time."]
-    #[inline(always)]
-    pub const fn set_addrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Address Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addrhold(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Address Hold Time."]
-    #[inline(always)]
-    pub const fn set_addrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfale(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle ALE Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfale(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-}
-impl Default for Addrtiming3 {
-    #[inline(always)]
-    fn default() -> Addrtiming3 {
-        Addrtiming3(0)
-    }
-}
-impl core::fmt::Debug for Addrtiming3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Addrtiming3")
-            .field("addrsetup", &self.addrsetup())
-            .field("addrhold", &self.addrhold())
-            .field("halfale", &self.halfale())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Addrtiming3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Addrtiming3 {{ addrsetup: {=u8:?}, addrhold: {=u8:?}, halfale: {=bool:?} }}",
-            self.addrsetup(),
-            self.addrhold(),
-            self.halfale()
-        )
-    }
-}
 #[doc = "Command Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -351,290 +144,98 @@ impl Ctrl {
     #[doc = "Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn mode(&self) -> super::vals::Mode {
-        let val = (self.0 >> 0usize) & 0x03;
+    pub const fn mode(&self, n: usize) -> super::vals::Mode {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
         super::vals::Mode::from_bits(val as u8)
     }
     #[doc = "Mode."]
     #[inline(always)]
-    pub const fn set_mode(&mut self, val: super::vals::Mode) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "Mode 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mode1(&self) -> super::vals::Mode1 {
-        let val = (self.0 >> 2usize) & 0x03;
-        super::vals::Mode1::from_bits(val as u8)
-    }
-    #[doc = "Mode 1."]
-    #[inline(always)]
-    pub const fn set_mode1(&mut self, val: super::vals::Mode1) {
-        self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-    }
-    #[doc = "Mode 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mode2(&self) -> super::vals::Mode2 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Mode2::from_bits(val as u8)
-    }
-    #[doc = "Mode 2."]
-    #[inline(always)]
-    pub const fn set_mode2(&mut self, val: super::vals::Mode2) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-    }
-    #[doc = "Mode 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mode3(&self) -> super::vals::Mode3 {
-        let val = (self.0 >> 6usize) & 0x03;
-        super::vals::Mode3::from_bits(val as u8)
-    }
-    #[doc = "Mode 3."]
-    #[inline(always)]
-    pub const fn set_mode3(&mut self, val: super::vals::Mode3) {
-        self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
+    pub const fn set_mode(&mut self, n: usize, val: super::vals::Mode) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "Bank 0 Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn bank0en(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn bank_en(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Bank 0 Enable."]
     #[inline(always)]
-    pub const fn set_bank0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Bank 1 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bank1en(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Bank 1 Enable."]
-    #[inline(always)]
-    pub const fn set_bank1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "Bank 2 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bank2en(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Bank 2 Enable."]
-    #[inline(always)]
-    pub const fn set_bank2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "Bank 3 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bank3en(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Bank 3 Enable."]
-    #[inline(always)]
-    pub const fn set_bank3en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_bank_en(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "No Idle Cycle Insertion on Bank 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn noidle(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
+    pub const fn noidle(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 12usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "No Idle Cycle Insertion on Bank 0."]
     #[inline(always)]
-    pub const fn set_noidle(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn noidle1(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 1."]
-    #[inline(always)]
-    pub const fn set_noidle1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn noidle2(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 2."]
-    #[inline(always)]
-    pub const fn set_noidle2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn noidle3(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "No Idle Cycle Insertion on Bank 3."]
-    #[inline(always)]
-    pub const fn set_noidle3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_noidle(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 12usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "ARDY Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ardyen(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn ardy_en(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ARDY Enable."]
     #[inline(always)]
-    pub const fn set_ardyen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_ardy_en(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "ARDY Timeout Disable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ardytodis(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn ardyto_dis(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 17usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ARDY Timeout Disable."]
     #[inline(always)]
-    pub const fn set_ardytodis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "ARDY Enable for Bank 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardy1en(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Enable for Bank 1."]
-    #[inline(always)]
-    pub const fn set_ardy1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "ARDY Timeout Disable for Bank 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardyto1dis(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Timeout Disable for Bank 1."]
-    #[inline(always)]
-    pub const fn set_ardyto1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "ARDY Enable for Bank 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardy2en(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Enable for Bank 2."]
-    #[inline(always)]
-    pub const fn set_ardy2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "ARDY Timeout Disable for Bank 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardyto2dis(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Timeout Disable for Bank 2."]
-    #[inline(always)]
-    pub const fn set_ardyto2dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "ARDY Enable for Bank 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardy3en(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Enable for Bank 3."]
-    #[inline(always)]
-    pub const fn set_ardy3en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-    }
-    #[doc = "ARDY Timeout Disable for Bank 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardyto3dis(&self) -> bool {
-        let val = (self.0 >> 23usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Timeout Disable for Bank 3."]
-    #[inline(always)]
-    pub const fn set_ardyto3dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+    pub const fn set_ardyto_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 17usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Byte Lane Enable for Bank 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn bl(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn bl(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 24usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Byte Lane Enable for Bank 0."]
     #[inline(always)]
-    pub const fn set_bl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-    #[doc = "Byte Lane Enable for Bank 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bl1(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Byte Lane Enable for Bank 1."]
-    #[inline(always)]
-    pub const fn set_bl1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-    }
-    #[doc = "Byte Lane Enable for Bank 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bl2(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Byte Lane Enable for Bank 2."]
-    #[inline(always)]
-    pub const fn set_bl2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Byte Lane Enable for Bank 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bl3(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Byte Lane Enable for Bank 3."]
-    #[inline(always)]
-    pub const fn set_bl3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+    pub const fn set_bl(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 24usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Individual Timing Set, Line Polarity and Mode Definition Enable."]
     #[must_use]
@@ -670,30 +271,30 @@ impl Default for Ctrl {
 impl core::fmt::Debug for Ctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ctrl")
-            .field("mode", &self.mode())
-            .field("mode1", &self.mode1())
-            .field("mode2", &self.mode2())
-            .field("mode3", &self.mode3())
-            .field("bank0en", &self.bank0en())
-            .field("bank1en", &self.bank1en())
-            .field("bank2en", &self.bank2en())
-            .field("bank3en", &self.bank3en())
-            .field("noidle", &self.noidle())
-            .field("noidle1", &self.noidle1())
-            .field("noidle2", &self.noidle2())
-            .field("noidle3", &self.noidle3())
-            .field("ardyen", &self.ardyen())
-            .field("ardytodis", &self.ardytodis())
-            .field("ardy1en", &self.ardy1en())
-            .field("ardyto1dis", &self.ardyto1dis())
-            .field("ardy2en", &self.ardy2en())
-            .field("ardyto2dis", &self.ardyto2dis())
-            .field("ardy3en", &self.ardy3en())
-            .field("ardyto3dis", &self.ardyto3dis())
-            .field("bl", &self.bl())
-            .field("bl1", &self.bl1())
-            .field("bl2", &self.bl2())
-            .field("bl3", &self.bl3())
+            .field("mode[0]", &self.mode(0usize))
+            .field("mode[1]", &self.mode(1usize))
+            .field("mode[2]", &self.mode(2usize))
+            .field("mode[3]", &self.mode(3usize))
+            .field("bank_en[0]", &self.bank_en(0usize))
+            .field("bank_en[1]", &self.bank_en(1usize))
+            .field("bank_en[2]", &self.bank_en(2usize))
+            .field("bank_en[3]", &self.bank_en(3usize))
+            .field("noidle[0]", &self.noidle(0usize))
+            .field("noidle[1]", &self.noidle(1usize))
+            .field("noidle[2]", &self.noidle(2usize))
+            .field("noidle[3]", &self.noidle(3usize))
+            .field("ardy_en[0]", &self.ardy_en(0usize))
+            .field("ardy_en[1]", &self.ardy_en(1usize))
+            .field("ardy_en[2]", &self.ardy_en(2usize))
+            .field("ardy_en[3]", &self.ardy_en(3usize))
+            .field("ardyto_dis[0]", &self.ardyto_dis(0usize))
+            .field("ardyto_dis[1]", &self.ardyto_dis(1usize))
+            .field("ardyto_dis[2]", &self.ardyto_dis(2usize))
+            .field("ardyto_dis[3]", &self.ardyto_dis(3usize))
+            .field("bl[0]", &self.bl(0usize))
+            .field("bl[1]", &self.bl(1usize))
+            .field("bl[2]", &self.bl(2usize))
+            .field("bl[3]", &self.bl(3usize))
             .field("its", &self.its())
             .field("altmap", &self.altmap())
             .finish()
@@ -704,31 +305,31 @@ impl defmt::Format for Ctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ctrl {{ mode: {:?}, mode1: {:?}, mode2: {:?}, mode3: {:?}, bank0en: {=bool:?}, bank1en: {=bool:?}, bank2en: {=bool:?}, bank3en: {=bool:?}, noidle: {=bool:?}, noidle1: {=bool:?}, noidle2: {=bool:?}, noidle3: {=bool:?}, ardyen: {=bool:?}, ardytodis: {=bool:?}, ardy1en: {=bool:?}, ardyto1dis: {=bool:?}, ardy2en: {=bool:?}, ardyto2dis: {=bool:?}, ardy3en: {=bool:?}, ardyto3dis: {=bool:?}, bl: {=bool:?}, bl1: {=bool:?}, bl2: {=bool:?}, bl3: {=bool:?}, its: {=bool:?}, altmap: {=bool:?} }}",
-            self.mode(),
-            self.mode1(),
-            self.mode2(),
-            self.mode3(),
-            self.bank0en(),
-            self.bank1en(),
-            self.bank2en(),
-            self.bank3en(),
-            self.noidle(),
-            self.noidle1(),
-            self.noidle2(),
-            self.noidle3(),
-            self.ardyen(),
-            self.ardytodis(),
-            self.ardy1en(),
-            self.ardyto1dis(),
-            self.ardy2en(),
-            self.ardyto2dis(),
-            self.ardy3en(),
-            self.ardyto3dis(),
-            self.bl(),
-            self.bl1(),
-            self.bl2(),
-            self.bl3(),
+            "Ctrl {{ mode[0]: {:?}, mode[1]: {:?}, mode[2]: {:?}, mode[3]: {:?}, bank_en[0]: {=bool:?}, bank_en[1]: {=bool:?}, bank_en[2]: {=bool:?}, bank_en[3]: {=bool:?}, noidle[0]: {=bool:?}, noidle[1]: {=bool:?}, noidle[2]: {=bool:?}, noidle[3]: {=bool:?}, ardy_en[0]: {=bool:?}, ardy_en[1]: {=bool:?}, ardy_en[2]: {=bool:?}, ardy_en[3]: {=bool:?}, ardyto_dis[0]: {=bool:?}, ardyto_dis[1]: {=bool:?}, ardyto_dis[2]: {=bool:?}, ardyto_dis[3]: {=bool:?}, bl[0]: {=bool:?}, bl[1]: {=bool:?}, bl[2]: {=bool:?}, bl[3]: {=bool:?}, its: {=bool:?}, altmap: {=bool:?} }}",
+            self.mode(0usize),
+            self.mode(1usize),
+            self.mode(2usize),
+            self.mode(3usize),
+            self.bank_en(0usize),
+            self.bank_en(1usize),
+            self.bank_en(2usize),
+            self.bank_en(3usize),
+            self.noidle(0usize),
+            self.noidle(1usize),
+            self.noidle(2usize),
+            self.noidle(3usize),
+            self.ardy_en(0usize),
+            self.ardy_en(1usize),
+            self.ardy_en(2usize),
+            self.ardy_en(3usize),
+            self.ardyto_dis(0usize),
+            self.ardyto_dis(1usize),
+            self.ardyto_dis(2usize),
+            self.ardyto_dis(3usize),
+            self.bl(0usize),
+            self.bl(1usize),
+            self.bl(2usize),
+            self.bl(3usize),
             self.its(),
             self.altmap()
         )
@@ -814,26 +415,18 @@ impl Ien {
     #[doc = "EBI_TFTPIXEL0 Empty Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn tftpixel0empty(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn tftpixel_empty(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "EBI_TFTPIXEL0 Empty Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_tftpixel0empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "EBI_TFTPIXEL1 Empty Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tftpixel1empty(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_TFTPIXEL1 Empty Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_tftpixel1empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_tftpixel_empty(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EBI_TFTPIXEL Full Interrupt Enable."]
     #[must_use]
@@ -875,8 +468,8 @@ impl core::fmt::Debug for Ien {
             .field("vfporch", &self.vfporch())
             .field("ddempty", &self.ddempty())
             .field("ddjit", &self.ddjit())
-            .field("tftpixel0empty", &self.tftpixel0empty())
-            .field("tftpixel1empty", &self.tftpixel1empty())
+            .field("tftpixel_empty[0]", &self.tftpixel_empty(0usize))
+            .field("tftpixel_empty[1]", &self.tftpixel_empty(1usize))
             .field("tftpixelfull", &self.tftpixelfull())
             .field("tftpixelof", &self.tftpixelof())
             .finish()
@@ -887,15 +480,15 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel0empty: {=bool:?}, tftpixel1empty: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
+            "Ien {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel_empty[0]: {=bool:?}, tftpixel_empty[1]: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
             self.vsync(),
             self.hsync(),
             self.vbporch(),
             self.vfporch(),
             self.ddempty(),
             self.ddjit(),
-            self.tftpixel0empty(),
-            self.tftpixel1empty(),
+            self.tftpixel_empty(0usize),
+            self.tftpixel_empty(1usize),
             self.tftpixelfull(),
             self.tftpixelof()
         )
@@ -981,26 +574,18 @@ impl If {
     #[doc = "EBI_TFTPIXEL0 is Empty Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn tftpixel0empty(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn tftpixel_empty(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "EBI_TFTPIXEL0 is Empty Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_tftpixel0empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "EBI_TFTPIXEL1 is Empty Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tftpixel1empty(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_TFTPIXEL1 is Empty Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_tftpixel1empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_tftpixel_empty(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EBI_TFTPIXEL is Full Interrupt Flag."]
     #[must_use]
@@ -1042,8 +627,8 @@ impl core::fmt::Debug for If {
             .field("vfporch", &self.vfporch())
             .field("ddempty", &self.ddempty())
             .field("ddjit", &self.ddjit())
-            .field("tftpixel0empty", &self.tftpixel0empty())
-            .field("tftpixel1empty", &self.tftpixel1empty())
+            .field("tftpixel_empty[0]", &self.tftpixel_empty(0usize))
+            .field("tftpixel_empty[1]", &self.tftpixel_empty(1usize))
             .field("tftpixelfull", &self.tftpixelfull())
             .field("tftpixelof", &self.tftpixelof())
             .finish()
@@ -1054,15 +639,15 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel0empty: {=bool:?}, tftpixel1empty: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
+            "If {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel_empty[0]: {=bool:?}, tftpixel_empty[1]: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
             self.vsync(),
             self.hsync(),
             self.vbporch(),
             self.vfporch(),
             self.ddempty(),
             self.ddjit(),
-            self.tftpixel0empty(),
-            self.tftpixel1empty(),
+            self.tftpixel_empty(0usize),
+            self.tftpixel_empty(1usize),
             self.tftpixelfull(),
             self.tftpixelof()
         )
@@ -1148,26 +733,18 @@ impl Ifs {
     #[doc = "EBI_TFTPIXEL0 Empty Interrupt Flag Set."]
     #[must_use]
     #[inline(always)]
-    pub const fn tftpixel0empty(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn tftpixel_empty(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "EBI_TFTPIXEL0 Empty Interrupt Flag Set."]
     #[inline(always)]
-    pub const fn set_tftpixel0empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "EBI_TFTPIXEL1 Empty Interrupt Flag Set."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tftpixel1empty(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_TFTPIXEL1 Empty Interrupt Flag Set."]
-    #[inline(always)]
-    pub const fn set_tftpixel1empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_tftpixel_empty(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EBI_TFTPIXEL Full Interrupt Flag Set."]
     #[must_use]
@@ -1209,8 +786,8 @@ impl core::fmt::Debug for Ifs {
             .field("vfporch", &self.vfporch())
             .field("ddempty", &self.ddempty())
             .field("ddjit", &self.ddjit())
-            .field("tftpixel0empty", &self.tftpixel0empty())
-            .field("tftpixel1empty", &self.tftpixel1empty())
+            .field("tftpixel_empty[0]", &self.tftpixel_empty(0usize))
+            .field("tftpixel_empty[1]", &self.tftpixel_empty(1usize))
             .field("tftpixelfull", &self.tftpixelfull())
             .field("tftpixelof", &self.tftpixelof())
             .finish()
@@ -1221,15 +798,15 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel0empty: {=bool:?}, tftpixel1empty: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
+            "Ifs {{ vsync: {=bool:?}, hsync: {=bool:?}, vbporch: {=bool:?}, vfporch: {=bool:?}, ddempty: {=bool:?}, ddjit: {=bool:?}, tftpixel_empty[0]: {=bool:?}, tftpixel_empty[1]: {=bool:?}, tftpixelfull: {=bool:?}, tftpixelof: {=bool:?} }}",
             self.vsync(),
             self.hsync(),
             self.vbporch(),
             self.vfporch(),
             self.ddempty(),
             self.ddjit(),
-            self.tftpixel0empty(),
-            self.tftpixel1empty(),
+            self.tftpixel_empty(0usize),
+            self.tftpixel_empty(1usize),
             self.tftpixelfull(),
             self.tftpixelof()
         )
@@ -1255,13 +832,13 @@ impl Nandctrl {
     #[doc = "NAND Flash Bank."]
     #[must_use]
     #[inline(always)]
-    pub const fn banksel(&self) -> super::vals::NandctrlBanksel {
+    pub const fn banksel(&self) -> super::vals::Banksel {
         let val = (self.0 >> 4usize) & 0x03;
-        super::vals::NandctrlBanksel::from_bits(val as u8)
+        super::vals::Banksel::from_bits(val as u8)
     }
     #[doc = "NAND Flash Bank."]
     #[inline(always)]
-    pub const fn set_banksel(&mut self, val: super::vals::NandctrlBanksel) {
+    pub const fn set_banksel(&mut self, val: super::vals::Banksel) {
         self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
     }
 }
@@ -1484,339 +1061,6 @@ impl defmt::Format for Polarity {
         )
     }
 }
-#[doc = "Polarity Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Polarity1(pub u32);
-impl Polarity1 {
-    #[doc = "Chip Select Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cspol(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Chip Select Polarity."]
-    #[inline(always)]
-    pub const fn set_cspol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Read Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn repol(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Read Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_repol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Write Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wepol(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_wepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Address Latch Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn alepol(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Address Latch Polarity."]
-    #[inline(always)]
-    pub const fn set_alepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "ARDY Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardypol(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Polarity."]
-    #[inline(always)]
-    pub const fn set_ardypol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "BL Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn blpol(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "BL Polarity."]
-    #[inline(always)]
-    pub const fn set_blpol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-}
-impl Default for Polarity1 {
-    #[inline(always)]
-    fn default() -> Polarity1 {
-        Polarity1(0)
-    }
-}
-impl core::fmt::Debug for Polarity1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Polarity1")
-            .field("cspol", &self.cspol())
-            .field("repol", &self.repol())
-            .field("wepol", &self.wepol())
-            .field("alepol", &self.alepol())
-            .field("ardypol", &self.ardypol())
-            .field("blpol", &self.blpol())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Polarity1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Polarity1 {{ cspol: {=bool:?}, repol: {=bool:?}, wepol: {=bool:?}, alepol: {=bool:?}, ardypol: {=bool:?}, blpol: {=bool:?} }}",
-            self.cspol(),
-            self.repol(),
-            self.wepol(),
-            self.alepol(),
-            self.ardypol(),
-            self.blpol()
-        )
-    }
-}
-#[doc = "Polarity Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Polarity2(pub u32);
-impl Polarity2 {
-    #[doc = "Chip Select Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cspol(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Chip Select Polarity."]
-    #[inline(always)]
-    pub const fn set_cspol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Read Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn repol(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Read Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_repol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Write Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wepol(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_wepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Address Latch Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn alepol(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Address Latch Polarity."]
-    #[inline(always)]
-    pub const fn set_alepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "ARDY Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardypol(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Polarity."]
-    #[inline(always)]
-    pub const fn set_ardypol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "BL Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn blpol(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "BL Polarity."]
-    #[inline(always)]
-    pub const fn set_blpol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-}
-impl Default for Polarity2 {
-    #[inline(always)]
-    fn default() -> Polarity2 {
-        Polarity2(0)
-    }
-}
-impl core::fmt::Debug for Polarity2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Polarity2")
-            .field("cspol", &self.cspol())
-            .field("repol", &self.repol())
-            .field("wepol", &self.wepol())
-            .field("alepol", &self.alepol())
-            .field("ardypol", &self.ardypol())
-            .field("blpol", &self.blpol())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Polarity2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Polarity2 {{ cspol: {=bool:?}, repol: {=bool:?}, wepol: {=bool:?}, alepol: {=bool:?}, ardypol: {=bool:?}, blpol: {=bool:?} }}",
-            self.cspol(),
-            self.repol(),
-            self.wepol(),
-            self.alepol(),
-            self.ardypol(),
-            self.blpol()
-        )
-    }
-}
-#[doc = "Polarity Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Polarity3(pub u32);
-impl Polarity3 {
-    #[doc = "Chip Select Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cspol(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Chip Select Polarity."]
-    #[inline(always)]
-    pub const fn set_cspol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Read Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn repol(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Read Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_repol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Write Enable Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wepol(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Enable Polarity."]
-    #[inline(always)]
-    pub const fn set_wepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Address Latch Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn alepol(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Address Latch Polarity."]
-    #[inline(always)]
-    pub const fn set_alepol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "ARDY Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ardypol(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ARDY Polarity."]
-    #[inline(always)]
-    pub const fn set_ardypol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "BL Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn blpol(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "BL Polarity."]
-    #[inline(always)]
-    pub const fn set_blpol(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-}
-impl Default for Polarity3 {
-    #[inline(always)]
-    fn default() -> Polarity3 {
-        Polarity3(0)
-    }
-}
-impl core::fmt::Debug for Polarity3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Polarity3")
-            .field("cspol", &self.cspol())
-            .field("repol", &self.repol())
-            .field("wepol", &self.wepol())
-            .field("alepol", &self.alepol())
-            .field("ardypol", &self.ardypol())
-            .field("blpol", &self.blpol())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Polarity3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Polarity3 {{ cspol: {=bool:?}, repol: {=bool:?}, wepol: {=bool:?}, alepol: {=bool:?}, ardypol: {=bool:?}, blpol: {=bool:?} }}",
-            self.cspol(),
-            self.repol(),
-            self.wepol(),
-            self.alepol(),
-            self.ardypol(),
-            self.blpol()
-        )
-    }
-}
 #[doc = "Read Timing Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -1919,339 +1163,6 @@ impl defmt::Format for Rdtiming {
         defmt::write!(
             f,
             "Rdtiming {{ rdsetup: {=u8:?}, rdstrb: {=u8:?}, rdhold: {=u8:?}, halfre: {=bool:?}, prefetch: {=bool:?}, pagemode: {=bool:?} }}",
-            self.rdsetup(),
-            self.rdstrb(),
-            self.rdhold(),
-            self.halfre(),
-            self.prefetch(),
-            self.pagemode()
-        )
-    }
-}
-#[doc = "Read Timing Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Rdtiming1(pub u32);
-impl Rdtiming1 {
-    #[doc = "Read Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Setup Time."]
-    #[inline(always)]
-    pub const fn set_rdsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Read Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Read Strobe Time."]
-    #[inline(always)]
-    pub const fn set_rdstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Read Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Hold Time."]
-    #[inline(always)]
-    pub const fn set_rdhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfre(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfre(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Prefetch Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prefetch(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Prefetch Enable."]
-    #[inline(always)]
-    pub const fn set_prefetch(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pagemode(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[inline(always)]
-    pub const fn set_pagemode(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-}
-impl Default for Rdtiming1 {
-    #[inline(always)]
-    fn default() -> Rdtiming1 {
-        Rdtiming1(0)
-    }
-}
-impl core::fmt::Debug for Rdtiming1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Rdtiming1")
-            .field("rdsetup", &self.rdsetup())
-            .field("rdstrb", &self.rdstrb())
-            .field("rdhold", &self.rdhold())
-            .field("halfre", &self.halfre())
-            .field("prefetch", &self.prefetch())
-            .field("pagemode", &self.pagemode())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Rdtiming1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Rdtiming1 {{ rdsetup: {=u8:?}, rdstrb: {=u8:?}, rdhold: {=u8:?}, halfre: {=bool:?}, prefetch: {=bool:?}, pagemode: {=bool:?} }}",
-            self.rdsetup(),
-            self.rdstrb(),
-            self.rdhold(),
-            self.halfre(),
-            self.prefetch(),
-            self.pagemode()
-        )
-    }
-}
-#[doc = "Read Timing Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Rdtiming2(pub u32);
-impl Rdtiming2 {
-    #[doc = "Read Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Setup Time."]
-    #[inline(always)]
-    pub const fn set_rdsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Read Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Read Strobe Time."]
-    #[inline(always)]
-    pub const fn set_rdstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Read Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Hold Time."]
-    #[inline(always)]
-    pub const fn set_rdhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfre(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfre(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Prefetch Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prefetch(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Prefetch Enable."]
-    #[inline(always)]
-    pub const fn set_prefetch(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pagemode(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[inline(always)]
-    pub const fn set_pagemode(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-}
-impl Default for Rdtiming2 {
-    #[inline(always)]
-    fn default() -> Rdtiming2 {
-        Rdtiming2(0)
-    }
-}
-impl core::fmt::Debug for Rdtiming2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Rdtiming2")
-            .field("rdsetup", &self.rdsetup())
-            .field("rdstrb", &self.rdstrb())
-            .field("rdhold", &self.rdhold())
-            .field("halfre", &self.halfre())
-            .field("prefetch", &self.prefetch())
-            .field("pagemode", &self.pagemode())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Rdtiming2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Rdtiming2 {{ rdsetup: {=u8:?}, rdstrb: {=u8:?}, rdhold: {=u8:?}, halfre: {=bool:?}, prefetch: {=bool:?}, pagemode: {=bool:?} }}",
-            self.rdsetup(),
-            self.rdstrb(),
-            self.rdhold(),
-            self.halfre(),
-            self.prefetch(),
-            self.pagemode()
-        )
-    }
-}
-#[doc = "Read Timing Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Rdtiming3(pub u32);
-impl Rdtiming3 {
-    #[doc = "Read Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Setup Time."]
-    #[inline(always)]
-    pub const fn set_rdsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Read Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Read Strobe Time."]
-    #[inline(always)]
-    pub const fn set_rdstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Read Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rdhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Read Hold Time."]
-    #[inline(always)]
-    pub const fn set_rdhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfre(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle REn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfre(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Prefetch Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prefetch(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Prefetch Enable."]
-    #[inline(always)]
-    pub const fn set_prefetch(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pagemode(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Page Mode Access Enable."]
-    #[inline(always)]
-    pub const fn set_pagemode(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-}
-impl Default for Rdtiming3 {
-    #[inline(always)]
-    fn default() -> Rdtiming3 {
-        Rdtiming3(0)
-    }
-}
-impl core::fmt::Debug for Rdtiming3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Rdtiming3")
-            .field("rdsetup", &self.rdsetup())
-            .field("rdstrb", &self.rdstrb())
-            .field("rdhold", &self.rdhold())
-            .field("halfre", &self.halfre())
-            .field("prefetch", &self.prefetch())
-            .field("pagemode", &self.pagemode())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Rdtiming3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Rdtiming3 {{ rdsetup: {=u8:?}, rdstrb: {=u8:?}, rdhold: {=u8:?}, halfre: {=bool:?}, prefetch: {=bool:?}, pagemode: {=bool:?} }}",
             self.rdsetup(),
             self.rdstrb(),
             self.rdhold(),
@@ -2433,50 +1344,18 @@ impl Routepen {
     #[doc = "EBI_CS0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn cs0pen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn cs_pen(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 1usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "EBI_CS0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_cs0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "EBI_CS1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cs1pen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_CS1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_cs1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "EBI_CS2 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cs2pen(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_CS2 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_cs2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "EBI_CS3 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cs3pen(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_CS3 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_cs3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_cs_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 1usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EBI_ALE Pin Enable."]
     #[must_use]
@@ -2597,10 +1476,10 @@ impl core::fmt::Debug for Routepen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routepen")
             .field("ebipen", &self.ebipen())
-            .field("cs0pen", &self.cs0pen())
-            .field("cs1pen", &self.cs1pen())
-            .field("cs2pen", &self.cs2pen())
-            .field("cs3pen", &self.cs3pen())
+            .field("cs_pen[0]", &self.cs_pen(0usize))
+            .field("cs_pen[1]", &self.cs_pen(1usize))
+            .field("cs_pen[2]", &self.cs_pen(2usize))
+            .field("cs_pen[3]", &self.cs_pen(3usize))
             .field("alepen", &self.alepen())
             .field("ardypen", &self.ardypen())
             .field("blpen", &self.blpen())
@@ -2618,12 +1497,12 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ ebipen: {=bool:?}, cs0pen: {=bool:?}, cs1pen: {=bool:?}, cs2pen: {=bool:?}, cs3pen: {=bool:?}, alepen: {=bool:?}, ardypen: {=bool:?}, blpen: {=bool:?}, nandpen: {=bool:?}, alb: {:?}, apen: {:?}, tftpen: {=bool:?}, dataenpen: {=bool:?}, cstftpen: {=bool:?} }}",
+            "Routepen {{ ebipen: {=bool:?}, cs_pen[0]: {=bool:?}, cs_pen[1]: {=bool:?}, cs_pen[2]: {=bool:?}, cs_pen[3]: {=bool:?}, alepen: {=bool:?}, ardypen: {=bool:?}, blpen: {=bool:?}, nandpen: {=bool:?}, alb: {:?}, apen: {:?}, tftpen: {=bool:?}, dataenpen: {=bool:?}, cstftpen: {=bool:?} }}",
             self.ebipen(),
-            self.cs0pen(),
-            self.cs1pen(),
-            self.cs2pen(),
-            self.cs3pen(),
+            self.cs_pen(0usize),
+            self.cs_pen(1usize),
+            self.cs_pen(2usize),
+            self.cs_pen(3usize),
             self.alepen(),
             self.ardypen(),
             self.blpen(),
@@ -2668,26 +1547,18 @@ impl Status {
     #[doc = "EBI_TFTPIXEL0 is Empty."]
     #[must_use]
     #[inline(always)]
-    pub const fn tftpixel0empty(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn tftpixel_empty(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "EBI_TFTPIXEL0 is Empty."]
     #[inline(always)]
-    pub const fn set_tftpixel0empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "EBI_TFTPIXEL1 is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tftpixel1empty(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "EBI_TFTPIXEL1 is Empty."]
-    #[inline(always)]
-    pub const fn set_tftpixel1empty(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_tftpixel_empty(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "EBI_TFTPIXEL0 is Full."]
     #[must_use]
@@ -2737,8 +1608,8 @@ impl core::fmt::Debug for Status {
         f.debug_struct("Status")
             .field("ahbact", &self.ahbact())
             .field("eccact", &self.eccact())
-            .field("tftpixel0empty", &self.tftpixel0empty())
-            .field("tftpixel1empty", &self.tftpixel1empty())
+            .field("tftpixel_empty[0]", &self.tftpixel_empty(0usize))
+            .field("tftpixel_empty[1]", &self.tftpixel_empty(1usize))
             .field("tftpixelfull", &self.tftpixelfull())
             .field("ddact", &self.ddact())
             .field("tftddempty", &self.tftddempty())
@@ -2750,11 +1621,11 @@ impl defmt::Format for Status {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Status {{ ahbact: {=bool:?}, eccact: {=bool:?}, tftpixel0empty: {=bool:?}, tftpixel1empty: {=bool:?}, tftpixelfull: {=bool:?}, ddact: {=bool:?}, tftddempty: {=bool:?} }}",
+            "Status {{ ahbact: {=bool:?}, eccact: {=bool:?}, tftpixel_empty[0]: {=bool:?}, tftpixel_empty[1]: {=bool:?}, tftpixelfull: {=bool:?}, ddact: {=bool:?}, tftddempty: {=bool:?} }}",
             self.ahbact(),
             self.eccact(),
-            self.tftpixel0empty(),
-            self.tftpixel1empty(),
+            self.tftpixel_empty(0usize),
+            self.tftpixel_empty(1usize),
             self.tftpixelfull(),
             self.ddact(),
             self.tftddempty()
@@ -2957,13 +1828,13 @@ impl Tftctrl {
     #[doc = "Graphics Bank."]
     #[must_use]
     #[inline(always)]
-    pub const fn banksel(&self) -> super::vals::TftctrlBanksel {
+    pub const fn banksel(&self) -> super::vals::Banksel {
         let val = (self.0 >> 20usize) & 0x03;
-        super::vals::TftctrlBanksel::from_bits(val as u8)
+        super::vals::Banksel::from_bits(val as u8)
     }
     #[doc = "Graphics Bank."]
     #[inline(always)]
-    pub const fn set_banksel(&mut self, val: super::vals::TftctrlBanksel) {
+    pub const fn set_banksel(&mut self, val: super::vals::Banksel) {
         self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
     }
     #[doc = "Graphic Bank Select Aliasing."]
@@ -3251,80 +2122,6 @@ impl core::fmt::Debug for Tftpixel {
 impl defmt::Format for Tftpixel {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(f, "Tftpixel {{ data: {=u32:?} }}", self.data())
-    }
-}
-#[doc = "TFT Pixel 0 Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Tftpixel0(pub u32);
-impl Tftpixel0 {
-    #[doc = "RGB Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "RGB Data."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for Tftpixel0 {
-    #[inline(always)]
-    fn default() -> Tftpixel0 {
-        Tftpixel0(0)
-    }
-}
-impl core::fmt::Debug for Tftpixel0 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Tftpixel0")
-            .field("data", &self.data())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Tftpixel0 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Tftpixel0 {{ data: {=u32:?} }}", self.data())
-    }
-}
-#[doc = "TFT Pixel 1 Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Tftpixel1(pub u32);
-impl Tftpixel1 {
-    #[doc = "RGB Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "RGB Data."]
-    #[inline(always)]
-    pub const fn set_data(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for Tftpixel1 {
-    #[inline(always)]
-    fn default() -> Tftpixel1 {
-        Tftpixel1(0)
-    }
-}
-impl core::fmt::Debug for Tftpixel1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Tftpixel1")
-            .field("data", &self.data())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Tftpixel1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Tftpixel1 {{ data: {=u32:?} }}", self.data())
     }
 }
 #[doc = "TFT Polarity Register."]
@@ -3812,297 +2609,6 @@ impl defmt::Format for Wrtiming {
         defmt::write!(
             f,
             "Wrtiming {{ wrsetup: {=u8:?}, wrstrb: {=u8:?}, wrhold: {=u8:?}, halfwe: {=bool:?}, wbufdis: {=bool:?} }}",
-            self.wrsetup(),
-            self.wrstrb(),
-            self.wrhold(),
-            self.halfwe(),
-            self.wbufdis()
-        )
-    }
-}
-#[doc = "Write Timing Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Wrtiming1(pub u32);
-impl Wrtiming1 {
-    #[doc = "Write Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Setup Time."]
-    #[inline(always)]
-    pub const fn set_wrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Write Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Write Strobe Time."]
-    #[inline(always)]
-    pub const fn set_wrstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Write Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Hold Time."]
-    #[inline(always)]
-    pub const fn set_wrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfwe(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfwe(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Write Buffer Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wbufdis(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Buffer Disable."]
-    #[inline(always)]
-    pub const fn set_wbufdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-}
-impl Default for Wrtiming1 {
-    #[inline(always)]
-    fn default() -> Wrtiming1 {
-        Wrtiming1(0)
-    }
-}
-impl core::fmt::Debug for Wrtiming1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Wrtiming1")
-            .field("wrsetup", &self.wrsetup())
-            .field("wrstrb", &self.wrstrb())
-            .field("wrhold", &self.wrhold())
-            .field("halfwe", &self.halfwe())
-            .field("wbufdis", &self.wbufdis())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Wrtiming1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Wrtiming1 {{ wrsetup: {=u8:?}, wrstrb: {=u8:?}, wrhold: {=u8:?}, halfwe: {=bool:?}, wbufdis: {=bool:?} }}",
-            self.wrsetup(),
-            self.wrstrb(),
-            self.wrhold(),
-            self.halfwe(),
-            self.wbufdis()
-        )
-    }
-}
-#[doc = "Write Timing Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Wrtiming2(pub u32);
-impl Wrtiming2 {
-    #[doc = "Write Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Setup Time."]
-    #[inline(always)]
-    pub const fn set_wrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Write Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Write Strobe Time."]
-    #[inline(always)]
-    pub const fn set_wrstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Write Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Hold Time."]
-    #[inline(always)]
-    pub const fn set_wrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfwe(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfwe(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Write Buffer Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wbufdis(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Buffer Disable."]
-    #[inline(always)]
-    pub const fn set_wbufdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-}
-impl Default for Wrtiming2 {
-    #[inline(always)]
-    fn default() -> Wrtiming2 {
-        Wrtiming2(0)
-    }
-}
-impl core::fmt::Debug for Wrtiming2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Wrtiming2")
-            .field("wrsetup", &self.wrsetup())
-            .field("wrstrb", &self.wrstrb())
-            .field("wrhold", &self.wrhold())
-            .field("halfwe", &self.halfwe())
-            .field("wbufdis", &self.wbufdis())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Wrtiming2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Wrtiming2 {{ wrsetup: {=u8:?}, wrstrb: {=u8:?}, wrhold: {=u8:?}, halfwe: {=bool:?}, wbufdis: {=bool:?} }}",
-            self.wrsetup(),
-            self.wrstrb(),
-            self.wrhold(),
-            self.halfwe(),
-            self.wbufdis()
-        )
-    }
-}
-#[doc = "Write Timing Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Wrtiming3(pub u32);
-impl Wrtiming3 {
-    #[doc = "Write Setup Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrsetup(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Setup Time."]
-    #[inline(always)]
-    pub const fn set_wrsetup(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Write Strobe Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrstrb(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Write Strobe Time."]
-    #[inline(always)]
-    pub const fn set_wrstrb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
-    }
-    #[doc = "Write Hold Time."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wrhold(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0x07;
-        val as u8
-    }
-    #[doc = "Write Hold Time."]
-    #[inline(always)]
-    pub const fn set_wrhold(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn halfwe(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Half Cycle WEn Strobe Duration Enable."]
-    #[inline(always)]
-    pub const fn set_halfwe(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Write Buffer Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wbufdis(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Write Buffer Disable."]
-    #[inline(always)]
-    pub const fn set_wbufdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-}
-impl Default for Wrtiming3 {
-    #[inline(always)]
-    fn default() -> Wrtiming3 {
-        Wrtiming3(0)
-    }
-}
-impl core::fmt::Debug for Wrtiming3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Wrtiming3")
-            .field("wrsetup", &self.wrsetup())
-            .field("wrstrb", &self.wrstrb())
-            .field("wrhold", &self.wrhold())
-            .field("halfwe", &self.halfwe())
-            .field("wbufdis", &self.wbufdis())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Wrtiming3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Wrtiming3 {{ wrsetup: {=u8:?}, wrstrb: {=u8:?}, wrhold: {=u8:?}, halfwe: {=bool:?}, wbufdis: {=bool:?} }}",
             self.wrsetup(),
             self.wrstrb(),
             self.wrhold(),

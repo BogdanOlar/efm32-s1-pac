@@ -1251,166 +1251,51 @@ impl defmt::Format for Prssel {
 #[doc = "Scan Input Selection 0."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Scaninputsel0(pub u32);
-impl Scaninputsel0 {
+pub struct Scaninputsel(pub u32);
+impl Scaninputsel {
     #[doc = "CSEN_INPUT0-7 Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn input0to7sel(&self) -> super::vals::Input0to7sel {
-        let val = (self.0 >> 0usize) & 0x0f;
-        super::vals::Input0to7sel::from_bits(val as u8)
+    pub const fn inputsel(&self, n: usize) -> super::vals::Inputsel {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x0f;
+        super::vals::Inputsel::from_bits(val as u8)
     }
     #[doc = "CSEN_INPUT0-7 Select."]
     #[inline(always)]
-    pub const fn set_input0to7sel(&mut self, val: super::vals::Input0to7sel) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
-    }
-    #[doc = "CSEN_INPUT8-15 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input8to15sel(&self) -> super::vals::Input8to15sel {
-        let val = (self.0 >> 8usize) & 0x0f;
-        super::vals::Input8to15sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT8-15 Select."]
-    #[inline(always)]
-    pub const fn set_input8to15sel(&mut self, val: super::vals::Input8to15sel) {
-        self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-    }
-    #[doc = "CSEN_INPUT16-23 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input16to23sel(&self) -> super::vals::Input16to23sel {
-        let val = (self.0 >> 16usize) & 0x0f;
-        super::vals::Input16to23sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT16-23 Select."]
-    #[inline(always)]
-    pub const fn set_input16to23sel(&mut self, val: super::vals::Input16to23sel) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
-    }
-    #[doc = "CSEN_INPUT24-31 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input24to31sel(&self) -> super::vals::Input24to31sel {
-        let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::Input24to31sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT24-31 Select."]
-    #[inline(always)]
-    pub const fn set_input24to31sel(&mut self, val: super::vals::Input24to31sel) {
-        self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
+    pub const fn set_inputsel(&mut self, n: usize, val: super::vals::Inputsel) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
 }
-impl Default for Scaninputsel0 {
+impl Default for Scaninputsel {
     #[inline(always)]
-    fn default() -> Scaninputsel0 {
-        Scaninputsel0(0)
+    fn default() -> Scaninputsel {
+        Scaninputsel(0)
     }
 }
-impl core::fmt::Debug for Scaninputsel0 {
+impl core::fmt::Debug for Scaninputsel {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Scaninputsel0")
-            .field("input0to7sel", &self.input0to7sel())
-            .field("input8to15sel", &self.input8to15sel())
-            .field("input16to23sel", &self.input16to23sel())
-            .field("input24to31sel", &self.input24to31sel())
+        f.debug_struct("Scaninputsel")
+            .field("inputsel[0]", &self.inputsel(0usize))
+            .field("inputsel[1]", &self.inputsel(1usize))
+            .field("inputsel[2]", &self.inputsel(2usize))
+            .field("inputsel[3]", &self.inputsel(3usize))
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Scaninputsel0 {
+impl defmt::Format for Scaninputsel {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Scaninputsel0 {{ input0to7sel: {:?}, input8to15sel: {:?}, input16to23sel: {:?}, input24to31sel: {:?} }}",
-            self.input0to7sel(),
-            self.input8to15sel(),
-            self.input16to23sel(),
-            self.input24to31sel()
-        )
-    }
-}
-#[doc = "Scan Input Selection 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Scaninputsel1(pub u32);
-impl Scaninputsel1 {
-    #[doc = "CSEN_INPUT32-39 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input32to39sel(&self) -> super::vals::Input32to39sel {
-        let val = (self.0 >> 0usize) & 0x0f;
-        super::vals::Input32to39sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT32-39 Select."]
-    #[inline(always)]
-    pub const fn set_input32to39sel(&mut self, val: super::vals::Input32to39sel) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
-    }
-    #[doc = "CSEN_INPUT40-47 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input40to47sel(&self) -> super::vals::Input40to47sel {
-        let val = (self.0 >> 8usize) & 0x0f;
-        super::vals::Input40to47sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT40-47 Select."]
-    #[inline(always)]
-    pub const fn set_input40to47sel(&mut self, val: super::vals::Input40to47sel) {
-        self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-    }
-    #[doc = "CSEN_INPUT48-55 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input48to55sel(&self) -> super::vals::Input48to55sel {
-        let val = (self.0 >> 16usize) & 0x0f;
-        super::vals::Input48to55sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT48-55 Select."]
-    #[inline(always)]
-    pub const fn set_input48to55sel(&mut self, val: super::vals::Input48to55sel) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
-    }
-    #[doc = "CSEN_INPUT56-63 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input56to63sel(&self) -> super::vals::Input56to63sel {
-        let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::Input56to63sel::from_bits(val as u8)
-    }
-    #[doc = "CSEN_INPUT56-63 Select."]
-    #[inline(always)]
-    pub const fn set_input56to63sel(&mut self, val: super::vals::Input56to63sel) {
-        self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
-    }
-}
-impl Default for Scaninputsel1 {
-    #[inline(always)]
-    fn default() -> Scaninputsel1 {
-        Scaninputsel1(0)
-    }
-}
-impl core::fmt::Debug for Scaninputsel1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Scaninputsel1")
-            .field("input32to39sel", &self.input32to39sel())
-            .field("input40to47sel", &self.input40to47sel())
-            .field("input48to55sel", &self.input48to55sel())
-            .field("input56to63sel", &self.input56to63sel())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Scaninputsel1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Scaninputsel1 {{ input32to39sel: {:?}, input40to47sel: {:?}, input48to55sel: {:?}, input56to63sel: {:?} }}",
-            self.input32to39sel(),
-            self.input40to47sel(),
-            self.input48to55sel(),
-            self.input56to63sel()
+            "Scaninputsel {{ inputsel[0]: {:?}, inputsel[1]: {:?}, inputsel[2]: {:?}, inputsel[3]: {:?} }}",
+            self.inputsel(0usize),
+            self.inputsel(1usize),
+            self.inputsel(2usize),
+            self.inputsel(3usize)
         )
     }
 }

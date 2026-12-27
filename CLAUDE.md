@@ -13,9 +13,9 @@ This file is for people and agents who use the crate or work on it.
 |---|---|---|
 | `efm32pg1b` | Pearl Gecko, Cortex-M4F | The reference for how the API should look |
 | `efm32jg1b` | Jade Gecko, Cortex-M3 | The PG1B without the FPU. Not tested on hardware |
-| `efm32pg12b` | Pearl Gecko, Cortex-M4F | More peripherals than PG1B, which are less refined. Not tested on hardware |
+| `efm32pg12b` | Pearl Gecko, Cortex-M4F | Has more peripherals than PG1B. Not tested on hardware |
 | `efm32jg12b` | Jade Gecko, Cortex-M3 | The PG12B without the FPU. Not tested on hardware |
-| `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals. Those which PG1B doesn't have are less refined |
+| `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals. Not tested on hardware |
 
 The names and shapes are the same on all of them.
 
@@ -72,6 +72,11 @@ fn GPIO_EVEN() {
   what the largest instance has: only `TIMER1` and `WTIMER1` have a fourth channel, `cc(3)`, but the others don't panic.
 - Repeated registers and fields are arrays, where the transforms make them so: `GPIO.port(n)`, `TIMER0.cc(n)`,
   `LDMA.ch(n)`, `set_mode(n, ..)`.
+- Array indices start at 0, also where the numbers in the manual start at 1: `USB.dieptxf(0)` is `USB_DIEPTXF1`,
+  `ETH.specaddr(0)` is `ETH_SPECADDR1`, and `ETH.spectype(0)` is `ETH_SPECTYPE1`.
+- `USB.diep(n)` and `USB.doep(n)` have the number of the endpoint, same as the bits in `DAINT`. The manual is different: its
+  `USB_DIEP0_CTL` is endpoint 1, and only `USB_DIEP0CTL` is endpoint 0. The `mps` field of endpoint 0 isn't in bytes, it has
+  the values of `usb::vals::Ep0Mps`.
 - Names which are Rust keywords get an underscore: `if_()`, `loop_()`.
 - The CRYPTO of the PG1B is `CRYPTO0`, although its reference manual has no number: other chips of the series have two.
 - Register access is `read()`, `write(|w| ..)`, `write_value(v)` and `modify(|w| ..)`. The raw value is the public field
@@ -177,13 +182,16 @@ and some errors (`erasing_op`), about generated code which is correct.
 - The order matters: a transform sees the names which the ones above it produced.
 - Merge enums with `check: Names`, which fails if the names or values of the variants are different. If they only have the
   values in common, don't merge them.
-- Fieldsets and blocks need `check: NoCheck`, because the types inside of them have different names until they are merged too.
-  Compare them in the SVD files first.
+- Merge the enums first, then the fieldsets which use them, also with `check: Names`, and make the arrays at the end. Blocks
+  need `check: NoCheck`, because the types inside of them have different names until they are merged too, and so do fieldsets
+  if their enums aren't merged before. Compare them in the SVD files first.
+- In a replacement, write `${1}_pen`. `$1_pen` is the group with the name `1_pen`, which doesn't exist, so it gives an empty
+  name.
 - After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`). `Delete` also
   removes the peripherals which use a deleted block, without any error.
-- `svd/check.py` finds what got lost, and enums which got other names or values, but not bad names. If a field has to be
-  different from the SVD file, add it to `INTENDED` in the script, with the reason. Interrupts and enum values with another
-  name go in `RENAMED`.
+- `svd/check.py` finds what got lost, and enums which got other names or values, but not bad names. If something has to
+  be different from the SVD file, add it to a list in the script, with the reason: `INTENDED` for fields, `WIDER` for registers
+  with the type of a larger one, `WITHOUT_ENUM`, and `RENAMED` for interrupts and enum values.
 - Look at the diff of `svd/differences.txt`: a new line has to be a difference of the hardware.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.
@@ -220,7 +228,8 @@ the HAL needs, 2 interrupt priority bits instead of 3, and one interrupt for eac
    listed in <https://www.keil.com/pack/index.pidx>). There is one for each part number: check that the registers are the same
    in all of them, otherwise take the largest part.
 2. Add the chip's name to `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh`
-   (`CHIPS`), `svd/check.py` (`CHIPS`, `COMPARED`, `INTENDED` and `RENAMED`), and the tables in `README.md` and in this file.
+   (`CHIPS`), `svd/check.py` (`CHIPS`, `COMPARED`, and the lists of exceptions), and the tables in `README.md` and in this
+   file.
 3. Run `update.sh`. The first time, it fails without a `device-<chip>.x`: use the `device.x` in `target/generate/<chip>/`.
 4. Look at the new parts of `svd/differences.txt`. What isn't a difference of the hardware needs a transform. Also look for
    fields and modules with a number at the end, which should be arrays or merged.

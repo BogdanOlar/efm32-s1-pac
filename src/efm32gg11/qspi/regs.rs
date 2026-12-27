@@ -640,26 +640,18 @@ impl Devsizeconfig {
     #[doc = "Size of Flash Device Connected to CS\\[0\\] Pin."]
     #[must_use]
     #[inline(always)]
-    pub const fn memsizeoncs0(&self) -> u8 {
-        let val = (self.0 >> 21usize) & 0x03;
+    pub const fn memsizeoncs(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 21usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
         val as u8
     }
     #[doc = "Size of Flash Device Connected to CS\\[0\\] Pin."]
     #[inline(always)]
-    pub const fn set_memsizeoncs0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 21usize)) | (((val as u32) & 0x03) << 21usize);
-    }
-    #[doc = "Size of Flash Device Connected to CS\\[1\\] Pin."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn memsizeoncs1(&self) -> u8 {
-        let val = (self.0 >> 23usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Size of Flash Device Connected to CS\\[1\\] Pin."]
-    #[inline(always)]
-    pub const fn set_memsizeoncs1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 23usize)) | (((val as u32) & 0x03) << 23usize);
+    pub const fn set_memsizeoncs(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 21usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
     }
 }
 impl Default for Devsizeconfig {
@@ -674,8 +666,8 @@ impl core::fmt::Debug for Devsizeconfig {
             .field("numaddrbytes", &self.numaddrbytes())
             .field("bytesperdevicepage", &self.bytesperdevicepage())
             .field("bytespersubsector", &self.bytespersubsector())
-            .field("memsizeoncs0", &self.memsizeoncs0())
-            .field("memsizeoncs1", &self.memsizeoncs1())
+            .field("memsizeoncs[0]", &self.memsizeoncs(0usize))
+            .field("memsizeoncs[1]", &self.memsizeoncs(1usize))
             .finish()
     }
 }
@@ -684,12 +676,12 @@ impl defmt::Format for Devsizeconfig {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Devsizeconfig {{ numaddrbytes: {=u8:?}, bytesperdevicepage: {=u16:?}, bytespersubsector: {=u8:?}, memsizeoncs0: {=u8:?}, memsizeoncs1: {=u8:?} }}",
+            "Devsizeconfig {{ numaddrbytes: {=u8:?}, bytesperdevicepage: {=u16:?}, bytespersubsector: {=u8:?}, memsizeoncs[0]: {=u8:?}, memsizeoncs[1]: {=u8:?} }}",
             self.numaddrbytes(),
             self.bytesperdevicepage(),
             self.bytespersubsector(),
-            self.memsizeoncs0(),
-            self.memsizeoncs1()
+            self.memsizeoncs(0usize),
+            self.memsizeoncs(1usize)
         )
     }
 }
@@ -2405,122 +2397,34 @@ impl Routepen {
     #[doc = "CS0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn cs0pen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn cs_pen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CS0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_cs0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "CS1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cs1pen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CS1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_cs1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+    pub const fn set_cs_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DQ0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn dq0pen(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn dq_pen(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 5usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DQ0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_dq0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "DQ1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq1pen(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "DQ2 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq2pen(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ2 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "DQ3 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq3pen(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ3 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "DQ4 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq4pen(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ4 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq4pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "DQ5 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq5pen(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ5 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq5pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "DQ6 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq6pen(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ6 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq6pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "DQ7 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dq7pen(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DQ7 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_dq7pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_dq_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 5usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DQS Pin Enable."]
     #[must_use]
@@ -2557,16 +2461,16 @@ impl core::fmt::Debug for Routepen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routepen")
             .field("sclkpen", &self.sclkpen())
-            .field("cs0pen", &self.cs0pen())
-            .field("cs1pen", &self.cs1pen())
-            .field("dq0pen", &self.dq0pen())
-            .field("dq1pen", &self.dq1pen())
-            .field("dq2pen", &self.dq2pen())
-            .field("dq3pen", &self.dq3pen())
-            .field("dq4pen", &self.dq4pen())
-            .field("dq5pen", &self.dq5pen())
-            .field("dq6pen", &self.dq6pen())
-            .field("dq7pen", &self.dq7pen())
+            .field("cs_pen[0]", &self.cs_pen(0usize))
+            .field("cs_pen[1]", &self.cs_pen(1usize))
+            .field("dq_pen[0]", &self.dq_pen(0usize))
+            .field("dq_pen[1]", &self.dq_pen(1usize))
+            .field("dq_pen[2]", &self.dq_pen(2usize))
+            .field("dq_pen[3]", &self.dq_pen(3usize))
+            .field("dq_pen[4]", &self.dq_pen(4usize))
+            .field("dq_pen[5]", &self.dq_pen(5usize))
+            .field("dq_pen[6]", &self.dq_pen(6usize))
+            .field("dq_pen[7]", &self.dq_pen(7usize))
             .field("dqspen", &self.dqspen())
             .field("sclkinpen", &self.sclkinpen())
             .finish()
@@ -2577,18 +2481,18 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ sclkpen: {=bool:?}, cs0pen: {=bool:?}, cs1pen: {=bool:?}, dq0pen: {=bool:?}, dq1pen: {=bool:?}, dq2pen: {=bool:?}, dq3pen: {=bool:?}, dq4pen: {=bool:?}, dq5pen: {=bool:?}, dq6pen: {=bool:?}, dq7pen: {=bool:?}, dqspen: {=bool:?}, sclkinpen: {=bool:?} }}",
+            "Routepen {{ sclkpen: {=bool:?}, cs_pen[0]: {=bool:?}, cs_pen[1]: {=bool:?}, dq_pen[0]: {=bool:?}, dq_pen[1]: {=bool:?}, dq_pen[2]: {=bool:?}, dq_pen[3]: {=bool:?}, dq_pen[4]: {=bool:?}, dq_pen[5]: {=bool:?}, dq_pen[6]: {=bool:?}, dq_pen[7]: {=bool:?}, dqspen: {=bool:?}, sclkinpen: {=bool:?} }}",
             self.sclkpen(),
-            self.cs0pen(),
-            self.cs1pen(),
-            self.dq0pen(),
-            self.dq1pen(),
-            self.dq2pen(),
-            self.dq3pen(),
-            self.dq4pen(),
-            self.dq5pen(),
-            self.dq6pen(),
-            self.dq7pen(),
+            self.cs_pen(0usize),
+            self.cs_pen(1usize),
+            self.dq_pen(0usize),
+            self.dq_pen(1usize),
+            self.dq_pen(2usize),
+            self.dq_pen(3usize),
+            self.dq_pen(4usize),
+            self.dq_pen(5usize),
+            self.dq_pen(6usize),
+            self.dq_pen(7usize),
             self.dqspen(),
             self.sclkinpen()
         )

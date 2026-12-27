@@ -344,6 +344,41 @@ impl From<Apen> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Banksel {
+    #[doc = "Memory bank 0 is connected to a NAND Flash device."]
+    Bank0 = 0x0,
+    #[doc = "Memory bank 1 is connected to a NAND Flash device."]
+    Bank1 = 0x01,
+    #[doc = "Memory bank 2 is connected to a NAND Flash device."]
+    Bank2 = 0x02,
+    #[doc = "Memory bank 3 is connected to a NAND Flash device."]
+    Bank3 = 0x03,
+}
+impl Banksel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Banksel {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Banksel {
+    #[inline(always)]
+    fn from(val: u8) -> Banksel {
+        Banksel::from_bits(val)
+    }
+}
+impl From<Banksel> for u8 {
+    #[inline(always)]
+    fn from(val: Banksel) -> u8 {
+        Banksel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Csloc {
     #[doc = "Location 0."]
     Loc0 = 0x0,
@@ -693,146 +728,6 @@ impl From<Mode> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Mode1 {
-    #[doc = "EBI_AD drives 8 bit data, 8 bit address, ALE not used. Extended address bits can be enabled."]
-    D8a8 = 0x0,
-    #[doc = "EBI_AD drives 16 bit data, 16 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D16a16ale = 0x01,
-    #[doc = "EBI_AD drives 8 bit data, 24 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D8a24ale = 0x02,
-    #[doc = "EBI_AD drives 16 bit data, ALE not used. Extended address bits can be enabled."]
-    D16 = 0x03,
-}
-impl Mode1 {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Mode1 {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Mode1 {
-    #[inline(always)]
-    fn from(val: u8) -> Mode1 {
-        Mode1::from_bits(val)
-    }
-}
-impl From<Mode1> for u8 {
-    #[inline(always)]
-    fn from(val: Mode1) -> u8 {
-        Mode1::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Mode2 {
-    #[doc = "EBI_AD drives 8 bit data, 8 bit address, ALE not used. Extended address bits can be enabled."]
-    D8a8 = 0x0,
-    #[doc = "EBI_AD drives 16 bit data, 16 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D16a16ale = 0x01,
-    #[doc = "EBI_AD drives 8 bit data, 24 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D8a24ale = 0x02,
-    #[doc = "EBI_AD drives 16 bit data, ALE not used. Extended address bits can be enabled."]
-    D16 = 0x03,
-}
-impl Mode2 {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Mode2 {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Mode2 {
-    #[inline(always)]
-    fn from(val: u8) -> Mode2 {
-        Mode2::from_bits(val)
-    }
-}
-impl From<Mode2> for u8 {
-    #[inline(always)]
-    fn from(val: Mode2) -> u8 {
-        Mode2::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Mode3 {
-    #[doc = "EBI_AD drives 8 bit data, 8 bit address, ALE not used. Extended address bits can be enabled."]
-    D8a8 = 0x0,
-    #[doc = "EBI_AD drives 16 bit data, 16 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D16a16ale = 0x01,
-    #[doc = "EBI_AD drives 8 bit data, 24 bit address, ALE is used for address latching. Extended address bits can be enabled."]
-    D8a24ale = 0x02,
-    #[doc = "EBI_AD drives 16 bit data, ALE not used. Extended address bits can be enabled."]
-    D16 = 0x03,
-}
-impl Mode3 {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Mode3 {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Mode3 {
-    #[inline(always)]
-    fn from(val: u8) -> Mode3 {
-        Mode3::from_bits(val)
-    }
-}
-impl From<Mode3> for u8 {
-    #[inline(always)]
-    fn from(val: Mode3) -> u8 {
-        Mode3::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum NandctrlBanksel {
-    #[doc = "Memory bank 0 is connected to a NAND Flash device."]
-    Bank0 = 0x0,
-    #[doc = "Memory bank 1 is connected to a NAND Flash device."]
-    Bank1 = 0x01,
-    #[doc = "Memory bank 2 is connected to a NAND Flash device."]
-    Bank2 = 0x02,
-    #[doc = "Memory bank 3 is connected to a NAND Flash device."]
-    Bank3 = 0x03,
-}
-impl NandctrlBanksel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> NandctrlBanksel {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for NandctrlBanksel {
-    #[inline(always)]
-    fn from(val: u8) -> NandctrlBanksel {
-        NandctrlBanksel::from_bits(val)
-    }
-}
-impl From<NandctrlBanksel> for u8 {
-    #[inline(always)]
-    fn from(val: NandctrlBanksel) -> u8 {
-        NandctrlBanksel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Nandloc {
     #[doc = "Location 0."]
     Loc0 = 0x0,
@@ -1135,41 +1030,6 @@ impl From<Rdyloc> for u8 {
     #[inline(always)]
     fn from(val: Rdyloc) -> u8 {
         Rdyloc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum TftctrlBanksel {
-    #[doc = "Memory bank 0 is used for Direct Drive, Masking, and Alpha Blending."]
-    Bank0 = 0x0,
-    #[doc = "Memory bank 1 is used for Direct Drive, Masking, and Alpha Blending."]
-    Bank1 = 0x01,
-    #[doc = "Memory bank 2 is used for Direct Drive, Masking, and Alpha Blending."]
-    Bank2 = 0x02,
-    #[doc = "Memory bank 3 is used for Direct Drive, Masking, and Alpha Blending."]
-    Bank3 = 0x03,
-}
-impl TftctrlBanksel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> TftctrlBanksel {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for TftctrlBanksel {
-    #[inline(always)]
-    fn from(val: u8) -> TftctrlBanksel {
-        TftctrlBanksel::from_bits(val)
-    }
-}
-impl From<TftctrlBanksel> for u8 {
-    #[inline(always)]
-    fn from(val: TftctrlBanksel) -> u8 {
-        TftctrlBanksel::to_bits(val)
     }
 }
 #[repr(u8)]

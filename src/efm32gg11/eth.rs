@@ -124,65 +124,16 @@ impl Eth {
     pub const fn hashtop(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
-    #[doc = "Specific Address 1 Bottom."]
     #[inline(always)]
-    pub const fn specaddr1bottom(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
-    }
-    #[doc = "Specific Address 1 Top."]
-    #[inline(always)]
-    pub const fn specaddr1top(self) -> crate::common::Reg<regs::Specaddr1top, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
-    }
-    #[doc = "Specific Address 2 Bottom."]
-    #[inline(always)]
-    pub const fn specaddr2bottom(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
-    }
-    #[doc = "Specific Address 2 Top."]
-    #[inline(always)]
-    pub const fn specaddr2top(self) -> crate::common::Reg<regs::Specaddr2top, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
-    }
-    #[doc = "Specific Address 3 Bottom."]
-    #[inline(always)]
-    pub const fn specaddr3bottom(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x98usize) as _) }
-    }
-    #[doc = "Specific Address 3 Top."]
-    #[inline(always)]
-    pub const fn specaddr3top(self) -> crate::common::Reg<regs::Specaddr3top, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize) as _) }
-    }
-    #[doc = "Specific Address 4 Bottom."]
-    #[inline(always)]
-    pub const fn specaddr4bottom(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize) as _) }
-    }
-    #[doc = "Specific Address 4 Top."]
-    #[inline(always)]
-    pub const fn specaddr4top(self) -> crate::common::Reg<regs::Specaddr4top, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize) as _) }
+    pub const fn specaddr(self, n: usize) -> SpecificAddress {
+        assert!(n < 4usize);
+        unsafe { SpecificAddress::from_ptr(self.ptr.wrapping_add(0x88usize + n * 8usize) as _) }
     }
     #[doc = "Type ID Match 1."]
     #[inline(always)]
-    pub const fn spectype1(self) -> crate::common::Reg<regs::Spectype1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize) as _) }
-    }
-    #[doc = "Type ID Match 2."]
-    #[inline(always)]
-    pub const fn spectype2(self) -> crate::common::Reg<regs::Spectype2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xacusize) as _) }
-    }
-    #[doc = "Type ID Match 3."]
-    #[inline(always)]
-    pub const fn spectype3(self) -> crate::common::Reg<regs::Spectype3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb0usize) as _) }
-    }
-    #[doc = "Type ID Match 4."]
-    #[inline(always)]
-    pub const fn spectype4(self) -> crate::common::Reg<regs::Spectype4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb4usize) as _) }
+    pub const fn spectype(self, n: usize) -> crate::common::Reg<regs::Spectype, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize + n * 4usize) as _) }
     }
     #[doc = "Wake on LAN Register."]
     #[inline(always)]
@@ -647,6 +598,32 @@ impl Eth {
     #[inline(always)]
     pub const fn ctrl(self) -> crate::common::Reg<regs::Ctrl, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c10usize) as _) }
+    }
+}
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct SpecificAddress {
+    ptr: *mut u8,
+}
+unsafe impl Send for SpecificAddress {}
+unsafe impl Sync for SpecificAddress {}
+impl SpecificAddress {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Specific Address 4 Bottom."]
+    #[inline(always)]
+    pub const fn bottom(self) -> crate::common::Reg<u32, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Specific Address 4 Top."]
+    #[inline(always)]
+    pub const fn top(self) -> crate::common::Reg<regs::SpecaddrTop, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }
 pub mod regs;

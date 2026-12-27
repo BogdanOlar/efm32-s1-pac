@@ -36,23 +36,9 @@ impl Sdio {
     }
     #[doc = "Response0 and Response1 Register."]
     #[inline(always)]
-    pub const fn resp0(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Response2 and Response3 Register."]
-    #[inline(always)]
-    pub const fn resp2(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "Response4 and Response5 Register."]
-    #[inline(always)]
-    pub const fn resp4(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "Response6 and Response7 Register."]
-    #[inline(always)]
-    pub const fn resp6(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
+    pub const fn resp(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
     #[doc = "Buffer Data Register."]
     #[inline(always)]

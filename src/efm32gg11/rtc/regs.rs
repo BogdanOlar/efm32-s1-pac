@@ -36,8 +36,8 @@ impl defmt::Format for Cnt {
 #[doc = "Compare Value Register X."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompaComp(pub u32);
-impl CompaComp {
+pub struct Comp(pub u32);
+impl Comp {
     #[doc = "Compare Value."]
     #[must_use]
     #[inline(always)]
@@ -51,208 +51,21 @@ impl CompaComp {
         self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
     }
 }
-impl Default for CompaComp {
+impl Default for Comp {
     #[inline(always)]
-    fn default() -> CompaComp {
-        CompaComp(0)
+    fn default() -> Comp {
+        Comp(0)
     }
 }
-impl core::fmt::Debug for CompaComp {
+impl core::fmt::Debug for Comp {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompaComp")
-            .field("comp", &self.comp())
-            .finish()
+        f.debug_struct("Comp").field("comp", &self.comp()).finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for CompaComp {
+impl defmt::Format for Comp {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompaComp {{ comp: {=u32:?} }}", self.comp())
-    }
-}
-#[doc = "Compare Value Register X."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompbComp(pub u32);
-impl CompbComp {
-    #[doc = "Compare Value."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "Compare Value."]
-    #[inline(always)]
-    pub const fn set_comp(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for CompbComp {
-    #[inline(always)]
-    fn default() -> CompbComp {
-        CompbComp(0)
-    }
-}
-impl core::fmt::Debug for CompbComp {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompbComp")
-            .field("comp", &self.comp())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for CompbComp {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompbComp {{ comp: {=u32:?} }}", self.comp())
-    }
-}
-#[doc = "Compare Value Register X."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompcComp(pub u32);
-impl CompcComp {
-    #[doc = "Compare Value."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "Compare Value."]
-    #[inline(always)]
-    pub const fn set_comp(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for CompcComp {
-    #[inline(always)]
-    fn default() -> CompcComp {
-        CompcComp(0)
-    }
-}
-impl core::fmt::Debug for CompcComp {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompcComp")
-            .field("comp", &self.comp())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for CompcComp {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompcComp {{ comp: {=u32:?} }}", self.comp())
-    }
-}
-#[doc = "Compare Value Register X."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompdComp(pub u32);
-impl CompdComp {
-    #[doc = "Compare Value."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "Compare Value."]
-    #[inline(always)]
-    pub const fn set_comp(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for CompdComp {
-    #[inline(always)]
-    fn default() -> CompdComp {
-        CompdComp(0)
-    }
-}
-impl core::fmt::Debug for CompdComp {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompdComp")
-            .field("comp", &self.comp())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for CompdComp {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompdComp {{ comp: {=u32:?} }}", self.comp())
-    }
-}
-#[doc = "Compare Value Register X."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompeComp(pub u32);
-impl CompeComp {
-    #[doc = "Compare Value."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "Compare Value."]
-    #[inline(always)]
-    pub const fn set_comp(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for CompeComp {
-    #[inline(always)]
-    fn default() -> CompeComp {
-        CompeComp(0)
-    }
-}
-impl core::fmt::Debug for CompeComp {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompeComp")
-            .field("comp", &self.comp())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for CompeComp {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompeComp {{ comp: {=u32:?} }}", self.comp())
-    }
-}
-#[doc = "Compare Value Register X."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct CompfComp(pub u32);
-impl CompfComp {
-    #[doc = "Compare Value."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
-    }
-    #[doc = "Compare Value."]
-    #[inline(always)]
-    pub const fn set_comp(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
-    }
-}
-impl Default for CompfComp {
-    #[inline(always)]
-    fn default() -> CompfComp {
-        CompfComp(0)
-    }
-}
-impl core::fmt::Debug for CompfComp {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CompfComp")
-            .field("comp", &self.comp())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for CompfComp {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "CompfComp {{ comp: {=u32:?} }}", self.comp())
+        defmt::write!(f, "Comp {{ comp: {=u32:?} }}", self.comp())
     }
 }
 #[doc = "Control Register."]

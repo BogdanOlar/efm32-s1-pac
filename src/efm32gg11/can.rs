@@ -51,7 +51,7 @@ impl Can {
     }
     #[doc = "Transmission Request Register."]
     #[inline(always)]
-    pub const fn transreq(self) -> crate::common::Reg<regs::Transreq, crate::common::R> {
+    pub const fn transreq(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "New Data Register."]
@@ -101,7 +101,7 @@ impl Can {
     }
     #[doc = "Message Object Interrupt Flag Clear Register."]
     #[inline(always)]
-    pub const fn if1ifc(self) -> crate::common::Reg<regs::If1ifc, crate::common::W> {
+    pub const fn if1ifc(self) -> crate::common::Reg<regs::If1ifs, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "Status Interrupt Enable Register."]
@@ -114,75 +114,61 @@ impl Can {
     pub const fn route(self) -> crate::common::Reg<regs::Route, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "Interface Command Mask Register."]
     #[inline(always)]
-    pub const fn mir0_cmdmask(self) -> crate::common::Reg<regs::Mir0Cmdmask, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
+    pub const fn mir(self, n: usize) -> MessageInterface {
+        assert!(n < 2usize);
+        unsafe { MessageInterface::from_ptr(self.ptr.wrapping_add(0x60usize + n * 32usize) as _) }
     }
-    #[doc = "Interface Mask Register."]
+}
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct MessageInterface {
+    ptr: *mut u8,
+}
+unsafe impl Send for MessageInterface {}
+unsafe impl Sync for MessageInterface {}
+impl MessageInterface {
     #[inline(always)]
-    pub const fn mir0_mask(self) -> crate::common::Reg<regs::Mir0Mask, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
     }
-    #[doc = "Interface Arbitration Register."]
     #[inline(always)]
-    pub const fn mir0_arb(self) -> crate::common::Reg<regs::Mir0Arb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
-    #[doc = "Interface Message Control Register."]
-    #[inline(always)]
-    pub const fn mir0_ctrl(self) -> crate::common::Reg<regs::Mir0Ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
-    }
-    #[doc = "Interface Data a Register."]
-    #[inline(always)]
-    pub const fn mir0_datal(self) -> crate::common::Reg<regs::Mir0Datal, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
-    }
-    #[doc = "Interface Data B Register."]
-    #[inline(always)]
-    pub const fn mir0_datah(self) -> crate::common::Reg<regs::Mir0Datah, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
-    }
-    #[doc = "Interface Command Request Register."]
-    #[inline(always)]
-    pub const fn mir0_cmdreq(self) -> crate::common::Reg<regs::Mir0Cmdreq, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize) as _) }
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
     }
     #[doc = "Interface Command Mask Register."]
     #[inline(always)]
-    pub const fn mir1_cmdmask(self) -> crate::common::Reg<regs::Mir0Cmdmask, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    pub const fn cmdmask(self) -> crate::common::Reg<regs::MirCmdmask, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Interface Mask Register."]
     #[inline(always)]
-    pub const fn mir1_mask(self) -> crate::common::Reg<regs::Mir0Mask, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
+    pub const fn mask(self) -> crate::common::Reg<regs::MirMask, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Interface Arbitration Register."]
     #[inline(always)]
-    pub const fn mir1_arb(self) -> crate::common::Reg<regs::Mir0Arb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
+    pub const fn arb(self) -> crate::common::Reg<regs::MirArb, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Interface Message Control Register."]
     #[inline(always)]
-    pub const fn mir1_ctrl(self) -> crate::common::Reg<regs::Mir0Ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
+    pub const fn ctrl(self) -> crate::common::Reg<regs::MirCtrl, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Interface Data a Register."]
     #[inline(always)]
-    pub const fn mir1_datal(self) -> crate::common::Reg<regs::Mir0Datal, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
+    pub const fn datal(self) -> crate::common::Reg<regs::MirDatal, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Interface Data B Register."]
     #[inline(always)]
-    pub const fn mir1_datah(self) -> crate::common::Reg<regs::Mir0Datah, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
+    pub const fn datah(self) -> crate::common::Reg<regs::MirDatah, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "Interface Command Request Register."]
     #[inline(always)]
-    pub const fn mir1_cmdreq(self) -> crate::common::Reg<regs::Mir0Cmdreq, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x98usize) as _) }
+    pub const fn cmdreq(self) -> crate::common::Reg<regs::MirCmdreq, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
 }
 pub mod regs;

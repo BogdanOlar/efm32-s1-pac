@@ -15,39 +15,39 @@ impl Opa {
     }
     #[doc = "Operational Amplifier APORT Request Status Register."]
     #[inline(always)]
-    pub const fn aportreq(self) -> crate::common::Reg<regs::Opa0Aportreq, crate::common::R> {
+    pub const fn aportreq(self) -> crate::common::Reg<regs::OpaAportreq, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Operational Amplifier APORT Conflict Status Register."]
     #[inline(always)]
     pub const fn aportconflict(
         self,
-    ) -> crate::common::Reg<regs::Opa0Aportconflict, crate::common::R> {
+    ) -> crate::common::Reg<regs::OpaAportconflict, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Operational Amplifier Control Register."]
     #[inline(always)]
-    pub const fn ctrl(self) -> crate::common::Reg<regs::Opa0Ctrl, crate::common::RW> {
+    pub const fn ctrl(self) -> crate::common::Reg<regs::OpaCtrl, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Operational Amplifier Timer Control Register."]
     #[inline(always)]
-    pub const fn timer(self) -> crate::common::Reg<regs::Opa0Timer, crate::common::RW> {
+    pub const fn timer(self) -> crate::common::Reg<regs::OpaTimer, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Operational Amplifier Mux Configuration Register."]
     #[inline(always)]
-    pub const fn mux(self) -> crate::common::Reg<regs::Opa0Mux, crate::common::RW> {
+    pub const fn mux(self) -> crate::common::Reg<regs::OpaMux, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Operational Amplifier Output Configuration Register."]
     #[inline(always)]
-    pub const fn out(self) -> crate::common::Reg<regs::Opa0Out, crate::common::RW> {
+    pub const fn out(self) -> crate::common::Reg<regs::OpaOut, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "Operational Amplifier Calibration Register."]
     #[inline(always)]
-    pub const fn cal(self) -> crate::common::Reg<regs::Opa0Cal, crate::common::RW> {
+    pub const fn cal(self) -> crate::common::Reg<regs::OpaCal, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
 }
@@ -79,13 +79,9 @@ impl Vdac {
     }
     #[doc = "Channel 0 Control Register."]
     #[inline(always)]
-    pub const fn ch0ctrl(self) -> crate::common::Reg<regs::Ch0ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Channel 1 Control Register."]
-    #[inline(always)]
-    pub const fn ch1ctrl(self) -> crate::common::Reg<regs::Ch1ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    pub const fn ch_ctrl(self, n: usize) -> crate::common::Reg<regs::ChCtrl, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 4usize) as _) }
     }
     #[doc = "Command Register."]
     #[inline(always)]
@@ -114,13 +110,9 @@ impl Vdac {
     }
     #[doc = "Channel 0 Data Register."]
     #[inline(always)]
-    pub const fn ch0data(self) -> crate::common::Reg<regs::Ch0data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Channel 1 Data Register."]
-    #[inline(always)]
-    pub const fn ch1data(self) -> crate::common::Reg<regs::Ch1data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
+    pub const fn ch_data(self, n: usize) -> crate::common::Reg<regs::ChData, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize + n * 4usize) as _) }
     }
     #[doc = "Combined Data Register."]
     #[inline(always)]
@@ -133,16 +125,9 @@ impl Vdac {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[inline(always)]
-    pub const fn opa0(self) -> Opa {
-        unsafe { Opa::from_ptr(self.ptr.wrapping_add(0xa0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn opa1(self) -> Opa {
-        unsafe { Opa::from_ptr(self.ptr.wrapping_add(0xc0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn opa2(self) -> Opa {
-        unsafe { Opa::from_ptr(self.ptr.wrapping_add(0xe0usize) as _) }
+    pub const fn opa(self, n: usize) -> Opa {
+        assert!(n < 3usize);
+        unsafe { Opa::from_ptr(self.ptr.wrapping_add(0xa0usize + n * 32usize) as _) }
     }
 }
 pub mod regs;

@@ -102,13 +102,13 @@ impl Ac12errstat {
     #[doc = "Driver Strength Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn drvstnsel(&self) -> super::vals::Drvstnsel {
+    pub const fn drvstnsel(&self) -> super::vals::Drvst {
         let val = (self.0 >> 20usize) & 0x03;
-        super::vals::Drvstnsel::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select."]
     #[inline(always)]
-    pub const fn set_drvstnsel(&mut self, val: super::vals::Drvstnsel) {
+    pub const fn set_drvstnsel(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
     }
     #[doc = "Execute Tuning."]
@@ -3930,13 +3930,13 @@ impl Prstval0 {
     #[doc = "Driver Strength Select Value for Initialization."]
     #[must_use]
     #[inline(always)]
-    pub const fn initdrvstval(&self) -> super::vals::Initdrvstval {
+    pub const fn initdrvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Initdrvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for Initialization."]
     #[inline(always)]
-    pub const fn set_initdrvstval(&mut self, val: super::vals::Initdrvstval) {
+    pub const fn set_initdrvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
     }
     #[doc = "SD_CLK Frequency Select Value for Default Speed."]
@@ -3966,13 +3966,13 @@ impl Prstval0 {
     #[doc = "Driver Strength Select Value for Default Speed."]
     #[must_use]
     #[inline(always)]
-    pub const fn dspdrvstval(&self) -> super::vals::Dspdrvstval {
+    pub const fn dspdrvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 30usize) & 0x03;
-        super::vals::Dspdrvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for Default Speed."]
     #[inline(always)]
-    pub const fn set_dspdrvstval(&mut self, val: super::vals::Dspdrvstval) {
+    pub const fn set_dspdrvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
     }
 }
@@ -4041,13 +4041,13 @@ impl Prstval2 {
     #[doc = "Driver Strength Select Value for High Speed."]
     #[must_use]
     #[inline(always)]
-    pub const fn hspdrvstval(&self) -> super::vals::Hspdrvstval {
+    pub const fn hspdrvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Hspdrvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for High Speed."]
     #[inline(always)]
-    pub const fn set_hspdrvstval(&mut self, val: super::vals::Hspdrvstval) {
+    pub const fn set_hspdrvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
     }
     #[doc = "SD_CLK Frequency Select Value for SDR12."]
@@ -4077,13 +4077,13 @@ impl Prstval2 {
     #[doc = "Driver Strength Select Value for SDR12."]
     #[must_use]
     #[inline(always)]
-    pub const fn sdr12drvstval(&self) -> super::vals::Sdr12drvstval {
+    pub const fn sdr12drvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 30usize) & 0x03;
-        super::vals::Sdr12drvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for SDR12."]
     #[inline(always)]
-    pub const fn set_sdr12drvstval(&mut self, val: super::vals::Sdr12drvstval) {
+    pub const fn set_sdr12drvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
     }
 }
@@ -4152,13 +4152,13 @@ impl Prstval4 {
     #[doc = "Driver Strength Select Value for SDR25."]
     #[must_use]
     #[inline(always)]
-    pub const fn sdr25drvstval(&self) -> super::vals::Sdr25drvstval {
+    pub const fn sdr25drvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Sdr25drvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for SDR25."]
     #[inline(always)]
-    pub const fn set_sdr25drvstval(&mut self, val: super::vals::Sdr25drvstval) {
+    pub const fn set_sdr25drvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
     }
     #[doc = "SD_CLK Frequency Select Value for SDR50."]
@@ -4188,13 +4188,13 @@ impl Prstval4 {
     #[doc = "Driver Strength Select Value for SDR50."]
     #[must_use]
     #[inline(always)]
-    pub const fn sdr50drvstval(&self) -> super::vals::Sdr50drvstval {
+    pub const fn sdr50drvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 30usize) & 0x03;
-        super::vals::Sdr50drvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for SDR50."]
     #[inline(always)]
-    pub const fn set_sdr50drvstval(&mut self, val: super::vals::Sdr50drvstval) {
+    pub const fn set_sdr50drvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
     }
 }
@@ -4263,13 +4263,13 @@ impl Prstval6 {
     #[doc = "Driver Strength Select Value for SDR104."]
     #[must_use]
     #[inline(always)]
-    pub const fn sdr104drvstval(&self) -> super::vals::Sdr104drvstval {
+    pub const fn sdr104drvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Sdr104drvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for SDR104."]
     #[inline(always)]
-    pub const fn set_sdr104drvstval(&mut self, val: super::vals::Sdr104drvstval) {
+    pub const fn set_sdr104drvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
     }
     #[doc = "SD_CLK Frequency Select Value for DDR50."]
@@ -4299,13 +4299,13 @@ impl Prstval6 {
     #[doc = "Driver Strength Select Value for DDR50."]
     #[must_use]
     #[inline(always)]
-    pub const fn ddr50drvstval(&self) -> super::vals::Ddr50drvstval {
+    pub const fn ddr50drvstval(&self) -> super::vals::Drvst {
         let val = (self.0 >> 30usize) & 0x03;
-        super::vals::Ddr50drvstval::from_bits(val as u8)
+        super::vals::Drvst::from_bits(val as u8)
     }
     #[doc = "Driver Strength Select Value for DDR50."]
     #[inline(always)]
-    pub const fn set_ddr50drvstval(&mut self, val: super::vals::Ddr50drvstval) {
+    pub const fn set_ddr50drvstval(&mut self, val: super::vals::Drvst) {
         self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
     }
 }
@@ -4494,98 +4494,18 @@ impl Routepen {
     #[doc = "Dat0 I/O Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn d0pen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn d_pen(&self, n: usize) -> bool {
+        assert!(n < 8usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Dat0 I/O Enable."]
     #[inline(always)]
-    pub const fn set_d0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Dat1 I/O Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d1pen(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat1 I/O Enable."]
-    #[inline(always)]
-    pub const fn set_d1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Dat2 I/O Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d2pen(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat2 I/O Enable."]
-    #[inline(always)]
-    pub const fn set_d2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Dat3 I/O Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d3pen(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat3 I/O Enable."]
-    #[inline(always)]
-    pub const fn set_d3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Dat4 I/O Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d4pen(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat4 I/O Enable."]
-    #[inline(always)]
-    pub const fn set_d4pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Dat5 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d5pen(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat5 Enable."]
-    #[inline(always)]
-    pub const fn set_d5pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Dat6 Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d6pen(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Dat6 Enable."]
-    #[inline(always)]
-    pub const fn set_d6pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Data7 I/O Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn d7pen(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Data7 I/O Enable."]
-    #[inline(always)]
-    pub const fn set_d7pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_d_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 8usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Routepen {
@@ -4599,14 +4519,14 @@ impl core::fmt::Debug for Routepen {
         f.debug_struct("Routepen")
             .field("clkpen", &self.clkpen())
             .field("cmdpen", &self.cmdpen())
-            .field("d0pen", &self.d0pen())
-            .field("d1pen", &self.d1pen())
-            .field("d2pen", &self.d2pen())
-            .field("d3pen", &self.d3pen())
-            .field("d4pen", &self.d4pen())
-            .field("d5pen", &self.d5pen())
-            .field("d6pen", &self.d6pen())
-            .field("d7pen", &self.d7pen())
+            .field("d_pen[0]", &self.d_pen(0usize))
+            .field("d_pen[1]", &self.d_pen(1usize))
+            .field("d_pen[2]", &self.d_pen(2usize))
+            .field("d_pen[3]", &self.d_pen(3usize))
+            .field("d_pen[4]", &self.d_pen(4usize))
+            .field("d_pen[5]", &self.d_pen(5usize))
+            .field("d_pen[6]", &self.d_pen(6usize))
+            .field("d_pen[7]", &self.d_pen(7usize))
             .finish()
     }
 }
@@ -4615,17 +4535,17 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ clkpen: {=bool:?}, cmdpen: {=bool:?}, d0pen: {=bool:?}, d1pen: {=bool:?}, d2pen: {=bool:?}, d3pen: {=bool:?}, d4pen: {=bool:?}, d5pen: {=bool:?}, d6pen: {=bool:?}, d7pen: {=bool:?} }}",
+            "Routepen {{ clkpen: {=bool:?}, cmdpen: {=bool:?}, d_pen[0]: {=bool:?}, d_pen[1]: {=bool:?}, d_pen[2]: {=bool:?}, d_pen[3]: {=bool:?}, d_pen[4]: {=bool:?}, d_pen[5]: {=bool:?}, d_pen[6]: {=bool:?}, d_pen[7]: {=bool:?} }}",
             self.clkpen(),
             self.cmdpen(),
-            self.d0pen(),
-            self.d1pen(),
-            self.d2pen(),
-            self.d3pen(),
-            self.d4pen(),
-            self.d5pen(),
-            self.d6pen(),
-            self.d7pen()
+            self.d_pen(0usize),
+            self.d_pen(1usize),
+            self.d_pen(2usize),
+            self.d_pen(3usize),
+            self.d_pen(4usize),
+            self.d_pen(5usize),
+            self.d_pen(6usize),
+            self.d_pen(7usize)
         )
     }
 }

@@ -31,23 +31,9 @@ impl Trng {
     }
     #[doc = "Key Register 0."]
     #[inline(always)]
-    pub const fn key0(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Key Register 1."]
-    #[inline(always)]
-    pub const fn key1(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "Key Register 2."]
-    #[inline(always)]
-    pub const fn key2(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "Key Register 3."]
-    #[inline(always)]
-    pub const fn key3(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
+    pub const fn key(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
     #[doc = "Test Data Register."]
     #[inline(always)]

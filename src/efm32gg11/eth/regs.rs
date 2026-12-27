@@ -4278,66 +4278,11 @@ impl defmt::Format for Singlecols {
         defmt::write!(f, "Singlecols {{ count: {=u32:?} }}", self.count())
     }
 }
-#[doc = "Specific Address 1 Top."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Specaddr1top(pub u32);
-impl Specaddr1top {
-    #[doc = "Specific address 1 MSB."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Specific address 1 MSB."]
-    #[inline(always)]
-    pub const fn set_addr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn filtertype(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[inline(always)]
-    pub const fn set_filtertype(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-}
-impl Default for Specaddr1top {
-    #[inline(always)]
-    fn default() -> Specaddr1top {
-        Specaddr1top(0)
-    }
-}
-impl core::fmt::Debug for Specaddr1top {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Specaddr1top")
-            .field("addr", &self.addr())
-            .field("filtertype", &self.filtertype())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Specaddr1top {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Specaddr1top {{ addr: {=u16:?}, filtertype: {=bool:?} }}",
-            self.addr(),
-            self.filtertype()
-        )
-    }
-}
 #[doc = "Specific Address 2 Top."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Specaddr2top(pub u32);
-impl Specaddr2top {
+pub struct SpecaddrTop(pub u32);
+impl SpecaddrTop {
     #[doc = "Specific address 2 MSB."]
     #[must_use]
     #[inline(always)]
@@ -4375,15 +4320,15 @@ impl Specaddr2top {
         self.0 = (self.0 & !(0x3f << 24usize)) | (((val as u32) & 0x3f) << 24usize);
     }
 }
-impl Default for Specaddr2top {
+impl Default for SpecaddrTop {
     #[inline(always)]
-    fn default() -> Specaddr2top {
-        Specaddr2top(0)
+    fn default() -> SpecaddrTop {
+        SpecaddrTop(0)
     }
 }
-impl core::fmt::Debug for Specaddr2top {
+impl core::fmt::Debug for SpecaddrTop {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Specaddr2top")
+        f.debug_struct("SpecaddrTop")
             .field("addr", &self.addr())
             .field("filtertype", &self.filtertype())
             .field("filterbytemask", &self.filterbytemask())
@@ -4391,149 +4336,11 @@ impl core::fmt::Debug for Specaddr2top {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Specaddr2top {
+impl defmt::Format for SpecaddrTop {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Specaddr2top {{ addr: {=u16:?}, filtertype: {=bool:?}, filterbytemask: {=u8:?} }}",
-            self.addr(),
-            self.filtertype(),
-            self.filterbytemask()
-        )
-    }
-}
-#[doc = "Specific Address 3 Top."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Specaddr3top(pub u32);
-impl Specaddr3top {
-    #[doc = "Specific address 3 MSB."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Specific address 3 MSB."]
-    #[inline(always)]
-    pub const fn set_addr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn filtertype(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[inline(always)]
-    pub const fn set_filtertype(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "Filter byte Mask."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn filterbytemask(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0x3f;
-        val as u8
-    }
-    #[doc = "Filter byte Mask."]
-    #[inline(always)]
-    pub const fn set_filterbytemask(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Specaddr3top {
-    #[inline(always)]
-    fn default() -> Specaddr3top {
-        Specaddr3top(0)
-    }
-}
-impl core::fmt::Debug for Specaddr3top {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Specaddr3top")
-            .field("addr", &self.addr())
-            .field("filtertype", &self.filtertype())
-            .field("filterbytemask", &self.filterbytemask())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Specaddr3top {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Specaddr3top {{ addr: {=u16:?}, filtertype: {=bool:?}, filterbytemask: {=u8:?} }}",
-            self.addr(),
-            self.filtertype(),
-            self.filterbytemask()
-        )
-    }
-}
-#[doc = "Specific Address 4 Top."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Specaddr4top(pub u32);
-impl Specaddr4top {
-    #[doc = "Specific address 4 MSB."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn addr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Specific address 4 MSB."]
-    #[inline(always)]
-    pub const fn set_addr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn filtertype(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "MAC SA or DA selection."]
-    #[inline(always)]
-    pub const fn set_filtertype(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "Filter byte Mask."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn filterbytemask(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0x3f;
-        val as u8
-    }
-    #[doc = "Filter byte Mask."]
-    #[inline(always)]
-    pub const fn set_filterbytemask(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Specaddr4top {
-    #[inline(always)]
-    fn default() -> Specaddr4top {
-        Specaddr4top(0)
-    }
-}
-impl core::fmt::Debug for Specaddr4top {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Specaddr4top")
-            .field("addr", &self.addr())
-            .field("filtertype", &self.filtertype())
-            .field("filterbytemask", &self.filterbytemask())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Specaddr4top {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Specaddr4top {{ addr: {=u16:?}, filtertype: {=bool:?}, filterbytemask: {=u8:?} }}",
+            "SpecaddrTop {{ addr: {=u16:?}, filtertype: {=bool:?}, filterbytemask: {=u8:?} }}",
             self.addr(),
             self.filtertype(),
             self.filterbytemask()
@@ -4543,8 +4350,8 @@ impl defmt::Format for Specaddr4top {
 #[doc = "Type ID Match 1."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Spectype1(pub u32);
-impl Spectype1 {
+pub struct Spectype(pub u32);
+impl Spectype {
     #[doc = "Type ID match 1."]
     #[must_use]
     #[inline(always)]
@@ -4570,191 +4377,26 @@ impl Spectype1 {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Spectype1 {
+impl Default for Spectype {
     #[inline(always)]
-    fn default() -> Spectype1 {
-        Spectype1(0)
+    fn default() -> Spectype {
+        Spectype(0)
     }
 }
-impl core::fmt::Debug for Spectype1 {
+impl core::fmt::Debug for Spectype {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Spectype1")
+        f.debug_struct("Spectype")
             .field("match_", &self.match_())
             .field("enbcopy", &self.enbcopy())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Spectype1 {
+impl defmt::Format for Spectype {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Spectype1 {{ match_: {=u16:?}, enbcopy: {=bool:?} }}",
-            self.match_(),
-            self.enbcopy()
-        )
-    }
-}
-#[doc = "Type ID Match 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Spectype2(pub u32);
-impl Spectype2 {
-    #[doc = "Type ID match 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn match_(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Type ID match 2."]
-    #[inline(always)]
-    pub const fn set_match_(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Enable copying of type ID match 2 matched frames."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn enbcopy(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable copying of type ID match 2 matched frames."]
-    #[inline(always)]
-    pub const fn set_enbcopy(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Spectype2 {
-    #[inline(always)]
-    fn default() -> Spectype2 {
-        Spectype2(0)
-    }
-}
-impl core::fmt::Debug for Spectype2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Spectype2")
-            .field("match_", &self.match_())
-            .field("enbcopy", &self.enbcopy())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Spectype2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Spectype2 {{ match_: {=u16:?}, enbcopy: {=bool:?} }}",
-            self.match_(),
-            self.enbcopy()
-        )
-    }
-}
-#[doc = "Type ID Match 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Spectype3(pub u32);
-impl Spectype3 {
-    #[doc = "Type ID match 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn match_(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Type ID match 3."]
-    #[inline(always)]
-    pub const fn set_match_(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Enable copying of type ID match 3 matched frames."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn enbcopy(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable copying of type ID match 3 matched frames."]
-    #[inline(always)]
-    pub const fn set_enbcopy(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Spectype3 {
-    #[inline(always)]
-    fn default() -> Spectype3 {
-        Spectype3(0)
-    }
-}
-impl core::fmt::Debug for Spectype3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Spectype3")
-            .field("match_", &self.match_())
-            .field("enbcopy", &self.enbcopy())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Spectype3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Spectype3 {{ match_: {=u16:?}, enbcopy: {=bool:?} }}",
-            self.match_(),
-            self.enbcopy()
-        )
-    }
-}
-#[doc = "Type ID Match 4."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Spectype4(pub u32);
-impl Spectype4 {
-    #[doc = "Type ID match 4."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn match_(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Type ID match 4."]
-    #[inline(always)]
-    pub const fn set_match_(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-    #[doc = "Enable copying of type ID match 4 matched frames."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn enbcopy(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable copying of type ID match 4 matched frames."]
-    #[inline(always)]
-    pub const fn set_enbcopy(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Spectype4 {
-    #[inline(always)]
-    fn default() -> Spectype4 {
-        Spectype4(0)
-    }
-}
-impl core::fmt::Debug for Spectype4 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Spectype4")
-            .field("match_", &self.match_())
-            .field("enbcopy", &self.enbcopy())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Spectype4 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Spectype4 {{ match_: {=u16:?}, enbcopy: {=bool:?} }}",
+            "Spectype {{ match_: {=u16:?}, enbcopy: {=bool:?} }}",
             self.match_(),
             self.enbcopy()
         )

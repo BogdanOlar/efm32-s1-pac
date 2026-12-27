@@ -1,7 +1,7 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch0ctrlPrssel {
+pub enum ChCtrlPrssel {
     #[doc = "PRS ch 0 triggers a conversion."]
     Prsch0 = 0x0,
     #[doc = "PRS ch 1 triggers a conversion."]
@@ -31,9 +31,9 @@ pub enum Ch0ctrlPrssel {
     _RESERVED_e = 0x0e,
     _RESERVED_f = 0x0f,
 }
-impl Ch0ctrlPrssel {
+impl ChCtrlPrssel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch0ctrlPrssel {
+    pub const fn from_bits(val: u8) -> ChCtrlPrssel {
         unsafe { core::mem::transmute(val & 0x0f) }
     }
     #[inline(always)]
@@ -41,22 +41,22 @@ impl Ch0ctrlPrssel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Ch0ctrlPrssel {
+impl From<u8> for ChCtrlPrssel {
     #[inline(always)]
-    fn from(val: u8) -> Ch0ctrlPrssel {
-        Ch0ctrlPrssel::from_bits(val)
+    fn from(val: u8) -> ChCtrlPrssel {
+        ChCtrlPrssel::from_bits(val)
     }
 }
-impl From<Ch0ctrlPrssel> for u8 {
+impl From<ChCtrlPrssel> for u8 {
     #[inline(always)]
-    fn from(val: Ch0ctrlPrssel) -> u8 {
-        Ch0ctrlPrssel::to_bits(val)
+    fn from(val: ChCtrlPrssel) -> u8 {
+        ChCtrlPrssel::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch0ctrlTrigmode {
+pub enum ChCtrlTrigmode {
     #[doc = "Channel 0 is triggered by CH0DATA or COMBDATA write."]
     Sw = 0x0,
     #[doc = "Channel 0 is triggered by PRS input."]
@@ -72,9 +72,9 @@ pub enum Ch0ctrlTrigmode {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl Ch0ctrlTrigmode {
+impl ChCtrlTrigmode {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch0ctrlTrigmode {
+    pub const fn from_bits(val: u8) -> ChCtrlTrigmode {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -82,118 +82,22 @@ impl Ch0ctrlTrigmode {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Ch0ctrlTrigmode {
+impl From<u8> for ChCtrlTrigmode {
     #[inline(always)]
-    fn from(val: u8) -> Ch0ctrlTrigmode {
-        Ch0ctrlTrigmode::from_bits(val)
+    fn from(val: u8) -> ChCtrlTrigmode {
+        ChCtrlTrigmode::from_bits(val)
     }
 }
-impl From<Ch0ctrlTrigmode> for u8 {
+impl From<ChCtrlTrigmode> for u8 {
     #[inline(always)]
-    fn from(val: Ch0ctrlTrigmode) -> u8 {
-        Ch0ctrlTrigmode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch1ctrlPrssel {
-    #[doc = "PRS ch 0 triggers a conversion."]
-    Prsch0 = 0x0,
-    #[doc = "PRS ch 1 triggers a conversion."]
-    Prsch1 = 0x01,
-    #[doc = "PRS ch 2 triggers a conversion."]
-    Prsch2 = 0x02,
-    #[doc = "PRS ch 3 triggers a conversion."]
-    Prsch3 = 0x03,
-    #[doc = "PRS ch 4 triggers a conversion."]
-    Prsch4 = 0x04,
-    #[doc = "PRS ch 5 triggers a conversion."]
-    Prsch5 = 0x05,
-    #[doc = "PRS ch 6 triggers a conversion."]
-    Prsch6 = 0x06,
-    #[doc = "PRS ch 7 triggers a conversion."]
-    Prsch7 = 0x07,
-    #[doc = "PRS ch 8 triggers a conversion."]
-    Prsch8 = 0x08,
-    #[doc = "PRS ch 9 triggers a conversion."]
-    Prsch9 = 0x09,
-    #[doc = "PRS ch 10 triggers a conversion."]
-    Prsch10 = 0x0a,
-    #[doc = "PRS ch 11 triggers a conversion."]
-    Prsch11 = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-}
-impl Ch1ctrlPrssel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch1ctrlPrssel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch1ctrlPrssel {
-    #[inline(always)]
-    fn from(val: u8) -> Ch1ctrlPrssel {
-        Ch1ctrlPrssel::from_bits(val)
-    }
-}
-impl From<Ch1ctrlPrssel> for u8 {
-    #[inline(always)]
-    fn from(val: Ch1ctrlPrssel) -> u8 {
-        Ch1ctrlPrssel::to_bits(val)
+    fn from(val: ChCtrlTrigmode) -> u8 {
+        ChCtrlTrigmode::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch1ctrlTrigmode {
-    #[doc = "Channel 1 is triggered by CH1DATA or COMBDATA write."]
-    Sw = 0x0,
-    #[doc = "Channel 1 is triggered by PRS input."]
-    Prs = 0x01,
-    #[doc = "Channel 1 is triggered by Refresh timer."]
-    Refresh = 0x02,
-    #[doc = "Channel 1 is triggered by CH1DATA/COMBDATA write or PRS input."]
-    Swprs = 0x03,
-    #[doc = "Channel 1 is triggered by CH1DATA/COMBDATA write or Refresh timer."]
-    Swrefresh = 0x04,
-    #[doc = "Channel 1 is triggered by LESENSE."]
-    Lesense = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Ch1ctrlTrigmode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch1ctrlTrigmode {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch1ctrlTrigmode {
-    #[inline(always)]
-    fn from(val: u8) -> Ch1ctrlTrigmode {
-        Ch1ctrlTrigmode::from_bits(val)
-    }
-}
-impl From<Ch1ctrlTrigmode> for u8 {
-    #[inline(always)]
-    fn from(val: Ch1ctrlTrigmode) -> u8 {
-        Ch1ctrlTrigmode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa0CtrlDrivestrength {
+pub enum OpaCtrlDrivestrength {
     #[doc = "Lower accuracy with Low drive strength."]
     _0 = 0x0,
     #[doc = "Low accuracy with Low drive strength."]
@@ -203,9 +107,9 @@ pub enum Opa0CtrlDrivestrength {
     #[doc = "Higher accuracy with High drive strength."]
     _3 = 0x03,
 }
-impl Opa0CtrlDrivestrength {
+impl OpaCtrlDrivestrength {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa0CtrlDrivestrength {
+    pub const fn from_bits(val: u8) -> OpaCtrlDrivestrength {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -213,22 +117,22 @@ impl Opa0CtrlDrivestrength {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Opa0CtrlDrivestrength {
+impl From<u8> for OpaCtrlDrivestrength {
     #[inline(always)]
-    fn from(val: u8) -> Opa0CtrlDrivestrength {
-        Opa0CtrlDrivestrength::from_bits(val)
+    fn from(val: u8) -> OpaCtrlDrivestrength {
+        OpaCtrlDrivestrength::from_bits(val)
     }
 }
-impl From<Opa0CtrlDrivestrength> for u8 {
+impl From<OpaCtrlDrivestrength> for u8 {
     #[inline(always)]
-    fn from(val: Opa0CtrlDrivestrength) -> u8 {
-        Opa0CtrlDrivestrength::to_bits(val)
+    fn from(val: OpaCtrlDrivestrength) -> u8 {
+        OpaCtrlDrivestrength::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa0CtrlPrssel {
+pub enum OpaCtrlPrssel {
     #[doc = "PRS ch 0 triggers OPA."]
     Prsch0 = 0x0,
     #[doc = "PRS ch 1 triggers OPA."]
@@ -258,9 +162,9 @@ pub enum Opa0CtrlPrssel {
     _RESERVED_e = 0x0e,
     _RESERVED_f = 0x0f,
 }
-impl Opa0CtrlPrssel {
+impl OpaCtrlPrssel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa0CtrlPrssel {
+    pub const fn from_bits(val: u8) -> OpaCtrlPrssel {
         unsafe { core::mem::transmute(val & 0x0f) }
     }
     #[inline(always)]
@@ -268,22 +172,22 @@ impl Opa0CtrlPrssel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Opa0CtrlPrssel {
+impl From<u8> for OpaCtrlPrssel {
     #[inline(always)]
-    fn from(val: u8) -> Opa0CtrlPrssel {
-        Opa0CtrlPrssel::from_bits(val)
+    fn from(val: u8) -> OpaCtrlPrssel {
+        OpaCtrlPrssel::from_bits(val)
     }
 }
-impl From<Opa0CtrlPrssel> for u8 {
+impl From<OpaCtrlPrssel> for u8 {
     #[inline(always)]
-    fn from(val: Opa0CtrlPrssel) -> u8 {
-        Opa0CtrlPrssel::to_bits(val)
+    fn from(val: OpaCtrlPrssel) -> u8 {
+        OpaCtrlPrssel::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa0MuxResinmux {
+pub enum OpaMuxResinmux {
     #[doc = "Set for Unity Gain."]
     Disable = 0x0,
     #[doc = "Set for NEXTOUT(x-1) input."]
@@ -300,9 +204,9 @@ pub enum Opa0MuxResinmux {
     Vss = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl Opa0MuxResinmux {
+impl OpaMuxResinmux {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa0MuxResinmux {
+    pub const fn from_bits(val: u8) -> OpaMuxResinmux {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -310,22 +214,22 @@ impl Opa0MuxResinmux {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Opa0MuxResinmux {
+impl From<u8> for OpaMuxResinmux {
     #[inline(always)]
-    fn from(val: u8) -> Opa0MuxResinmux {
-        Opa0MuxResinmux::from_bits(val)
+    fn from(val: u8) -> OpaMuxResinmux {
+        OpaMuxResinmux::from_bits(val)
     }
 }
-impl From<Opa0MuxResinmux> for u8 {
+impl From<OpaMuxResinmux> for u8 {
     #[inline(always)]
-    fn from(val: Opa0MuxResinmux) -> u8 {
-        Opa0MuxResinmux::to_bits(val)
+    fn from(val: OpaMuxResinmux) -> u8 {
+        OpaMuxResinmux::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa0MuxRessel {
+pub enum OpaMuxRessel {
     #[doc = "Gain of 1/3."]
     Res0 = 0x0,
     #[doc = "Gain of 1."]
@@ -343,9 +247,9 @@ pub enum Opa0MuxRessel {
     #[doc = "Gain of 15."]
     Res7 = 0x07,
 }
-impl Opa0MuxRessel {
+impl OpaMuxRessel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa0MuxRessel {
+    pub const fn from_bits(val: u8) -> OpaMuxRessel {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -353,22 +257,22 @@ impl Opa0MuxRessel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Opa0MuxRessel {
+impl From<u8> for OpaMuxRessel {
     #[inline(always)]
-    fn from(val: u8) -> Opa0MuxRessel {
-        Opa0MuxRessel::from_bits(val)
+    fn from(val: u8) -> OpaMuxRessel {
+        OpaMuxRessel::from_bits(val)
     }
 }
-impl From<Opa0MuxRessel> for u8 {
+impl From<OpaMuxRessel> for u8 {
     #[inline(always)]
-    fn from(val: Opa0MuxRessel) -> u8 {
-        Opa0MuxRessel::to_bits(val)
+    fn from(val: OpaMuxRessel) -> u8 {
+        OpaMuxRessel::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa0OutAltoutpaden {
+pub enum OpaOutAltoutpaden {
     _RESERVED_0 = 0x0,
     #[doc = "Alternate Output 0."]
     Out0 = 0x01,
@@ -407,9 +311,9 @@ pub enum Opa0OutAltoutpaden {
     _RESERVED_1e = 0x1e,
     _RESERVED_1f = 0x1f,
 }
-impl Opa0OutAltoutpaden {
+impl OpaOutAltoutpaden {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa0OutAltoutpaden {
+    pub const fn from_bits(val: u8) -> OpaOutAltoutpaden {
         unsafe { core::mem::transmute(val & 0x1f) }
     }
     #[inline(always)]
@@ -417,494 +321,16 @@ impl Opa0OutAltoutpaden {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Opa0OutAltoutpaden {
+impl From<u8> for OpaOutAltoutpaden {
     #[inline(always)]
-    fn from(val: u8) -> Opa0OutAltoutpaden {
-        Opa0OutAltoutpaden::from_bits(val)
+    fn from(val: u8) -> OpaOutAltoutpaden {
+        OpaOutAltoutpaden::from_bits(val)
     }
 }
-impl From<Opa0OutAltoutpaden> for u8 {
+impl From<OpaOutAltoutpaden> for u8 {
     #[inline(always)]
-    fn from(val: Opa0OutAltoutpaden) -> u8 {
-        Opa0OutAltoutpaden::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa1CtrlDrivestrength {
-    #[doc = "Lower accuracy with Low drive strength."]
-    _0 = 0x0,
-    #[doc = "Low accuracy with Low drive strength."]
-    _1 = 0x01,
-    #[doc = "High accuracy with High drive strength."]
-    _2 = 0x02,
-    #[doc = "Higher accuracy with High drive strength."]
-    _3 = 0x03,
-}
-impl Opa1CtrlDrivestrength {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa1CtrlDrivestrength {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa1CtrlDrivestrength {
-    #[inline(always)]
-    fn from(val: u8) -> Opa1CtrlDrivestrength {
-        Opa1CtrlDrivestrength::from_bits(val)
-    }
-}
-impl From<Opa1CtrlDrivestrength> for u8 {
-    #[inline(always)]
-    fn from(val: Opa1CtrlDrivestrength) -> u8 {
-        Opa1CtrlDrivestrength::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa1CtrlPrssel {
-    #[doc = "PRS ch 0 triggers OPA."]
-    Prsch0 = 0x0,
-    #[doc = "PRS ch 1 triggers OPA."]
-    Prsch1 = 0x01,
-    #[doc = "PRS ch 2 triggers OPA."]
-    Prsch2 = 0x02,
-    #[doc = "PRS ch 3 triggers OPA."]
-    Prsch3 = 0x03,
-    #[doc = "PRS ch 4 triggers OPA."]
-    Prsch4 = 0x04,
-    #[doc = "PRS ch 5 triggers OPA."]
-    Prsch5 = 0x05,
-    #[doc = "PRS ch 6 triggers OPA."]
-    Prsch6 = 0x06,
-    #[doc = "PRS ch 7 triggers OPA."]
-    Prsch7 = 0x07,
-    #[doc = "PRS ch 8 triggers OPA."]
-    Prsch8 = 0x08,
-    #[doc = "PRS ch 9 triggers OPA."]
-    Prsch9 = 0x09,
-    #[doc = "PRS ch 10 triggers OPA."]
-    Prsch10 = 0x0a,
-    #[doc = "PRS ch 11 triggers OPA."]
-    Prsch11 = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-}
-impl Opa1CtrlPrssel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa1CtrlPrssel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa1CtrlPrssel {
-    #[inline(always)]
-    fn from(val: u8) -> Opa1CtrlPrssel {
-        Opa1CtrlPrssel::from_bits(val)
-    }
-}
-impl From<Opa1CtrlPrssel> for u8 {
-    #[inline(always)]
-    fn from(val: Opa1CtrlPrssel) -> u8 {
-        Opa1CtrlPrssel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa1MuxResinmux {
-    #[doc = "Set for Unity Gain."]
-    Disable = 0x0,
-    #[doc = "Set for NEXTOUT(x-1) input."]
-    Opanext = 0x01,
-    #[doc = "NEG pad connected."]
-    Negpad = 0x02,
-    #[doc = "POS pad connected."]
-    Pospad = 0x03,
-    #[doc = "Neg pad of OPA0 connected. Direct input to support common reference."]
-    Compad = 0x04,
-    #[doc = "OPA0 and OPA1 Resmux connected to form fully differential instrumentation amplifier."]
-    Center = 0x05,
-    #[doc = "VSS connected."]
-    Vss = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Opa1MuxResinmux {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa1MuxResinmux {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa1MuxResinmux {
-    #[inline(always)]
-    fn from(val: u8) -> Opa1MuxResinmux {
-        Opa1MuxResinmux::from_bits(val)
-    }
-}
-impl From<Opa1MuxResinmux> for u8 {
-    #[inline(always)]
-    fn from(val: Opa1MuxResinmux) -> u8 {
-        Opa1MuxResinmux::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa1MuxRessel {
-    #[doc = "Gain of 1/3."]
-    Res0 = 0x0,
-    #[doc = "Gain of 1."]
-    Res1 = 0x01,
-    #[doc = "Gain of 1 2/3."]
-    Res2 = 0x02,
-    #[doc = "Gain of 2 1/5."]
-    Res3 = 0x03,
-    #[doc = "Gain of 3."]
-    Res4 = 0x04,
-    #[doc = "Gain of 4 1/3."]
-    Res5 = 0x05,
-    #[doc = "Gain of 7."]
-    Res6 = 0x06,
-    #[doc = "Gain of 15."]
-    Res7 = 0x07,
-}
-impl Opa1MuxRessel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa1MuxRessel {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa1MuxRessel {
-    #[inline(always)]
-    fn from(val: u8) -> Opa1MuxRessel {
-        Opa1MuxRessel::from_bits(val)
-    }
-}
-impl From<Opa1MuxRessel> for u8 {
-    #[inline(always)]
-    fn from(val: Opa1MuxRessel) -> u8 {
-        Opa1MuxRessel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa1OutAltoutpaden {
-    _RESERVED_0 = 0x0,
-    #[doc = "Alternate Output 0."]
-    Out0 = 0x01,
-    #[doc = "Alternate Output 1."]
-    Out1 = 0x02,
-    _RESERVED_3 = 0x03,
-    #[doc = "Alternate Output 2."]
-    Out2 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    #[doc = "Alternate Output 3."]
-    Out3 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    #[doc = "Alternate Output 4."]
-    Out4 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-}
-impl Opa1OutAltoutpaden {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa1OutAltoutpaden {
-        unsafe { core::mem::transmute(val & 0x1f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa1OutAltoutpaden {
-    #[inline(always)]
-    fn from(val: u8) -> Opa1OutAltoutpaden {
-        Opa1OutAltoutpaden::from_bits(val)
-    }
-}
-impl From<Opa1OutAltoutpaden> for u8 {
-    #[inline(always)]
-    fn from(val: Opa1OutAltoutpaden) -> u8 {
-        Opa1OutAltoutpaden::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa2CtrlDrivestrength {
-    #[doc = "Lower accuracy with Low drive strength."]
-    _0 = 0x0,
-    #[doc = "Low accuracy with Low drive strength."]
-    _1 = 0x01,
-    #[doc = "High accuracy with High drive strength."]
-    _2 = 0x02,
-    #[doc = "Higher accuracy with High drive strength."]
-    _3 = 0x03,
-}
-impl Opa2CtrlDrivestrength {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa2CtrlDrivestrength {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa2CtrlDrivestrength {
-    #[inline(always)]
-    fn from(val: u8) -> Opa2CtrlDrivestrength {
-        Opa2CtrlDrivestrength::from_bits(val)
-    }
-}
-impl From<Opa2CtrlDrivestrength> for u8 {
-    #[inline(always)]
-    fn from(val: Opa2CtrlDrivestrength) -> u8 {
-        Opa2CtrlDrivestrength::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa2CtrlPrssel {
-    #[doc = "PRS ch 0 triggers OPA."]
-    Prsch0 = 0x0,
-    #[doc = "PRS ch 1 triggers OPA."]
-    Prsch1 = 0x01,
-    #[doc = "PRS ch 2 triggers OPA."]
-    Prsch2 = 0x02,
-    #[doc = "PRS ch 3 triggers OPA."]
-    Prsch3 = 0x03,
-    #[doc = "PRS ch 4 triggers OPA."]
-    Prsch4 = 0x04,
-    #[doc = "PRS ch 5 triggers OPA."]
-    Prsch5 = 0x05,
-    #[doc = "PRS ch 6 triggers OPA."]
-    Prsch6 = 0x06,
-    #[doc = "PRS ch 7 triggers OPA."]
-    Prsch7 = 0x07,
-    #[doc = "PRS ch 8 triggers OPA."]
-    Prsch8 = 0x08,
-    #[doc = "PRS ch 9 triggers OPA."]
-    Prsch9 = 0x09,
-    #[doc = "PRS ch 10 triggers OPA."]
-    Prsch10 = 0x0a,
-    #[doc = "PRS ch 11 triggers OPA."]
-    Prsch11 = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-}
-impl Opa2CtrlPrssel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa2CtrlPrssel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa2CtrlPrssel {
-    #[inline(always)]
-    fn from(val: u8) -> Opa2CtrlPrssel {
-        Opa2CtrlPrssel::from_bits(val)
-    }
-}
-impl From<Opa2CtrlPrssel> for u8 {
-    #[inline(always)]
-    fn from(val: Opa2CtrlPrssel) -> u8 {
-        Opa2CtrlPrssel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa2MuxResinmux {
-    #[doc = "Set for Unity Gain."]
-    Disable = 0x0,
-    #[doc = "Set for NEXTOUT(x-1) input."]
-    Opanext = 0x01,
-    #[doc = "NEG pad connected."]
-    Negpad = 0x02,
-    #[doc = "POS pad connected."]
-    Pospad = 0x03,
-    #[doc = "Neg pad of OPA0 connected. Direct input to support common reference."]
-    Compad = 0x04,
-    #[doc = "OPA0 and OPA1 Resmux connected to form fully differential instrumentation amplifier."]
-    Center = 0x05,
-    #[doc = "VSS connected."]
-    Vss = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Opa2MuxResinmux {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa2MuxResinmux {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa2MuxResinmux {
-    #[inline(always)]
-    fn from(val: u8) -> Opa2MuxResinmux {
-        Opa2MuxResinmux::from_bits(val)
-    }
-}
-impl From<Opa2MuxResinmux> for u8 {
-    #[inline(always)]
-    fn from(val: Opa2MuxResinmux) -> u8 {
-        Opa2MuxResinmux::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa2MuxRessel {
-    #[doc = "Gain of 1/3."]
-    Res0 = 0x0,
-    #[doc = "Gain of 1."]
-    Res1 = 0x01,
-    #[doc = "Gain of 1 2/3."]
-    Res2 = 0x02,
-    #[doc = "Gain of 2 1/5."]
-    Res3 = 0x03,
-    #[doc = "Gain of 3."]
-    Res4 = 0x04,
-    #[doc = "Gain of 4 1/3."]
-    Res5 = 0x05,
-    #[doc = "Gain of 7."]
-    Res6 = 0x06,
-    #[doc = "Gain of 15."]
-    Res7 = 0x07,
-}
-impl Opa2MuxRessel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa2MuxRessel {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa2MuxRessel {
-    #[inline(always)]
-    fn from(val: u8) -> Opa2MuxRessel {
-        Opa2MuxRessel::from_bits(val)
-    }
-}
-impl From<Opa2MuxRessel> for u8 {
-    #[inline(always)]
-    fn from(val: Opa2MuxRessel) -> u8 {
-        Opa2MuxRessel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Opa2OutAltoutpaden {
-    _RESERVED_0 = 0x0,
-    #[doc = "Alternate Output 0."]
-    Out0 = 0x01,
-    #[doc = "Alternate Output 1."]
-    Out1 = 0x02,
-    _RESERVED_3 = 0x03,
-    #[doc = "Alternate Output 2."]
-    Out2 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    #[doc = "Alternate Output 3."]
-    Out3 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    #[doc = "Alternate Output 4."]
-    Out4 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-}
-impl Opa2OutAltoutpaden {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Opa2OutAltoutpaden {
-        unsafe { core::mem::transmute(val & 0x1f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Opa2OutAltoutpaden {
-    #[inline(always)]
-    fn from(val: u8) -> Opa2OutAltoutpaden {
-        Opa2OutAltoutpaden::from_bits(val)
-    }
-}
-impl From<Opa2OutAltoutpaden> for u8 {
-    #[inline(always)]
-    fn from(val: Opa2OutAltoutpaden) -> u8 {
-        Opa2OutAltoutpaden::to_bits(val)
+    fn from(val: OpaOutAltoutpaden) -> u8 {
+        OpaOutAltoutpaden::to_bits(val)
     }
 }
 #[repr(transparent)]

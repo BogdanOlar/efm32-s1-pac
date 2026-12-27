@@ -46,23 +46,18 @@ impl Csen {
     }
     #[doc = "Scan Channel Mask 0."]
     #[inline(always)]
-    pub const fn scanmask0(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    pub const fn scanmask(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 8usize) as _) }
     }
     #[doc = "Scan Input Selection 0."]
     #[inline(always)]
-    pub const fn scaninputsel0(self) -> crate::common::Reg<regs::Scaninputsel0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
-    }
-    #[doc = "Scan Channel Mask 1."]
-    #[inline(always)]
-    pub const fn scanmask1(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "Scan Input Selection 1."]
-    #[inline(always)]
-    pub const fn scaninputsel1(self) -> crate::common::Reg<regs::Scaninputsel1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
+    pub const fn scaninputsel(
+        self,
+        n: usize,
+    ) -> crate::common::Reg<regs::Scaninputsel, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize + n * 8usize) as _) }
     }
     #[doc = "APORT Request Status."]
     #[inline(always)]

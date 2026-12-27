@@ -14,6 +14,20 @@
   the same code selected another channel there. The old names are:
   * EFM32PG1B: `Prsl` and `Prsh`
   * EFM32GG11: `Prsl`, `Prs` and `Prsh`
+* **Breaking:** EFM32GG11: the peripherals which the EFM32PG1B doesn't have also use arrays and shared types now, instead of
+  a copy for each number. The EFM32PG12B and EFM32JG12B have the same ones:
+  * CAN: `mir(n)`, with `data(n)` for the bytes, and `transreq()` is a plain `u32`
+  * CSEN: `scanmask(n)`, and `scaninputsel(n)` with `inputsel(n)`
+  * EBI: `bank(n)` for the timing and polarity registers, and the fields for each bank, such as `mode(n)` and `bank_en(n)`
+  * ETH: `specaddr(n)`, `spectype(n)`
+  * LCD: `segd_l(n)`, `segd_h(n)`
+  * LESENSE: `ch(n)`, `st(n)`, `buf(n)`, and the fields for the channels, such as `ch(n)` and `ch_pen(n)`
+  * QSPI and SDIO: `cs_pen(n)`, `dq_pen(n)` and `d_pen(n)`, and `resp(n)` for the response registers of the SDIO
+  * RTC and TRNG: `comp(n)`, `key(n)`
+  * SMU: the fields of numbered peripherals, such as `timer(n)`, same as the clock enables in the CMU
+  * USB: `diep(n)`, `doep(n)`, `dieptxf(n)`, `hc(n)`, and the fields in `Daint` and `Daintmsk`. The index of `diep` and
+    `doep` is the number of the endpoint: before, `diep0ctl()` was endpoint 0, but `diep0_ctl()` endpoint 1
+  * VDAC: `ch_ctrl(n)`, `ch_data(n)`, `opa(n)`, and the fields for them, such as `ch_en(n)` and `opa_en(n)`
 * **Breaking:** EFM32PG1B: `emu::vals::Rampowerdown` is now `emu::vals::Ram0ctrlRampowerdown`, same as on the EFM32GG11.
 
 ## v0.2.0 - 2026-12-27

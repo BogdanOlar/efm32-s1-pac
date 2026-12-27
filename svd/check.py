@@ -41,6 +41,24 @@ INTENDED = [
     (r"efm32([pj]g12b|gg11)", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
 ]
 
+# Registers with the type of a larger one on purpose: (pattern for the chips, register). Their fields have to start at the
+# same bits, but can be wider, and the type can have more of them
+WIDER = [
+    # Endpoint 0 is in one array with the others. Its fields for the packet size and the number of packets are narrower. The
+    # values of its MPS field are in `usb::vals::Ep0Mps`
+    ("efm32gg11", r"USB\.D[IO]EP0(CTL|TSIZ)"),
+    # All of the start addresses are in the same FIFO RAM, but these two fields have 11 bits instead of 12
+    ("efm32gg11", r"USB\.DIEPTXF[12]"),
+    # Always compares the whole address, the others have a byte mask
+    ("efm32gg11", r"ETH\.SPECADDR1TOP"),
+]
+
+# Fields without the enum of the SVD file on purpose: (pattern for the chips, field)
+WITHOUT_ENUM = [
+    # Has a bit for each message object, but the enum has the values of one bit
+    ("efm32gg11", r"CAN\d\.TRANSREQ\.TXRQSTOUT"),
+]
+
 # Names which are different from the SVD file on purpose: (pattern for the chips, "interrupt" or the field of the enum,
 # {SVD name: PAC name})
 RENAMED = [
@@ -100,6 +118,10 @@ def registers(ir, block, base):
 def normalized(name):
     """Names without the differences which come from changing their case."""
     return name.replace("_", "").lower()
+
+
+def listed(exceptions, chip, name):
+    return any(re.fullmatch(chips, chip) and re.fullmatch(pattern, name) for chips, pattern in exceptions)
 
 
 def renamed(chip, where, name):
@@ -163,26 +185,35 @@ def check_svd(chip, ir):
                 for chips, pattern, svd_bits, pac_bits in INTENDED:
                     if re.fullmatch(chips, chip) and bits == svd_bits and re.fullmatch(pattern, name):
                         bits = pac_bits
-                if "fieldset" not in register and bits == (0, 32):
-                    continue  # Plain `u32` register
-                field = fields.pop(bits, None)
-                if field is None:
-                    problems.append(f"{field_name}: lost, or at other bits")
-                    continue
-
                 values = {
                     int(value.findtext("value"), 0): normalized(renamed(chip, field_name, value.findtext("name")))
                     for value in svd_field.iter("enumeratedValue")
                     if value.findtext("value")
                 }
                 count["enum values"] += len(values)
+                if listed(WITHOUT_ENUM, chip, field_name):
+                    values = {}
+
+                if "fieldset" not in register and bits == (0, 32):  # Plain `u32` register
+                    if values:
+                        problems.append(f"{field_name}: lost its enum")
+                    continue
+                if listed(WIDER, chip, name) and bits not in fields:
+                    bits = next((b for b in fields if b[0] == bits[0] and b[1] > bits[1]), bits)
+                    values = {}
+                field = fields.pop(bits, None)
+                if field is None:
+                    problems.append(f"{field_name}: lost, or at other bits")
+                    continue
+
                 if values and "enum" not in field:
                     problems.append(f"{field_name}: lost its enum")
                 elif values:
                     variants = {v["value"]: normalized(v["name"]) for v in ir.enums[field["enum"]]["variants"]}
                     if values != variants:
                         problems.append(f"{field_name}: {field['enum']} has other names or values")
-            problems += [f"{name}.{field['name']}: not in the SVD file" for field in fields.values()]
+            if not listed(WIDER, chip, name):
+                problems += [f"{name}.{field['name']}: not in the SVD file" for field in fields.values()]
         problems += [f"{svd_peripheral.findtext('name')}.{r['name']}: not in the SVD file" for r in found.values()]
 
     print(f"{chip}: {', '.join(f'{n} {what}' for what, n in count.items())}: {len(problems)} problems")

@@ -293,170 +293,34 @@ impl Daint {
     #[doc = "IN Endpoint 0 Interrupt Bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn inepint0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn inepint(&self, n: usize) -> bool {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "IN Endpoint 0 Interrupt Bit."]
     #[inline(always)]
-    pub const fn set_inepint0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "IN Endpoint 1 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 1 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "IN Endpoint 2 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 2 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "IN Endpoint 3 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 3 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Endpoint 4 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 4 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Endpoint 5 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 5 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint 6 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepint6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 6 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_inepint6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inepint(&mut self, n: usize, val: bool) {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OUT Endpoint 0 Interrupt Bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn outepint0(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn outepint(&self, n: usize) -> bool {
+        assert!(n < 7usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OUT Endpoint 0 Interrupt Bit."]
     #[inline(always)]
-    pub const fn set_outepint0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "OUT Endpoint 1 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint1(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 1 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OUT Endpoint 2 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint2(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 2 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "OUT Endpoint 3 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint3(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 3 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "OUT Endpoint 4 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint4(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 4 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OUT Endpoint 5 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint5(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 5 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "OUT Endpoint 6 Interrupt Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepint6(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 6 Interrupt Bit."]
-    #[inline(always)]
-    pub const fn set_outepint6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_outepint(&mut self, n: usize, val: bool) {
+        assert!(n < 7usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Daint {
@@ -468,20 +332,20 @@ impl Default for Daint {
 impl core::fmt::Debug for Daint {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Daint")
-            .field("inepint0", &self.inepint0())
-            .field("inepint1", &self.inepint1())
-            .field("inepint2", &self.inepint2())
-            .field("inepint3", &self.inepint3())
-            .field("inepint4", &self.inepint4())
-            .field("inepint5", &self.inepint5())
-            .field("inepint6", &self.inepint6())
-            .field("outepint0", &self.outepint0())
-            .field("outepint1", &self.outepint1())
-            .field("outepint2", &self.outepint2())
-            .field("outepint3", &self.outepint3())
-            .field("outepint4", &self.outepint4())
-            .field("outepint5", &self.outepint5())
-            .field("outepint6", &self.outepint6())
+            .field("inepint[0]", &self.inepint(0usize))
+            .field("inepint[1]", &self.inepint(1usize))
+            .field("inepint[2]", &self.inepint(2usize))
+            .field("inepint[3]", &self.inepint(3usize))
+            .field("inepint[4]", &self.inepint(4usize))
+            .field("inepint[5]", &self.inepint(5usize))
+            .field("inepint[6]", &self.inepint(6usize))
+            .field("outepint[0]", &self.outepint(0usize))
+            .field("outepint[1]", &self.outepint(1usize))
+            .field("outepint[2]", &self.outepint(2usize))
+            .field("outepint[3]", &self.outepint(3usize))
+            .field("outepint[4]", &self.outepint(4usize))
+            .field("outepint[5]", &self.outepint(5usize))
+            .field("outepint[6]", &self.outepint(6usize))
             .finish()
     }
 }
@@ -490,21 +354,21 @@ impl defmt::Format for Daint {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Daint {{ inepint0: {=bool:?}, inepint1: {=bool:?}, inepint2: {=bool:?}, inepint3: {=bool:?}, inepint4: {=bool:?}, inepint5: {=bool:?}, inepint6: {=bool:?}, outepint0: {=bool:?}, outepint1: {=bool:?}, outepint2: {=bool:?}, outepint3: {=bool:?}, outepint4: {=bool:?}, outepint5: {=bool:?}, outepint6: {=bool:?} }}",
-            self.inepint0(),
-            self.inepint1(),
-            self.inepint2(),
-            self.inepint3(),
-            self.inepint4(),
-            self.inepint5(),
-            self.inepint6(),
-            self.outepint0(),
-            self.outepint1(),
-            self.outepint2(),
-            self.outepint3(),
-            self.outepint4(),
-            self.outepint5(),
-            self.outepint6()
+            "Daint {{ inepint[0]: {=bool:?}, inepint[1]: {=bool:?}, inepint[2]: {=bool:?}, inepint[3]: {=bool:?}, inepint[4]: {=bool:?}, inepint[5]: {=bool:?}, inepint[6]: {=bool:?}, outepint[0]: {=bool:?}, outepint[1]: {=bool:?}, outepint[2]: {=bool:?}, outepint[3]: {=bool:?}, outepint[4]: {=bool:?}, outepint[5]: {=bool:?}, outepint[6]: {=bool:?} }}",
+            self.inepint(0usize),
+            self.inepint(1usize),
+            self.inepint(2usize),
+            self.inepint(3usize),
+            self.inepint(4usize),
+            self.inepint(5usize),
+            self.inepint(6usize),
+            self.outepint(0usize),
+            self.outepint(1usize),
+            self.outepint(2usize),
+            self.outepint(3usize),
+            self.outepint(4usize),
+            self.outepint(5usize),
+            self.outepint(6usize)
         )
     }
 }
@@ -516,170 +380,34 @@ impl Daintmsk {
     #[doc = "IN Endpoint 0 Interrupt mask Bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn inepmsk0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn inepmsk(&self, n: usize) -> bool {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "IN Endpoint 0 Interrupt mask Bit."]
     #[inline(always)]
-    pub const fn set_inepmsk0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "IN Endpoint 1 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 1 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "IN Endpoint 2 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 2 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "IN Endpoint 3 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 3 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Endpoint 4 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 4 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Endpoint 5 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 5 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint 6 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepmsk6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint 6 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_inepmsk6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inepmsk(&mut self, n: usize, val: bool) {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OUT Endpoint 0 Interrupt mask Bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn outepmsk0(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn outepmsk(&self, n: usize) -> bool {
+        assert!(n < 7usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "OUT Endpoint 0 Interrupt mask Bit."]
     #[inline(always)]
-    pub const fn set_outepmsk0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "OUT Endpoint 1 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk1(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 1 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "OUT Endpoint 2 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk2(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 2 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "OUT Endpoint 3 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk3(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 3 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "OUT Endpoint 4 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk4(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 4 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "OUT Endpoint 5 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk5(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 5 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "OUT Endpoint 6 Interrupt mask Bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outepmsk6(&self) -> bool {
-        let val = (self.0 >> 22usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Endpoint 6 Interrupt mask Bit."]
-    #[inline(always)]
-    pub const fn set_outepmsk6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+    pub const fn set_outepmsk(&mut self, n: usize, val: bool) {
+        assert!(n < 7usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Daintmsk {
@@ -691,20 +419,20 @@ impl Default for Daintmsk {
 impl core::fmt::Debug for Daintmsk {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Daintmsk")
-            .field("inepmsk0", &self.inepmsk0())
-            .field("inepmsk1", &self.inepmsk1())
-            .field("inepmsk2", &self.inepmsk2())
-            .field("inepmsk3", &self.inepmsk3())
-            .field("inepmsk4", &self.inepmsk4())
-            .field("inepmsk5", &self.inepmsk5())
-            .field("inepmsk6", &self.inepmsk6())
-            .field("outepmsk0", &self.outepmsk0())
-            .field("outepmsk1", &self.outepmsk1())
-            .field("outepmsk2", &self.outepmsk2())
-            .field("outepmsk3", &self.outepmsk3())
-            .field("outepmsk4", &self.outepmsk4())
-            .field("outepmsk5", &self.outepmsk5())
-            .field("outepmsk6", &self.outepmsk6())
+            .field("inepmsk[0]", &self.inepmsk(0usize))
+            .field("inepmsk[1]", &self.inepmsk(1usize))
+            .field("inepmsk[2]", &self.inepmsk(2usize))
+            .field("inepmsk[3]", &self.inepmsk(3usize))
+            .field("inepmsk[4]", &self.inepmsk(4usize))
+            .field("inepmsk[5]", &self.inepmsk(5usize))
+            .field("inepmsk[6]", &self.inepmsk(6usize))
+            .field("outepmsk[0]", &self.outepmsk(0usize))
+            .field("outepmsk[1]", &self.outepmsk(1usize))
+            .field("outepmsk[2]", &self.outepmsk(2usize))
+            .field("outepmsk[3]", &self.outepmsk(3usize))
+            .field("outepmsk[4]", &self.outepmsk(4usize))
+            .field("outepmsk[5]", &self.outepmsk(5usize))
+            .field("outepmsk[6]", &self.outepmsk(6usize))
             .finish()
     }
 }
@@ -713,21 +441,21 @@ impl defmt::Format for Daintmsk {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Daintmsk {{ inepmsk0: {=bool:?}, inepmsk1: {=bool:?}, inepmsk2: {=bool:?}, inepmsk3: {=bool:?}, inepmsk4: {=bool:?}, inepmsk5: {=bool:?}, inepmsk6: {=bool:?}, outepmsk0: {=bool:?}, outepmsk1: {=bool:?}, outepmsk2: {=bool:?}, outepmsk3: {=bool:?}, outepmsk4: {=bool:?}, outepmsk5: {=bool:?}, outepmsk6: {=bool:?} }}",
-            self.inepmsk0(),
-            self.inepmsk1(),
-            self.inepmsk2(),
-            self.inepmsk3(),
-            self.inepmsk4(),
-            self.inepmsk5(),
-            self.inepmsk6(),
-            self.outepmsk0(),
-            self.outepmsk1(),
-            self.outepmsk2(),
-            self.outepmsk3(),
-            self.outepmsk4(),
-            self.outepmsk5(),
-            self.outepmsk6()
+            "Daintmsk {{ inepmsk[0]: {=bool:?}, inepmsk[1]: {=bool:?}, inepmsk[2]: {=bool:?}, inepmsk[3]: {=bool:?}, inepmsk[4]: {=bool:?}, inepmsk[5]: {=bool:?}, inepmsk[6]: {=bool:?}, outepmsk[0]: {=bool:?}, outepmsk[1]: {=bool:?}, outepmsk[2]: {=bool:?}, outepmsk[3]: {=bool:?}, outepmsk[4]: {=bool:?}, outepmsk[5]: {=bool:?}, outepmsk[6]: {=bool:?} }}",
+            self.inepmsk(0usize),
+            self.inepmsk(1usize),
+            self.inepmsk(2usize),
+            self.inepmsk(3usize),
+            self.inepmsk(4usize),
+            self.inepmsk(5usize),
+            self.inepmsk(6usize),
+            self.outepmsk(0usize),
+            self.outepmsk(1usize),
+            self.outepmsk(2usize),
+            self.outepmsk(3usize),
+            self.outepmsk(4usize),
+            self.outepmsk(5usize),
+            self.outepmsk(6usize)
         )
     }
 }
@@ -1217,8 +945,8 @@ impl defmt::Format for Dctl {
 #[doc = "Device Control IN Endpoint x+1 Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0Ctl(pub u32);
-impl Diep0Ctl {
+pub struct DiepCtl(pub u32);
+impl DiepCtl {
     #[doc = "Maximum Packet Size."]
     #[must_use]
     #[inline(always)]
@@ -1270,13 +998,13 @@ impl Diep0Ctl {
     #[doc = "Endpoint Type."]
     #[must_use]
     #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep0CtlEptype {
+    pub const fn eptype(&self) -> super::vals::Eptype {
         let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep0CtlEptype::from_bits(val as u8)
+        super::vals::Eptype::from_bits(val as u8)
     }
     #[doc = "Endpoint Type."]
     #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep0CtlEptype) {
+    pub const fn set_eptype(&mut self, val: super::vals::Eptype) {
         self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
     }
     #[doc = "Handshake."]
@@ -1376,15 +1104,15 @@ impl Diep0Ctl {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Diep0Ctl {
+impl Default for DiepCtl {
     #[inline(always)]
-    fn default() -> Diep0Ctl {
-        Diep0Ctl(0)
+    fn default() -> DiepCtl {
+        DiepCtl(0)
     }
 }
-impl core::fmt::Debug for Diep0Ctl {
+impl core::fmt::Debug for DiepCtl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0Ctl")
+        f.debug_struct("DiepCtl")
             .field("mps", &self.mps())
             .field("usbactep", &self.usbactep())
             .field("dpideof", &self.dpideof())
@@ -1402,11 +1130,11 @@ impl core::fmt::Debug for Diep0Ctl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Diep0Ctl {
+impl defmt::Format for DiepCtl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Diep0Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
+            "DiepCtl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
             self.mps(),
             self.usbactep(),
             self.dpideof(),
@@ -1426,8 +1154,8 @@ impl defmt::Format for Diep0Ctl {
 #[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0Dtxfsts(pub u32);
-impl Diep0Dtxfsts {
+pub struct DiepDtxfsts(pub u32);
+impl DiepDtxfsts {
     #[doc = "IN Endpoint TxFIFO Space Avail."]
     #[must_use]
     #[inline(always)]
@@ -1441,30 +1169,30 @@ impl Diep0Dtxfsts {
         self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
     }
 }
-impl Default for Diep0Dtxfsts {
+impl Default for DiepDtxfsts {
     #[inline(always)]
-    fn default() -> Diep0Dtxfsts {
-        Diep0Dtxfsts(0)
+    fn default() -> DiepDtxfsts {
+        DiepDtxfsts(0)
     }
 }
-impl core::fmt::Debug for Diep0Dtxfsts {
+impl core::fmt::Debug for DiepDtxfsts {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0Dtxfsts")
+        f.debug_struct("DiepDtxfsts")
             .field("spcavail", &self.spcavail())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Diep0Dtxfsts {
+impl defmt::Format for DiepDtxfsts {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep0Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
+        defmt::write!(f, "DiepDtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
     }
 }
 #[doc = "Device IN Endpoint x+1 Interrupt Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0Int(pub u32);
-impl Diep0Int {
+pub struct DiepInt(pub u32);
+impl DiepInt {
     #[doc = "Transfer Completed Interrupt."]
     #[must_use]
     #[inline(always)]
@@ -1610,15 +1338,15 @@ impl Diep0Int {
         self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
     }
 }
-impl Default for Diep0Int {
+impl Default for DiepInt {
     #[inline(always)]
-    fn default() -> Diep0Int {
-        Diep0Int(0)
+    fn default() -> DiepInt {
+        DiepInt(0)
     }
 }
-impl core::fmt::Debug for Diep0Int {
+impl core::fmt::Debug for DiepInt {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0Int")
+        f.debug_struct("DiepInt")
             .field("xfercompl", &self.xfercompl())
             .field("epdisbld", &self.epdisbld())
             .field("ahberr", &self.ahberr())
@@ -1635,11 +1363,11 @@ impl core::fmt::Debug for Diep0Int {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Diep0Int {
+impl defmt::Format for DiepInt {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Diep0Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
+            "DiepInt {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
             self.xfercompl(),
             self.epdisbld(),
             self.ahberr(),
@@ -1658,8 +1386,8 @@ impl defmt::Format for Diep0Int {
 #[doc = "Device IN Endpoint x+1 Transfer Size Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0Tsiz(pub u32);
-impl Diep0Tsiz {
+pub struct DiepTsiz(pub u32);
+impl DiepTsiz {
     #[doc = "Transfer Size."]
     #[must_use]
     #[inline(always)]
@@ -1697,15 +1425,15 @@ impl Diep0Tsiz {
         self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
     }
 }
-impl Default for Diep0Tsiz {
+impl Default for DiepTsiz {
     #[inline(always)]
-    fn default() -> Diep0Tsiz {
-        Diep0Tsiz(0)
+    fn default() -> DiepTsiz {
+        DiepTsiz(0)
     }
 }
-impl core::fmt::Debug for Diep0Tsiz {
+impl core::fmt::Debug for DiepTsiz {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0Tsiz")
+        f.debug_struct("DiepTsiz")
             .field("xfersize", &self.xfersize())
             .field("pktcnt", &self.pktcnt())
             .field("mc", &self.mc())
@@ -1713,3015 +1441,11 @@ impl core::fmt::Debug for Diep0Tsiz {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Diep0Tsiz {
+impl defmt::Format for DiepTsiz {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Diep0Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.mc()
-        )
-    }
-}
-#[doc = "Device Control IN Endpoint 0 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0ctl(pub u32);
-impl Diep0ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> super::vals::Diep0ctlMps {
-        let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Diep0ctlMps::from_bits(val as u8)
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: super::vals::Diep0ctlMps) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> u8 {
-        let val = (self.0 >> 18usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep0ctl {
-    #[inline(always)]
-    fn default() -> Diep0ctl {
-        Diep0ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep0ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep0ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep0ctl {{ mps: {:?}, usbactep: {=bool:?}, naksts: {=bool:?}, eptype: {=u8:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint 0 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0int(pub u32);
-impl Diep0int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep0int {
-    #[inline(always)]
-    fn default() -> Diep0int {
-        Diep0int(0)
-    }
-}
-impl core::fmt::Debug for Diep0int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep0int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep0int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint 0 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0tsiz(pub u32);
-impl Diep0tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u8 {
-        let val = (self.0 >> 19usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 19usize)) | (((val as u32) & 0x03) << 19usize);
-    }
-}
-impl Default for Diep0tsiz {
-    #[inline(always)]
-    fn default() -> Diep0tsiz {
-        Diep0tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep0tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep0tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep0tsiz {{ xfersize: {=u8:?}, pktcnt: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 0."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep0txfsts(pub u32);
-impl Diep0txfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep0txfsts {
-    #[inline(always)]
-    fn default() -> Diep0txfsts {
-        Diep0txfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep0txfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep0txfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep0txfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep0txfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device Control IN Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep1Ctl(pub u32);
-impl Diep1Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep1CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep1CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep1CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep1Ctl {
-    #[inline(always)]
-    fn default() -> Diep1Ctl {
-        Diep1Ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep1Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep1Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep1Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep1Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep1Dtxfsts(pub u32);
-impl Diep1Dtxfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep1Dtxfsts {
-    #[inline(always)]
-    fn default() -> Diep1Dtxfsts {
-        Diep1Dtxfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep1Dtxfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep1Dtxfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep1Dtxfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep1Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device IN Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep1Int(pub u32);
-impl Diep1Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep1Int {
-    #[inline(always)]
-    fn default() -> Diep1Int {
-        Diep1Int(0)
-    }
-}
-impl core::fmt::Debug for Diep1Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep1Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep1Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep1Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep1Tsiz(pub u32);
-impl Diep1Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Multi Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mc(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Multi Count."]
-    #[inline(always)]
-    pub const fn set_mc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Diep1Tsiz {
-    #[inline(always)]
-    fn default() -> Diep1Tsiz {
-        Diep1Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep1Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep1Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("mc", &self.mc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep1Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep1Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.mc()
-        )
-    }
-}
-#[doc = "Device Control IN Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep2Ctl(pub u32);
-impl Diep2Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep2CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep2CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep2CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep2Ctl {
-    #[inline(always)]
-    fn default() -> Diep2Ctl {
-        Diep2Ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep2Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep2Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep2Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep2Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep2Dtxfsts(pub u32);
-impl Diep2Dtxfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep2Dtxfsts {
-    #[inline(always)]
-    fn default() -> Diep2Dtxfsts {
-        Diep2Dtxfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep2Dtxfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep2Dtxfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep2Dtxfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep2Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device IN Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep2Int(pub u32);
-impl Diep2Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep2Int {
-    #[inline(always)]
-    fn default() -> Diep2Int {
-        Diep2Int(0)
-    }
-}
-impl core::fmt::Debug for Diep2Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep2Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep2Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep2Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep2Tsiz(pub u32);
-impl Diep2Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Multi Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mc(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Multi Count."]
-    #[inline(always)]
-    pub const fn set_mc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Diep2Tsiz {
-    #[inline(always)]
-    fn default() -> Diep2Tsiz {
-        Diep2Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep2Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep2Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("mc", &self.mc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep2Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep2Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.mc()
-        )
-    }
-}
-#[doc = "Device Control IN Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep3Ctl(pub u32);
-impl Diep3Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep3CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep3CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep3CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep3Ctl {
-    #[inline(always)]
-    fn default() -> Diep3Ctl {
-        Diep3Ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep3Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep3Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep3Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep3Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep3Dtxfsts(pub u32);
-impl Diep3Dtxfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep3Dtxfsts {
-    #[inline(always)]
-    fn default() -> Diep3Dtxfsts {
-        Diep3Dtxfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep3Dtxfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep3Dtxfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep3Dtxfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep3Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device IN Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep3Int(pub u32);
-impl Diep3Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep3Int {
-    #[inline(always)]
-    fn default() -> Diep3Int {
-        Diep3Int(0)
-    }
-}
-impl core::fmt::Debug for Diep3Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep3Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep3Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep3Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep3Tsiz(pub u32);
-impl Diep3Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Multi Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mc(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Multi Count."]
-    #[inline(always)]
-    pub const fn set_mc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Diep3Tsiz {
-    #[inline(always)]
-    fn default() -> Diep3Tsiz {
-        Diep3Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep3Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep3Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("mc", &self.mc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep3Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep3Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.mc()
-        )
-    }
-}
-#[doc = "Device Control IN Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep4Ctl(pub u32);
-impl Diep4Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep4CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep4CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep4CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep4Ctl {
-    #[inline(always)]
-    fn default() -> Diep4Ctl {
-        Diep4Ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep4Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep4Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep4Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep4Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep4Dtxfsts(pub u32);
-impl Diep4Dtxfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep4Dtxfsts {
-    #[inline(always)]
-    fn default() -> Diep4Dtxfsts {
-        Diep4Dtxfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep4Dtxfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep4Dtxfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep4Dtxfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep4Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device IN Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep4Int(pub u32);
-impl Diep4Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep4Int {
-    #[inline(always)]
-    fn default() -> Diep4Int {
-        Diep4Int(0)
-    }
-}
-impl core::fmt::Debug for Diep4Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep4Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep4Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep4Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep4Tsiz(pub u32);
-impl Diep4Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Multi Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mc(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Multi Count."]
-    #[inline(always)]
-    pub const fn set_mc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Diep4Tsiz {
-    #[inline(always)]
-    fn default() -> Diep4Tsiz {
-        Diep4Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep4Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep4Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("mc", &self.mc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep4Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep4Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.mc()
-        )
-    }
-}
-#[doc = "Device Control IN Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep5Ctl(pub u32);
-impl Diep5Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even or Odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Diep5CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Diep5CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Diep5CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "TxFIFO Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfnum(&self) -> u8 {
-        let val = (self.0 >> 22usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "TxFIFO Number."]
-    #[inline(always)]
-    pub const fn set_txfnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 22usize)) | (((val as u32) & 0x0f) << 22usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Diep5Ctl {
-    #[inline(always)]
-    fn default() -> Diep5Ctl {
-        Diep5Ctl(0)
-    }
-}
-impl core::fmt::Debug for Diep5Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep5Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("stall", &self.stall())
-            .field("txfnum", &self.txfnum())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep5Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep5Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, stall: {=bool:?}, txfnum: {=u8:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.stall(),
-            self.txfnum(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Status Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep5Dtxfsts(pub u32);
-impl Diep5Dtxfsts {
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn spcavail(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Space Avail."]
-    #[inline(always)]
-    pub const fn set_spcavail(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Diep5Dtxfsts {
-    #[inline(always)]
-    fn default() -> Diep5Dtxfsts {
-        Diep5Dtxfsts(0)
-    }
-}
-impl core::fmt::Debug for Diep5Dtxfsts {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep5Dtxfsts")
-            .field("spcavail", &self.spcavail())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep5Dtxfsts {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Diep5Dtxfsts {{ spcavail: {=u16:?} }}", self.spcavail())
-    }
-}
-#[doc = "Device IN Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep5Int(pub u32);
-impl Diep5Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timeout Condition."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timeout(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timeout Condition."]
-    #[inline(always)]
-    pub const fn set_timeout(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intkntxfemp(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received When TxFIFO is Empty."]
-    #[inline(always)]
-    pub const fn set_intkntxfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn intknepmis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Token Received with EP Mismatch."]
-    #[inline(always)]
-    pub const fn set_intknepmis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepnakeff(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "IN Endpoint NAK Effective."]
-    #[inline(always)]
-    pub const fn set_inepnakeff(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfemp(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit FIFO Empty."]
-    #[inline(always)]
-    pub const fn set_txfemp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Fifo Underrun."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txfifoundrn(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Fifo Underrun."]
-    #[inline(always)]
-    pub const fn set_txfifoundrn(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-}
-impl Default for Diep5Int {
-    #[inline(always)]
-    fn default() -> Diep5Int {
-        Diep5Int(0)
-    }
-}
-impl core::fmt::Debug for Diep5Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep5Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("timeout", &self.timeout())
-            .field("intkntxfemp", &self.intkntxfemp())
-            .field("intknepmis", &self.intknepmis())
-            .field("inepnakeff", &self.inepnakeff())
-            .field("txfemp", &self.txfemp())
-            .field("txfifoundrn", &self.txfifoundrn())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep5Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep5Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, timeout: {=bool:?}, intkntxfemp: {=bool:?}, intknepmis: {=bool:?}, inepnakeff: {=bool:?}, txfemp: {=bool:?}, txfifoundrn: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.timeout(),
-            self.intkntxfemp(),
-            self.intknepmis(),
-            self.inepnakeff(),
-            self.txfemp(),
-            self.txfifoundrn(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt()
-        )
-    }
-}
-#[doc = "Device IN Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Diep5Tsiz(pub u32);
-impl Diep5Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Multi Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mc(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Multi Count."]
-    #[inline(always)]
-    pub const fn set_mc(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Diep5Tsiz {
-    #[inline(always)]
-    fn default() -> Diep5Tsiz {
-        Diep5Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Diep5Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Diep5Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("mc", &self.mc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Diep5Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Diep5Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
+            "DiepTsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, mc: {=u8:?} }}",
             self.xfersize(),
             self.pktcnt(),
             self.mc()
@@ -4922,121 +1646,11 @@ impl defmt::Format for Diepmsk {
         )
     }
 }
-#[doc = "Device IN Endpoint Transmit FIFO Size Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf1(pub u32);
-impl Dieptxf1 {
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfstaddr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[inline(always)]
-    pub const fn set_inepntxfstaddr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfdep(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[inline(always)]
-    pub const fn set_inepntxfdep(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-    }
-}
-impl Default for Dieptxf1 {
-    #[inline(always)]
-    fn default() -> Dieptxf1 {
-        Dieptxf1(0)
-    }
-}
-impl core::fmt::Debug for Dieptxf1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf1")
-            .field("inepntxfstaddr", &self.inepntxfstaddr())
-            .field("inepntxfdep", &self.inepntxfdep())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Dieptxf1 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
-            self.inepntxfstaddr(),
-            self.inepntxfdep()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Size Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf2(pub u32);
-impl Dieptxf2 {
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfstaddr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[inline(always)]
-    pub const fn set_inepntxfstaddr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfdep(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[inline(always)]
-    pub const fn set_inepntxfdep(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-    }
-}
-impl Default for Dieptxf2 {
-    #[inline(always)]
-    fn default() -> Dieptxf2 {
-        Dieptxf2(0)
-    }
-}
-impl core::fmt::Debug for Dieptxf2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf2")
-            .field("inepntxfstaddr", &self.inepntxfstaddr())
-            .field("inepntxfdep", &self.inepntxfdep())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Dieptxf2 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
-            self.inepntxfstaddr(),
-            self.inepntxfdep()
-        )
-    }
-}
 #[doc = "Device IN Endpoint Transmit FIFO Size Register 3."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf3(pub u32);
-impl Dieptxf3 {
+pub struct Dieptxf(pub u32);
+impl Dieptxf {
     #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
     #[must_use]
     #[inline(always)]
@@ -5062,191 +1676,26 @@ impl Dieptxf3 {
         self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
     }
 }
-impl Default for Dieptxf3 {
+impl Default for Dieptxf {
     #[inline(always)]
-    fn default() -> Dieptxf3 {
-        Dieptxf3(0)
+    fn default() -> Dieptxf {
+        Dieptxf(0)
     }
 }
-impl core::fmt::Debug for Dieptxf3 {
+impl core::fmt::Debug for Dieptxf {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf3")
+        f.debug_struct("Dieptxf")
             .field("inepntxfstaddr", &self.inepntxfstaddr())
             .field("inepntxfdep", &self.inepntxfdep())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf3 {
+impl defmt::Format for Dieptxf {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dieptxf3 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
-            self.inepntxfstaddr(),
-            self.inepntxfdep()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Size Register 4."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf4(pub u32);
-impl Dieptxf4 {
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfstaddr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x0fff;
-        val as u16
-    }
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[inline(always)]
-    pub const fn set_inepntxfstaddr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfdep(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[inline(always)]
-    pub const fn set_inepntxfdep(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-    }
-}
-impl Default for Dieptxf4 {
-    #[inline(always)]
-    fn default() -> Dieptxf4 {
-        Dieptxf4(0)
-    }
-}
-impl core::fmt::Debug for Dieptxf4 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf4")
-            .field("inepntxfstaddr", &self.inepntxfstaddr())
-            .field("inepntxfdep", &self.inepntxfdep())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf4 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Dieptxf4 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
-            self.inepntxfstaddr(),
-            self.inepntxfdep()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Size Register 5."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf5(pub u32);
-impl Dieptxf5 {
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfstaddr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x0fff;
-        val as u16
-    }
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[inline(always)]
-    pub const fn set_inepntxfstaddr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfdep(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[inline(always)]
-    pub const fn set_inepntxfdep(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-    }
-}
-impl Default for Dieptxf5 {
-    #[inline(always)]
-    fn default() -> Dieptxf5 {
-        Dieptxf5(0)
-    }
-}
-impl core::fmt::Debug for Dieptxf5 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf5")
-            .field("inepntxfstaddr", &self.inepntxfstaddr())
-            .field("inepntxfdep", &self.inepntxfdep())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf5 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Dieptxf5 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
-            self.inepntxfstaddr(),
-            self.inepntxfdep()
-        )
-    }
-}
-#[doc = "Device IN Endpoint Transmit FIFO Size Register 6."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dieptxf6(pub u32);
-impl Dieptxf6 {
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfstaddr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x0fff;
-        val as u16
-    }
-    #[doc = "IN Endpoint FIFOn Transmit RAM Start Address."]
-    #[inline(always)]
-    pub const fn set_inepntxfstaddr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn inepntxfdep(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "IN Endpoint TxFIFO Depth."]
-    #[inline(always)]
-    pub const fn set_inepntxfdep(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-    }
-}
-impl Default for Dieptxf6 {
-    #[inline(always)]
-    fn default() -> Dieptxf6 {
-        Dieptxf6(0)
-    }
-}
-impl core::fmt::Debug for Dieptxf6 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dieptxf6")
-            .field("inepntxfstaddr", &self.inepntxfstaddr())
-            .field("inepntxfdep", &self.inepntxfdep())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Dieptxf6 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Dieptxf6 {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
+            "Dieptxf {{ inepntxfstaddr: {=u16:?}, inepntxfdep: {=u16:?} }}",
             self.inepntxfstaddr(),
             self.inepntxfdep()
         )
@@ -5255,8 +1704,8 @@ impl defmt::Format for Dieptxf6 {
 #[doc = "Device Control OUT Endpoint x+1 Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0Ctl(pub u32);
-impl Doep0Ctl {
+pub struct DoepCtl(pub u32);
+impl DoepCtl {
     #[doc = "Maximum Packet Size."]
     #[must_use]
     #[inline(always)]
@@ -5308,13 +1757,13 @@ impl Doep0Ctl {
     #[doc = "Endpoint Type."]
     #[must_use]
     #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep0CtlEptype {
+    pub const fn eptype(&self) -> super::vals::Eptype {
         let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep0CtlEptype::from_bits(val as u8)
+        super::vals::Eptype::from_bits(val as u8)
     }
     #[doc = "Endpoint Type."]
     #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep0CtlEptype) {
+    pub const fn set_eptype(&mut self, val: super::vals::Eptype) {
         self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
     }
     #[doc = "Snoop Mode."]
@@ -5414,15 +1863,15 @@ impl Doep0Ctl {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Doep0Ctl {
+impl Default for DoepCtl {
     #[inline(always)]
-    fn default() -> Doep0Ctl {
-        Doep0Ctl(0)
+    fn default() -> DoepCtl {
+        DoepCtl(0)
     }
 }
-impl core::fmt::Debug for Doep0Ctl {
+impl core::fmt::Debug for DoepCtl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0Ctl")
+        f.debug_struct("DoepCtl")
             .field("mps", &self.mps())
             .field("usbactep", &self.usbactep())
             .field("dpideof", &self.dpideof())
@@ -5440,11 +1889,11 @@ impl core::fmt::Debug for Doep0Ctl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Doep0Ctl {
+impl defmt::Format for DoepCtl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Doep0Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
+            "DoepCtl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
             self.mps(),
             self.usbactep(),
             self.dpideof(),
@@ -5464,8 +1913,8 @@ impl defmt::Format for Doep0Ctl {
 #[doc = "Device OUT Endpoint x+1 Interrupt Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0Int(pub u32);
-impl Doep0Int {
+pub struct DoepInt(pub u32);
+impl DoepInt {
     #[doc = "Transfer Completed Interrupt."]
     #[must_use]
     #[inline(always)]
@@ -5609,15 +2058,15 @@ impl Doep0Int {
         self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
     }
 }
-impl Default for Doep0Int {
+impl Default for DoepInt {
     #[inline(always)]
-    fn default() -> Doep0Int {
-        Doep0Int(0)
+    fn default() -> DoepInt {
+        DoepInt(0)
     }
 }
-impl core::fmt::Debug for Doep0Int {
+impl core::fmt::Debug for DoepInt {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0Int")
+        f.debug_struct("DoepInt")
             .field("xfercompl", &self.xfercompl())
             .field("epdisbld", &self.epdisbld())
             .field("ahberr", &self.ahberr())
@@ -5634,11 +2083,11 @@ impl core::fmt::Debug for Doep0Int {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Doep0Int {
+impl defmt::Format for DoepInt {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Doep0Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
+            "DoepInt {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
             self.xfercompl(),
             self.epdisbld(),
             self.ahberr(),
@@ -5657,8 +2106,8 @@ impl defmt::Format for Doep0Int {
 #[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0Tsiz(pub u32);
-impl Doep0Tsiz {
+pub struct DoepTsiz(pub u32);
+impl DoepTsiz {
     #[doc = "Transfer Size."]
     #[must_use]
     #[inline(always)]
@@ -5686,25 +2135,25 @@ impl Doep0Tsiz {
     #[doc = "Receive Data PID / SETUP Packet Count."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep0TsizRxdpidsupcnt {
+    pub const fn rxdpidsupcnt(&self) -> super::vals::DoepTsizRxdpidsupcnt {
         let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep0TsizRxdpidsupcnt::from_bits(val as u8)
+        super::vals::DoepTsizRxdpidsupcnt::from_bits(val as u8)
     }
     #[doc = "Receive Data PID / SETUP Packet Count."]
     #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep0TsizRxdpidsupcnt) {
+    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::DoepTsizRxdpidsupcnt) {
         self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
     }
 }
-impl Default for Doep0Tsiz {
+impl Default for DoepTsiz {
     #[inline(always)]
-    fn default() -> Doep0Tsiz {
-        Doep0Tsiz(0)
+    fn default() -> DoepTsiz {
+        DoepTsiz(0)
     }
 }
-impl core::fmt::Debug for Doep0Tsiz {
+impl core::fmt::Debug for DoepTsiz {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0Tsiz")
+        f.debug_struct("DoepTsiz")
             .field("xfersize", &self.xfersize())
             .field("pktcnt", &self.pktcnt())
             .field("rxdpidsupcnt", &self.rxdpidsupcnt())
@@ -5712,2795 +2161,11 @@ impl core::fmt::Debug for Doep0Tsiz {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Doep0Tsiz {
+impl defmt::Format for DoepTsiz {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Doep0Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.rxdpidsupcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint 0 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0ctl(pub u32);
-impl Doep0ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> super::vals::Doep0ctlMps {
-        let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Doep0ctlMps::from_bits(val as u8)
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: super::vals::Doep0ctlMps) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> u8 {
-        let val = (self.0 >> 18usize) & 0x03;
-        val as u8
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep0ctl {
-    #[inline(always)]
-    fn default() -> Doep0ctl {
-        Doep0ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep0ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep0ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep0ctl {{ mps: {:?}, usbactep: {=bool:?}, naksts: {=bool:?}, eptype: {=u8:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint 0 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0int(pub u32);
-impl Doep0int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep0int {
-    #[inline(always)]
-    fn default() -> Doep0int {
-        Doep0int(0)
-    }
-}
-impl core::fmt::Debug for Doep0int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep0int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep0int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint 0 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep0tsiz(pub u32);
-impl Doep0tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x7f;
-        val as u8
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn supcnt(&self) -> u8 {
-        let val = (self.0 >> 29usize) & 0x03;
-        val as u8
-    }
-    #[doc = "SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_supcnt(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep0tsiz {
-    #[inline(always)]
-    fn default() -> Doep0tsiz {
-        Doep0tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep0tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep0tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("supcnt", &self.supcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep0tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep0tsiz {{ xfersize: {=u8:?}, pktcnt: {=bool:?}, supcnt: {=u8:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.supcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep1Ctl(pub u32);
-impl Doep1Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep1CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep1CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep1CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "STALL Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "STALL Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep1Ctl {
-    #[inline(always)]
-    fn default() -> Doep1Ctl {
-        Doep1Ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep1Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep1Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep1Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep1Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep1Int(pub u32);
-impl Doep1Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Error."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep1Int {
-    #[inline(always)]
-    fn default() -> Doep1Int {
-        Doep1Int(0)
-    }
-}
-impl core::fmt::Debug for Doep1Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep1Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep1Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep1Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep1Tsiz(pub u32);
-impl Doep1Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep1TsizRxdpidsupcnt {
-        let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep1TsizRxdpidsupcnt::from_bits(val as u8)
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep1TsizRxdpidsupcnt) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep1Tsiz {
-    #[inline(always)]
-    fn default() -> Doep1Tsiz {
-        Doep1Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep1Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep1Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("rxdpidsupcnt", &self.rxdpidsupcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep1Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep1Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.rxdpidsupcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep2Ctl(pub u32);
-impl Doep2Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep2CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep2CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep2CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "STALL Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "STALL Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep2Ctl {
-    #[inline(always)]
-    fn default() -> Doep2Ctl {
-        Doep2Ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep2Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep2Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep2Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep2Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep2Int(pub u32);
-impl Doep2Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Error."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep2Int {
-    #[inline(always)]
-    fn default() -> Doep2Int {
-        Doep2Int(0)
-    }
-}
-impl core::fmt::Debug for Doep2Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep2Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep2Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep2Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep2Tsiz(pub u32);
-impl Doep2Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep2TsizRxdpidsupcnt {
-        let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep2TsizRxdpidsupcnt::from_bits(val as u8)
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep2TsizRxdpidsupcnt) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep2Tsiz {
-    #[inline(always)]
-    fn default() -> Doep2Tsiz {
-        Doep2Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep2Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep2Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("rxdpidsupcnt", &self.rxdpidsupcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep2Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep2Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.rxdpidsupcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep3Ctl(pub u32);
-impl Doep3Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep3CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep3CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep3CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "STALL Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "STALL Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep3Ctl {
-    #[inline(always)]
-    fn default() -> Doep3Ctl {
-        Doep3Ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep3Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep3Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep3Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep3Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep3Int(pub u32);
-impl Doep3Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Error."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep3Int {
-    #[inline(always)]
-    fn default() -> Doep3Int {
-        Doep3Int(0)
-    }
-}
-impl core::fmt::Debug for Doep3Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep3Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep3Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep3Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep3Tsiz(pub u32);
-impl Doep3Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep3TsizRxdpidsupcnt {
-        let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep3TsizRxdpidsupcnt::from_bits(val as u8)
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep3TsizRxdpidsupcnt) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep3Tsiz {
-    #[inline(always)]
-    fn default() -> Doep3Tsiz {
-        Doep3Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep3Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep3Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("rxdpidsupcnt", &self.rxdpidsupcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep3Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep3Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.rxdpidsupcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep4Ctl(pub u32);
-impl Doep4Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep4CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep4CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep4CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "STALL Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "STALL Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep4Ctl {
-    #[inline(always)]
-    fn default() -> Doep4Ctl {
-        Doep4Ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep4Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep4Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep4Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep4Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep4Int(pub u32);
-impl Doep4Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Error."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep4Int {
-    #[inline(always)]
-    fn default() -> Doep4Int {
-        Doep4Int(0)
-    }
-}
-impl core::fmt::Debug for Doep4Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep4Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep4Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep4Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep4Tsiz(pub u32);
-impl Doep4Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep4TsizRxdpidsupcnt {
-        let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep4TsizRxdpidsupcnt::from_bits(val as u8)
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep4TsizRxdpidsupcnt) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep4Tsiz {
-    #[inline(always)]
-    fn default() -> Doep4Tsiz {
-        Doep4Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep4Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep4Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("rxdpidsupcnt", &self.rxdpidsupcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep4Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep4Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
-            self.xfersize(),
-            self.pktcnt(),
-            self.rxdpidsupcnt()
-        )
-    }
-}
-#[doc = "Device Control OUT Endpoint x+1 Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep5Ctl(pub u32);
-impl Doep5Ctl {
-    #[doc = "Maximum Packet Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn mps(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Maximum Packet Size."]
-    #[inline(always)]
-    pub const fn set_mps(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
-    }
-    #[doc = "USB Active Endpoint."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usbactep(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "USB Active Endpoint."]
-    #[inline(always)]
-    pub const fn set_usbactep(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpideof(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Data PID / Even-odd Frame."]
-    #[inline(always)]
-    pub const fn set_dpideof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "NAK Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn naksts(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Status."]
-    #[inline(always)]
-    pub const fn set_naksts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Endpoint Type."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Doep5CtlEptype {
-        let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Doep5CtlEptype::from_bits(val as u8)
-    }
-    #[doc = "Endpoint Type."]
-    #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Doep5CtlEptype) {
-        self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-    }
-    #[doc = "Snoop Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snp(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Snoop Mode."]
-    #[inline(always)]
-    pub const fn set_snp(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "STALL Handshake."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stall(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "STALL Handshake."]
-    #[inline(always)]
-    pub const fn set_stall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-    }
-    #[doc = "Clear NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cnak(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear NAK."]
-    #[inline(always)]
-    pub const fn set_cnak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "Set NAK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn snak(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set NAK."]
-    #[inline(always)]
-    pub const fn set_snak(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd0pidef(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA0 PID / Even Frame."]
-    #[inline(always)]
-    pub const fn set_setd0pidef(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setd1pidof(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set DATA1 PID / Odd Frame."]
-    #[inline(always)]
-    pub const fn set_setd1pidof(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Endpoint Disable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdis(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disable."]
-    #[inline(always)]
-    pub const fn set_epdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Endpoint Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epena(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Enable."]
-    #[inline(always)]
-    pub const fn set_epena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-    }
-}
-impl Default for Doep5Ctl {
-    #[inline(always)]
-    fn default() -> Doep5Ctl {
-        Doep5Ctl(0)
-    }
-}
-impl core::fmt::Debug for Doep5Ctl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep5Ctl")
-            .field("mps", &self.mps())
-            .field("usbactep", &self.usbactep())
-            .field("dpideof", &self.dpideof())
-            .field("naksts", &self.naksts())
-            .field("eptype", &self.eptype())
-            .field("snp", &self.snp())
-            .field("stall", &self.stall())
-            .field("cnak", &self.cnak())
-            .field("snak", &self.snak())
-            .field("setd0pidef", &self.setd0pidef())
-            .field("setd1pidof", &self.setd1pidof())
-            .field("epdis", &self.epdis())
-            .field("epena", &self.epena())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep5Ctl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep5Ctl {{ mps: {=u16:?}, usbactep: {=bool:?}, dpideof: {=bool:?}, naksts: {=bool:?}, eptype: {:?}, snp: {=bool:?}, stall: {=bool:?}, cnak: {=bool:?}, snak: {=bool:?}, setd0pidef: {=bool:?}, setd1pidof: {=bool:?}, epdis: {=bool:?}, epena: {=bool:?} }}",
-            self.mps(),
-            self.usbactep(),
-            self.dpideof(),
-            self.naksts(),
-            self.eptype(),
-            self.snp(),
-            self.stall(),
-            self.cnak(),
-            self.snak(),
-            self.setd0pidef(),
-            self.setd1pidof(),
-            self.epdis(),
-            self.epena()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Interrupt Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep5Int(pub u32);
-impl Doep5Int {
-    #[doc = "Transfer Completed Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfercompl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transfer Completed Interrupt."]
-    #[inline(always)]
-    pub const fn set_xfercompl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn epdisbld(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Endpoint Disabled Interrupt."]
-    #[inline(always)]
-    pub const fn set_epdisbld(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "AHB Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ahberr(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "AHB Error."]
-    #[inline(always)]
-    pub const fn set_ahberr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Setup Phase Done."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn setup(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Setup Phase Done."]
-    #[inline(always)]
-    pub const fn set_setup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outtknepdis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Token Received When Endpoint Disabled."]
-    #[inline(always)]
-    pub const fn set_outtknepdis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stsphsercvd(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Status Phase Received For Control Write."]
-    #[inline(always)]
-    pub const fn set_stsphsercvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn back2backsetup(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Back-to-Back SETUP Packets Received."]
-    #[inline(always)]
-    pub const fn set_back2backsetup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "OUT Packet Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn outpkterr(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "OUT Packet Error."]
-    #[inline(always)]
-    pub const fn set_outpkterr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Packet Drop Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktdrpsts(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Packet Drop Status."]
-    #[inline(always)]
-    pub const fn set_pktdrpsts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Babble Error."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bbleerr(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Babble Error."]
-    #[inline(always)]
-    pub const fn set_bbleerr(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-    }
-    #[doc = "NAK Interrupt."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn nakintrpt(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
-        val != 0
-    }
-    #[doc = "NAK Interrupt."]
-    #[inline(always)]
-    pub const fn set_nakintrpt(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[must_use]
-    #[inline(always)]
-    pub const fn stuppktrcvd(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[inline(always)]
-    pub const fn set_stuppktrcvd(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-}
-impl Default for Doep5Int {
-    #[inline(always)]
-    fn default() -> Doep5Int {
-        Doep5Int(0)
-    }
-}
-impl core::fmt::Debug for Doep5Int {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep5Int")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep5Int {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep5Int {{ xfercompl: {=bool:?}, epdisbld: {=bool:?}, ahberr: {=bool:?}, setup: {=bool:?}, outtknepdis: {=bool:?}, stsphsercvd: {=bool:?}, back2backsetup: {=bool:?}, outpkterr: {=bool:?}, pktdrpsts: {=bool:?}, bbleerr: {=bool:?}, nakintrpt: {=bool:?}, stuppktrcvd: {=bool:?} }}",
-            self.xfercompl(),
-            self.epdisbld(),
-            self.ahberr(),
-            self.setup(),
-            self.outtknepdis(),
-            self.stsphsercvd(),
-            self.back2backsetup(),
-            self.outpkterr(),
-            self.pktdrpsts(),
-            self.bbleerr(),
-            self.nakintrpt(),
-            self.stuppktrcvd()
-        )
-    }
-}
-#[doc = "Device OUT Endpoint x+1 Transfer Size Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Doep5Tsiz(pub u32);
-impl Doep5Tsiz {
-    #[doc = "Transfer Size."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn xfersize(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0007_ffff;
-        val as u32
-    }
-    #[doc = "Transfer Size."]
-    #[inline(always)]
-    pub const fn set_xfersize(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0007_ffff << 0usize)) | (((val as u32) & 0x0007_ffff) << 0usize);
-    }
-    #[doc = "Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktcnt(&self) -> u16 {
-        let val = (self.0 >> 19usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Packet Count."]
-    #[inline(always)]
-    pub const fn set_pktcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 19usize)) | (((val as u32) & 0x03ff) << 19usize);
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdpidsupcnt(&self) -> super::vals::Doep5TsizRxdpidsupcnt {
-        let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Doep5TsizRxdpidsupcnt::from_bits(val as u8)
-    }
-    #[doc = "Receive Data PID / SETUP Packet Count."]
-    #[inline(always)]
-    pub const fn set_rxdpidsupcnt(&mut self, val: super::vals::Doep5TsizRxdpidsupcnt) {
-        self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
-    }
-}
-impl Default for Doep5Tsiz {
-    #[inline(always)]
-    fn default() -> Doep5Tsiz {
-        Doep5Tsiz(0)
-    }
-}
-impl core::fmt::Debug for Doep5Tsiz {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Doep5Tsiz")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("rxdpidsupcnt", &self.rxdpidsupcnt())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Doep5Tsiz {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Doep5Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
+            "DoepTsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, rxdpidsupcnt: {:?} }}",
             self.xfersize(),
             self.pktcnt(),
             self.rxdpidsupcnt()
@@ -10709,8 +4374,8 @@ impl defmt::Format for Grxfsiz {
 #[doc = "Receive Status Read /Pop Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Grxstsp(pub u32);
-impl Grxstsp {
+pub struct Grxsts(pub u32);
+impl Grxsts {
     #[doc = "Channel Number."]
     #[must_use]
     #[inline(always)]
@@ -10738,25 +4403,25 @@ impl Grxstsp {
     #[doc = "Data PID (host or device)."]
     #[must_use]
     #[inline(always)]
-    pub const fn dpid(&self) -> super::vals::GrxstspDpid {
+    pub const fn dpid(&self) -> super::vals::GrxstsDpid {
         let val = (self.0 >> 15usize) & 0x03;
-        super::vals::GrxstspDpid::from_bits(val as u8)
+        super::vals::GrxstsDpid::from_bits(val as u8)
     }
     #[doc = "Data PID (host or device)."]
     #[inline(always)]
-    pub const fn set_dpid(&mut self, val: super::vals::GrxstspDpid) {
+    pub const fn set_dpid(&mut self, val: super::vals::GrxstsDpid) {
         self.0 = (self.0 & !(0x03 << 15usize)) | (((val.to_bits() as u32) & 0x03) << 15usize);
     }
     #[doc = "Packet Status (host or device)."]
     #[must_use]
     #[inline(always)]
-    pub const fn pktsts(&self) -> super::vals::GrxstspPktsts {
+    pub const fn pktsts(&self) -> super::vals::GrxstsPktsts {
         let val = (self.0 >> 17usize) & 0x0f;
-        super::vals::GrxstspPktsts::from_bits(val as u8)
+        super::vals::GrxstsPktsts::from_bits(val as u8)
     }
     #[doc = "Packet Status (host or device)."]
     #[inline(always)]
-    pub const fn set_pktsts(&mut self, val: super::vals::GrxstspPktsts) {
+    pub const fn set_pktsts(&mut self, val: super::vals::GrxstsPktsts) {
         self.0 = (self.0 & !(0x0f << 17usize)) | (((val.to_bits() as u32) & 0x0f) << 17usize);
     }
     #[doc = "Frame Number."]
@@ -10772,15 +4437,15 @@ impl Grxstsp {
         self.0 = (self.0 & !(0x0f << 21usize)) | (((val as u32) & 0x0f) << 21usize);
     }
 }
-impl Default for Grxstsp {
+impl Default for Grxsts {
     #[inline(always)]
-    fn default() -> Grxstsp {
-        Grxstsp(0)
+    fn default() -> Grxsts {
+        Grxsts(0)
     }
 }
-impl core::fmt::Debug for Grxstsp {
+impl core::fmt::Debug for Grxsts {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Grxstsp")
+        f.debug_struct("Grxsts")
             .field("chnum", &self.chnum())
             .field("bcnt", &self.bcnt())
             .field("dpid", &self.dpid())
@@ -10790,108 +4455,11 @@ impl core::fmt::Debug for Grxstsp {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Grxstsp {
+impl defmt::Format for Grxsts {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Grxstsp {{ chnum: {=u8:?}, bcnt: {=u16:?}, dpid: {:?}, pktsts: {:?}, fn_: {=u8:?} }}",
-            self.chnum(),
-            self.bcnt(),
-            self.dpid(),
-            self.pktsts(),
-            self.fn_()
-        )
-    }
-}
-#[doc = "Receive Status Debug Read Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Grxstsr(pub u32);
-impl Grxstsr {
-    #[doc = "Channel Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn chnum(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Channel Number."]
-    #[inline(always)]
-    pub const fn set_chnum(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
-    }
-    #[doc = "Byte Count."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn bcnt(&self) -> u16 {
-        let val = (self.0 >> 4usize) & 0x07ff;
-        val as u16
-    }
-    #[doc = "Byte Count."]
-    #[inline(always)]
-    pub const fn set_bcnt(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 4usize)) | (((val as u32) & 0x07ff) << 4usize);
-    }
-    #[doc = "Data PID."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dpid(&self) -> super::vals::GrxstsrDpid {
-        let val = (self.0 >> 15usize) & 0x03;
-        super::vals::GrxstsrDpid::from_bits(val as u8)
-    }
-    #[doc = "Data PID."]
-    #[inline(always)]
-    pub const fn set_dpid(&mut self, val: super::vals::GrxstsrDpid) {
-        self.0 = (self.0 & !(0x03 << 15usize)) | (((val.to_bits() as u32) & 0x03) << 15usize);
-    }
-    #[doc = "Packet Status."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pktsts(&self) -> super::vals::GrxstsrPktsts {
-        let val = (self.0 >> 17usize) & 0x0f;
-        super::vals::GrxstsrPktsts::from_bits(val as u8)
-    }
-    #[doc = "Packet Status."]
-    #[inline(always)]
-    pub const fn set_pktsts(&mut self, val: super::vals::GrxstsrPktsts) {
-        self.0 = (self.0 & !(0x0f << 17usize)) | (((val.to_bits() as u32) & 0x0f) << 17usize);
-    }
-    #[doc = "Frame Number."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn fn_(&self) -> u8 {
-        let val = (self.0 >> 21usize) & 0x0f;
-        val as u8
-    }
-    #[doc = "Frame Number."]
-    #[inline(always)]
-    pub const fn set_fn_(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 21usize)) | (((val as u32) & 0x0f) << 21usize);
-    }
-}
-impl Default for Grxstsr {
-    #[inline(always)]
-    fn default() -> Grxstsr {
-        Grxstsr(0)
-    }
-}
-impl core::fmt::Debug for Grxstsr {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Grxstsr")
-            .field("chnum", &self.chnum())
-            .field("bcnt", &self.bcnt())
-            .field("dpid", &self.dpid())
-            .field("pktsts", &self.pktsts())
-            .field("fn_", &self.fn_())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Grxstsr {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Grxstsr {{ chnum: {=u8:?}, bcnt: {=u16:?}, dpid: {:?}, pktsts: {:?}, fn_: {=u8:?} }}",
+            "Grxsts {{ chnum: {=u8:?}, bcnt: {=u16:?}, dpid: {:?}, pktsts: {:?}, fn_: {=u8:?} }}",
             self.chnum(),
             self.bcnt(),
             self.dpid(),
@@ -11144,8 +4712,8 @@ impl defmt::Format for Haintmsk {
 #[doc = "Host Channel x Characteristics Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc0Char(pub u32);
-impl Hc0Char {
+pub struct HcChar(pub u32);
+impl HcChar {
     #[doc = "Maximum Packet Size."]
     #[must_use]
     #[inline(always)]
@@ -11197,13 +4765,13 @@ impl Hc0Char {
     #[doc = "Endpoint Type."]
     #[must_use]
     #[inline(always)]
-    pub const fn eptype(&self) -> super::vals::Hc0CharEptype {
+    pub const fn eptype(&self) -> super::vals::Eptype {
         let val = (self.0 >> 18usize) & 0x03;
-        super::vals::Hc0CharEptype::from_bits(val as u8)
+        super::vals::Eptype::from_bits(val as u8)
     }
     #[doc = "Endpoint Type."]
     #[inline(always)]
-    pub const fn set_eptype(&mut self, val: super::vals::Hc0CharEptype) {
+    pub const fn set_eptype(&mut self, val: super::vals::Eptype) {
         self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
     }
     #[doc = "Multi Count (MC) / Error Count."]
@@ -11267,15 +4835,15 @@ impl Hc0Char {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Hc0Char {
+impl Default for HcChar {
     #[inline(always)]
-    fn default() -> Hc0Char {
-        Hc0Char(0)
+    fn default() -> HcChar {
+        HcChar(0)
     }
 }
-impl core::fmt::Debug for Hc0Char {
+impl core::fmt::Debug for HcChar {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Hc0Char")
+        f.debug_struct("HcChar")
             .field("mps", &self.mps())
             .field("epnum", &self.epnum())
             .field("epdir", &self.epdir())
@@ -11290,11 +4858,11 @@ impl core::fmt::Debug for Hc0Char {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Hc0Char {
+impl defmt::Format for HcChar {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hc0Char {{ mps: {=u16:?}, epnum: {=u8:?}, epdir: {=bool:?}, lspddev: {=bool:?}, eptype: {:?}, mc: {=u8:?}, devaddr: {=u8:?}, oddfrm: {=bool:?}, chdis: {=bool:?}, chena: {=bool:?} }}",
+            "HcChar {{ mps: {=u16:?}, epnum: {=u8:?}, epdir: {=bool:?}, lspddev: {=bool:?}, eptype: {:?}, mc: {=u8:?}, devaddr: {=u8:?}, oddfrm: {=bool:?}, chdis: {=bool:?}, chena: {=bool:?} }}",
             self.mps(),
             self.epnum(),
             self.epdir(),
@@ -11311,8 +4879,8 @@ impl defmt::Format for Hc0Char {
 #[doc = "Host Channel x Interrupt Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc0Int(pub u32);
-impl Hc0Int {
+pub struct HcInt(pub u32);
+impl HcInt {
     #[doc = "Transfer Completed."]
     #[must_use]
     #[inline(always)]
@@ -11434,15 +5002,15 @@ impl Hc0Int {
         self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
-impl Default for Hc0Int {
+impl Default for HcInt {
     #[inline(always)]
-    fn default() -> Hc0Int {
-        Hc0Int(0)
+    fn default() -> HcInt {
+        HcInt(0)
     }
 }
-impl core::fmt::Debug for Hc0Int {
+impl core::fmt::Debug for HcInt {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Hc0Int")
+        f.debug_struct("HcInt")
             .field("xfercompl", &self.xfercompl())
             .field("chhltd", &self.chhltd())
             .field("ahberr", &self.ahberr())
@@ -11457,11 +5025,11 @@ impl core::fmt::Debug for Hc0Int {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Hc0Int {
+impl defmt::Format for HcInt {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hc0Int {{ xfercompl: {=bool:?}, chhltd: {=bool:?}, ahberr: {=bool:?}, stall: {=bool:?}, nak: {=bool:?}, ack: {=bool:?}, xacterr: {=bool:?}, bblerr: {=bool:?}, frmovrun: {=bool:?}, datatglerr: {=bool:?} }}",
+            "HcInt {{ xfercompl: {=bool:?}, chhltd: {=bool:?}, ahberr: {=bool:?}, stall: {=bool:?}, nak: {=bool:?}, ack: {=bool:?}, xacterr: {=bool:?}, bblerr: {=bool:?}, frmovrun: {=bool:?}, datatglerr: {=bool:?} }}",
             self.xfercompl(),
             self.chhltd(),
             self.ahberr(),
@@ -11478,8 +5046,8 @@ impl defmt::Format for Hc0Int {
 #[doc = "Host Channel x Interrupt Mask Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc0Intmsk(pub u32);
-impl Hc0Intmsk {
+pub struct HcIntmsk(pub u32);
+impl HcIntmsk {
     #[doc = "Transfer Completed Mask."]
     #[must_use]
     #[inline(always)]
@@ -11601,15 +5169,15 @@ impl Hc0Intmsk {
         self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
-impl Default for Hc0Intmsk {
+impl Default for HcIntmsk {
     #[inline(always)]
-    fn default() -> Hc0Intmsk {
-        Hc0Intmsk(0)
+    fn default() -> HcIntmsk {
+        HcIntmsk(0)
     }
 }
-impl core::fmt::Debug for Hc0Intmsk {
+impl core::fmt::Debug for HcIntmsk {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Hc0Intmsk")
+        f.debug_struct("HcIntmsk")
             .field("xfercomplmsk", &self.xfercomplmsk())
             .field("chhltdmsk", &self.chhltdmsk())
             .field("ahberrmsk", &self.ahberrmsk())
@@ -11624,11 +5192,11 @@ impl core::fmt::Debug for Hc0Intmsk {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Hc0Intmsk {
+impl defmt::Format for HcIntmsk {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hc0Intmsk {{ xfercomplmsk: {=bool:?}, chhltdmsk: {=bool:?}, ahberrmsk: {=bool:?}, stallmsk: {=bool:?}, nakmsk: {=bool:?}, ackmsk: {=bool:?}, xacterrmsk: {=bool:?}, bblerrmsk: {=bool:?}, frmovrunmsk: {=bool:?}, datatglerrmsk: {=bool:?} }}",
+            "HcIntmsk {{ xfercomplmsk: {=bool:?}, chhltdmsk: {=bool:?}, ahberrmsk: {=bool:?}, stallmsk: {=bool:?}, nakmsk: {=bool:?}, ackmsk: {=bool:?}, xacterrmsk: {=bool:?}, bblerrmsk: {=bool:?}, frmovrunmsk: {=bool:?}, datatglerrmsk: {=bool:?} }}",
             self.xfercomplmsk(),
             self.chhltdmsk(),
             self.ahberrmsk(),
@@ -11645,8 +5213,8 @@ impl defmt::Format for Hc0Intmsk {
 #[doc = "Host Channel x Split Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc0Splt(pub u32);
-impl Hc0Splt {
+pub struct HcSplt(pub u32);
+impl HcSplt {
     #[doc = "Port Address."]
     #[must_use]
     #[inline(always)]
@@ -11708,15 +5276,15 @@ impl Hc0Splt {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
-impl Default for Hc0Splt {
+impl Default for HcSplt {
     #[inline(always)]
-    fn default() -> Hc0Splt {
-        Hc0Splt(0)
+    fn default() -> HcSplt {
+        HcSplt(0)
     }
 }
-impl core::fmt::Debug for Hc0Splt {
+impl core::fmt::Debug for HcSplt {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Hc0Splt")
+        f.debug_struct("HcSplt")
             .field("prtaddr", &self.prtaddr())
             .field("hubaddr", &self.hubaddr())
             .field("xactpos", &self.xactpos())
@@ -11726,11 +5294,11 @@ impl core::fmt::Debug for Hc0Splt {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Hc0Splt {
+impl defmt::Format for HcSplt {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hc0Splt {{ prtaddr: {=u8:?}, hubaddr: {=u8:?}, xactpos: {=u8:?}, compsplt: {=bool:?}, spltena: {=bool:?} }}",
+            "HcSplt {{ prtaddr: {=u8:?}, hubaddr: {=u8:?}, xactpos: {=u8:?}, compsplt: {=bool:?}, spltena: {=bool:?} }}",
             self.prtaddr(),
             self.hubaddr(),
             self.xactpos(),
@@ -11742,8 +5310,8 @@ impl defmt::Format for Hc0Splt {
 #[doc = "Host Channel x Transfer Size Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Hc0Tsiz(pub u32);
-impl Hc0Tsiz {
+pub struct HcTsiz(pub u32);
+impl HcTsiz {
     #[doc = "Transfer Size."]
     #[must_use]
     #[inline(always)]
@@ -11771,25 +5339,25 @@ impl Hc0Tsiz {
     #[doc = "The Application Programs This Field With the Type of."]
     #[must_use]
     #[inline(always)]
-    pub const fn pid(&self) -> super::vals::Hc0TsizPid {
+    pub const fn pid(&self) -> super::vals::HcTsizPid {
         let val = (self.0 >> 29usize) & 0x03;
-        super::vals::Hc0TsizPid::from_bits(val as u8)
+        super::vals::HcTsizPid::from_bits(val as u8)
     }
     #[doc = "The Application Programs This Field With the Type of."]
     #[inline(always)]
-    pub const fn set_pid(&mut self, val: super::vals::Hc0TsizPid) {
+    pub const fn set_pid(&mut self, val: super::vals::HcTsizPid) {
         self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
     }
 }
-impl Default for Hc0Tsiz {
+impl Default for HcTsiz {
     #[inline(always)]
-    fn default() -> Hc0Tsiz {
-        Hc0Tsiz(0)
+    fn default() -> HcTsiz {
+        HcTsiz(0)
     }
 }
-impl core::fmt::Debug for Hc0Tsiz {
+impl core::fmt::Debug for HcTsiz {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Hc0Tsiz")
+        f.debug_struct("HcTsiz")
             .field("xfersize", &self.xfersize())
             .field("pktcnt", &self.pktcnt())
             .field("pid", &self.pid())
@@ -11797,11 +5365,11 @@ impl core::fmt::Debug for Hc0Tsiz {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Hc0Tsiz {
+impl defmt::Format for HcTsiz {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hc0Tsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, pid: {:?} }}",
+            "HcTsiz {{ xfersize: {=u32:?}, pktcnt: {=u16:?}, pid: {:?} }}",
             self.xfersize(),
             self.pktcnt(),
             self.pid()

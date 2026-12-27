@@ -1,10 +1,10 @@
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ch {
+pub struct Channel {
     ptr: *mut u8,
 }
-unsafe impl Send for Ch {}
-unsafe impl Sync for Ch {}
-impl Ch {
+unsafe impl Send for Channel {}
+unsafe impl Sync for Channel {}
+impl Channel {
     #[inline(always)]
     pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
         Self { ptr: ptr as _ }
@@ -15,17 +15,17 @@ impl Ch {
     }
     #[doc = "Scan Configuration."]
     #[inline(always)]
-    pub const fn timing(self) -> crate::common::Reg<regs::Ch0Timing, crate::common::RW> {
+    pub const fn timing(self) -> crate::common::Reg<regs::ChTiming, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Scan Configuration."]
     #[inline(always)]
-    pub const fn interact(self) -> crate::common::Reg<regs::Ch0Interact, crate::common::RW> {
+    pub const fn interact(self) -> crate::common::Reg<regs::ChInteract, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Scan Configuration."]
     #[inline(always)]
-    pub const fn eval(self) -> crate::common::Reg<regs::Ch0Eval, crate::common::RW> {
+    pub const fn eval(self) -> crate::common::Reg<regs::ChEval, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
 }
@@ -166,285 +166,31 @@ impl Lesense {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
     }
     #[inline(always)]
-    pub const fn st0(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st1(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0108usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st2(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st3(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0118usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st4(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0120usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st5(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0128usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st6(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0130usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st7(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0138usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st8(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st9(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0148usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st10(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0150usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st11(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0158usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st12(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0160usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st13(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0168usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st14(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0170usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st15(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0178usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st16(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st17(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0188usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st18(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0190usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st19(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x0198usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st20(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01a0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st21(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01a8usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st22(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01b0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st23(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01b8usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st24(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01c0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st25(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01c8usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st26(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01d0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st27(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01d8usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st28(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01e0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st29(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01e8usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st30(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01f0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn st31(self) -> St {
-        unsafe { St::from_ptr(self.ptr.wrapping_add(0x01f8usize) as _) }
+    pub const fn st(self, n: usize) -> State {
+        assert!(n < 32usize);
+        unsafe { State::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 8usize) as _) }
     }
     #[doc = "Scan Results."]
     #[inline(always)]
-    pub const fn buf0_data(self) -> crate::common::Reg<regs::Buf0Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf1_data(self) -> crate::common::Reg<regs::Buf1Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf2_data(self) -> crate::common::Reg<regs::Buf2Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf3_data(self) -> crate::common::Reg<regs::Buf3Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf4_data(self) -> crate::common::Reg<regs::Buf4Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf5_data(self) -> crate::common::Reg<regs::Buf5Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0214usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf6_data(self) -> crate::common::Reg<regs::Buf6Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0218usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf7_data(self) -> crate::common::Reg<regs::Buf7Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x021cusize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf8_data(self) -> crate::common::Reg<regs::Buf8Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0220usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf9_data(self) -> crate::common::Reg<regs::Buf9Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0224usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf10_data(self) -> crate::common::Reg<regs::Buf10Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0228usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf11_data(self) -> crate::common::Reg<regs::Buf11Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x022cusize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf12_data(self) -> crate::common::Reg<regs::Buf12Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0230usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf13_data(self) -> crate::common::Reg<regs::Buf13Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0234usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf14_data(self) -> crate::common::Reg<regs::Buf14Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0238usize) as _) }
-    }
-    #[doc = "Scan Results."]
-    #[inline(always)]
-    pub const fn buf15_data(self) -> crate::common::Reg<regs::Buf15Data, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x023cusize) as _) }
+    pub const fn buf(self, n: usize) -> crate::common::Reg<regs::Buf, crate::common::RW> {
+        assert!(n < 16usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize + n * 4usize) as _)
+        }
     }
     #[inline(always)]
-    pub const fn ch0(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0240usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch1(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0250usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch2(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0260usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch3(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0270usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch4(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0280usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch5(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0290usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch6(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02a0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch7(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02b0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch8(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02c0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch9(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02d0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch10(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02e0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch11(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x02f0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch12(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0300usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch13(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0310usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch14(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0320usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch15(self) -> Ch {
-        unsafe { Ch::from_ptr(self.ptr.wrapping_add(0x0330usize) as _) }
+    pub const fn ch(self, n: usize) -> Channel {
+        assert!(n < 16usize);
+        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x0240usize + n * 16usize) as _) }
     }
 }
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct St {
+pub struct State {
     ptr: *mut u8,
 }
-unsafe impl Send for St {}
-unsafe impl Sync for St {}
-impl St {
+unsafe impl Send for State {}
+unsafe impl Sync for State {}
+impl State {
     #[inline(always)]
     pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
         Self { ptr: ptr as _ }
@@ -455,12 +201,12 @@ impl St {
     }
     #[doc = "State Transition Configuration a."]
     #[inline(always)]
-    pub const fn tconfa(self) -> crate::common::Reg<regs::St0Tconfa, crate::common::RW> {
+    pub const fn tconfa(self) -> crate::common::Reg<regs::StTconfa, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "State Transition Configuration B."]
     #[inline(always)]
-    pub const fn tconfb(self) -> crate::common::Reg<regs::St0Tconfb, crate::common::RW> {
+    pub const fn tconfb(self) -> crate::common::Reg<regs::StTconfb, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }

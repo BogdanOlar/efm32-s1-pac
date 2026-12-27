@@ -2,6 +2,9 @@
 
 transforms:
   - !Sanitize
+  # Has a bit for each message object, but the SVD file describes the values of one bit
+  - !DeleteEnums
+      from: "can\\d+::vals::Txrqstout"
   - !DeleteFieldsets
       from:
         include: .*
@@ -88,12 +91,31 @@ transforms:
       to: "can::$1"
   - !Delete
       from: "can[0-9].*"
-  # merge the fieldsets of the two message interfaces (MIR0_*, MIR1_*)
+  # IF1IFC is identical to IF1IFS, see the other peripherals above
   - !MergeFieldsets
-      from: "can::regs::Mir[01](.+)"
-      to: "can::regs::Mir0$1"
-      main: "can::regs::Mir0.*"
-      check: NoCheck
+      from: "can::regs::If1if[sc]"
+      to: "can::regs::If1ifs"
+      check: Names
+  # MIR0_* and MIR1_*, the two message interfaces -> mir array
+  - !MergeFieldsets
+      from: "can::regs::Mir\\d(.+)"
+      to: "can::regs::Mir$1"
+      check: Names
+  - !MakeBlock
+      blocks: "can::Can"
+      from: "mir(\\d)_(.+)"
+      to_outer: "mir$1"
+      to_inner: "$2"
+      to_block: "can::MessageInterface"
+  - !MakeRegisterArray
+      blocks: can::Can
+      from: mir\d
+      to: mir
+  # data0..data3 (MIRx_DATAL) and data4..data7 (MIRx_DATAH) -> data arrays
+  - !MakeFieldArray
+      fieldsets: can::regs::MirData[lh]
+      from: data\d
+      to: data
 
   # ===========================================================================
   # CMU
@@ -181,6 +203,100 @@ transforms:
       from: "crypto[0-9].*"
 
   # ===========================================================================
+  # CSEN
+  # ===========================================================================
+
+  # Each field selects the pins of 8 inputs, in the same way: input0to7sel..input56to63sel -> inputsel array
+  - !MergeEnums
+      from: "csen::vals::Input\\d+to\\d+sel"
+      to: "csen::vals::Inputsel"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: csen::regs::Scaninputsel\d
+      from: input\d+to\d+sel
+      to: inputsel
+  - !MergeFieldsets
+      from: "csen::regs::Scaninputsel\\d"
+      to: "csen::regs::Scaninputsel"
+      check: Names
+  - !MakeRegisterArray
+      blocks: csen::Csen
+      from: (scaninputsel|scanmask)\d
+      to: $1
+
+  # ===========================================================================
+  # EBI
+  # ===========================================================================
+
+  # The names of the first bank have no number: add it, so that it can be in the arrays
+  - !RenameRegisters
+      block: ebi::Ebi
+      from: (addrtiming|rdtiming|wrtiming|polarity)
+      to: ${1}0
+  - !RenameFields
+      fieldset: ebi::regs::Ctrl
+      from: (mode|noidle|bl)
+      to: ${1}0
+  - !RenameFields
+      fieldset: ebi::regs::Ctrl
+      from: ardyen
+      to: ardy0en
+  - !RenameFields
+      fieldset: ebi::regs::Ctrl
+      from: ardytodis
+      to: ardyto0dis
+  # The timing and polarity registers of the 4 banks -> bank array. There is a gap after the first one
+  - !MergeFieldsets
+      from: "ebi::regs::(Addrtiming|Rdtiming|Wrtiming|Polarity)\\d?"
+      to: "ebi::regs::$1"
+      check: Names
+  - !MakeBlock
+      blocks: "ebi::Ebi"
+      from: "(addrtiming|rdtiming|wrtiming|polarity)(\\d)"
+      to_outer: "bank$2"
+      to_inner: "$1"
+      to_block: "ebi::Bank"
+  - !MakeRegisterArray
+      blocks: ebi::Ebi
+      from: bank\d
+      to: bank
+      mode: Cursed
+  # The fields for each bank
+  - !MergeEnums
+      from: "ebi::vals::Mode\\d?"
+      to: "ebi::vals::Mode"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: ebi::regs::Ctrl
+      from: (mode|noidle|bl)\d
+      to: $1
+  - !MakeFieldArray
+      fieldsets: ebi::regs::Ctrl
+      from: (bank|ardy)\den
+      to: ${1}_en
+  - !MakeFieldArray
+      fieldsets: ebi::regs::Ctrl
+      from: ardyto\ddis
+      to: ardyto_dis
+  - !MakeFieldArray
+      fieldsets: ebi::regs::Routepen
+      from: cs\dpen
+      to: cs_pen
+  - !MergeEnums
+      from: "ebi::vals::(Nandctrl|Tftctrl)Banksel"
+      to: "ebi::vals::Banksel"
+      check: Names
+  # The two pixels which can be blended. TFTPIXEL is the result, so TFTPIXEL0 and TFTPIXEL1 aren't an array
+  - !MergeFieldsets
+      from: "ebi::regs::Tftpixel\\d?"
+      to: "ebi::regs::Tftpixel"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: ebi::regs::(If|Ifs|Ien|Status)
+      from: tftpixel\dempty
+      to: tftpixel_empty
+
+  # ===========================================================================
   # EMU
   # ===========================================================================
 
@@ -188,6 +304,36 @@ transforms:
   - !Rename
       from: "emu::vals::Rampowerdown"
       to: "emu::vals::Ram0ctrlRampowerdown"
+
+  # ===========================================================================
+  # ETH
+  # ===========================================================================
+
+  # specaddr1..specaddr4 -> specaddr array. The first one has no byte mask, see `WIDER` in check.py
+  - !MergeFieldsets
+      from: "eth::regs::Specaddr\\dtop"
+      to: "eth::regs::SpecaddrTop"
+      main: "eth::regs::Specaddr2top"
+      check: NoCheck
+  - !MakeBlock
+      blocks: "eth::Eth"
+      from: "specaddr(\\d)(bottom|top)"
+      to_outer: "specaddr$1"
+      to_inner: "$2"
+      to_block: "eth::SpecificAddress"
+  - !MakeRegisterArray
+      blocks: eth::Eth
+      from: specaddr\d
+      to: specaddr
+  # spectype1..spectype4 -> spectype array
+  - !MergeFieldsets
+      from: "eth::regs::Spectype\\d"
+      to: "eth::regs::Spectype"
+      check: Names
+  - !MakeRegisterArray
+      blocks: eth::Eth
+      from: spectype\d
+      to: spectype
 
   # ===========================================================================
   # GPIO
@@ -301,6 +447,30 @@ transforms:
       from: "idac[0-9].*"
 
   # ===========================================================================
+  # LCD
+  # ===========================================================================
+
+  # segd0l..segd7l and segd0h..segd7h, the segments of each COM line -> segd_l and segd_h arrays. They are in two groups of 4
+  - !RenameFields
+      fieldset: lcd::regs::Segd\dh
+      from: segd\dh
+      to: segdh
+  - !MergeFieldsets
+      from: "lcd::regs::Segd\\dh"
+      to: "lcd::regs::SegdH"
+      check: Names
+  - !MakeRegisterArray
+      blocks: lcd::Lcd
+      from: segd\d([lh])
+      to: segd_$1
+      mode: Cursed
+  - !MakeFieldArray
+      fieldsets: lcd::regs::Syncbusy
+      from: segd\d([lh])
+      to: segd_$1
+      mode: Cursed
+
+  # ===========================================================================
   # LDMA
   # ===========================================================================
 
@@ -342,30 +512,88 @@ transforms:
   # LESENSE
   # ===========================================================================
 
-  # collapse the flat CH0_*..CH15_* channel registers into a shared block
+  # merge the enums of the channels
+  - !MergeEnums
+      from: "lesense::vals::Ch\\d+((?:Eval|Interact).+)"
+      to: "lesense::vals::Ch$1"
+      check: Names
+  - !MergeEnums
+      from: "lesense::vals::Ch\\d+"
+      to: "lesense::vals::IdleconfCh"
+      check: Names
+  - !MergeEnums
+      from: "lesense::vals::Idleconf\\d"
+      to: "lesense::vals::AltexconfIdleconf"
+      check: Names
+  - !MergeEnums
+      from: "lesense::vals::Acmp\\dmode"
+      to: "lesense::vals::AcmpMode"
+      check: Names
+  # The PRS inputs of the decoder. The CTRL register also has a PRSSEL field
+  - !MergeEnums
+      from: "lesense::vals::Prssel\\d"
+      to: "lesense::vals::DecctrlPrssel"
+      check: Names
+  # CH0_*..CH15_* -> ch array
+  - !MergeFieldsets
+      from: "lesense::regs::Ch\\d+(.+)"
+      to: "lesense::regs::Ch$1"
+      check: Names
   - !MakeBlock
       blocks: "lesense::Lesense"
       from: "ch(\\d+)_(.+)"
       to_outer: "ch$1"
       to_inner: "$2"
-      to_block: "lesense::Ch"
+      to_block: "lesense::Channel"
+  - !MakeRegisterArray
+      blocks: lesense::Lesense
+      from: ch\d+
+      to: ch
+  # ST0_*..ST31_*, the states of the decoder -> st array
   - !MergeFieldsets
-      from: "lesense::regs::Ch\\d+(.+)"
-      to: "lesense::regs::Ch0$1"
-      main: "lesense::regs::Ch0.*"
-      check: NoCheck
-  # collapse the flat ST0_*..ST31_* state registers into a shared block
+      from: "lesense::regs::St\\d+(.+)"
+      to: "lesense::regs::St$1"
+      check: Names
   - !MakeBlock
       blocks: "lesense::Lesense"
       from: "st(\\d+)_(.+)"
       to_outer: "st$1"
       to_inner: "$2"
-      to_block: "lesense::St"
+      to_block: "lesense::State"
+  - !MakeRegisterArray
+      blocks: lesense::Lesense
+      from: st\d+
+      to: st
+  # BUF0_DATA..BUF15_DATA -> buf array. Not `buf_data`, because there also is a BUFDATA register
   - !MergeFieldsets
-      from: "lesense::regs::St\\d+(.+)"
-      to: "lesense::regs::St0$1"
-      main: "lesense::regs::St0.*"
-      check: NoCheck
+      from: "lesense::regs::Buf\\d+Data"
+      to: "lesense::regs::Buf"
+      check: Names
+  - !MakeRegisterArray
+      blocks: lesense::Lesense
+      from: buf\d+_data
+      to: buf
+  # The fields for each channel, and the others with a number
+  - !MakeFieldArray
+      fieldsets: lesense::regs::(Idleconf|If|Ifs|Ien)
+      from: ch\d+
+      to: ch
+  - !MakeFieldArray
+      fieldsets: lesense::regs::Routepen
+      from: (ch|altex)\d+pen
+      to: ${1}_pen
+  - !MakeFieldArray
+      fieldsets: lesense::regs::Altexconf
+      from: (idleconf|aex)\d
+      to: $1
+  - !MakeFieldArray
+      fieldsets: lesense::regs::Decctrl
+      from: (hystprs|prssel)\d
+      to: $1
+  - !MakeFieldArray
+      fieldsets: lesense::regs::Perctrl
+      from: (acmp|dacch)\d(.+)
+      to: ${1}_$2
 
   # ===========================================================================
   # LETIMER
@@ -481,6 +709,30 @@ transforms:
   - !Delete
       from: "qspi[0-9].*"
 
+  # The chip selects and the data pins
+  - !MakeFieldArray
+      fieldsets: qspi::regs::Routepen
+      from: (cs|dq)\dpen
+      to: ${1}_pen
+  - !MakeFieldArray
+      fieldsets: qspi::regs::Devsizeconfig
+      from: memsizeoncs\d
+      to: memsizeoncs
+
+  # ===========================================================================
+  # RTC
+  # ===========================================================================
+
+  # COMPA_COMP..COMPF_COMP -> comp array
+  - !MergeFieldsets
+      from: "rtc::regs::Comp[a-f]Comp"
+      to: "rtc::regs::Comp"
+      check: Names
+  - !MakeRegisterArray
+      blocks: rtc::Rtc
+      from: comp[a-f]_comp
+      to: comp
+
   # ===========================================================================
   # RTCC
   # ===========================================================================
@@ -528,6 +780,35 @@ transforms:
       blocks: rtcc::Rtcc
       from: ret\d+_reg
       to: ret
+
+  # ===========================================================================
+  # SDIO
+  # ===========================================================================
+
+  # RESP0, RESP2, RESP4 and RESP6 have two 16 bit parts of the response each -> resp array of 32 bit words
+  - !MakeRegisterArray
+      blocks: sdio::Sdio
+      from: resp\d
+      to: resp
+  # The driver strengths for each speed mode have the same values
+  - !MergeEnums
+      from: "sdio::vals::(.+drvstval|Drvstnsel)"
+      to: "sdio::vals::Drvst"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: sdio::regs::Routepen
+      from: d\dpen
+      to: d_pen
+
+  # ===========================================================================
+  # SMU
+  # ===========================================================================
+
+  # Same as the clock enables of the CMU: arrays for the peripherals which a chip of the series can have more than once
+  - !MakeFieldArray
+      fieldsets: smu::regs::Ppupatd\d
+      from: (acmp|adc|can|crypto|i2c|idac|letimer|leuart|pcnt|timer|uart|usart|vdac|wdog|wtimer)\d
+      to: $1
 
   # ===========================================================================
   # TIMER and WTIMER
@@ -726,6 +1007,12 @@ transforms:
   - !Delete
       from: "trng[0-9].*"
 
+  # key0..key3 -> key array
+  - !MakeRegisterArray
+      blocks: trng::Trng
+      from: key\d
+      to: key
+
   # ===========================================================================
   # USART and UART
   # ===========================================================================
@@ -747,18 +1034,113 @@ transforms:
   # USB
   # ===========================================================================
 
-  # collapse the flat HC0_*..HC13_* host channel registers into a shared block
+  # The names of the endpoint registers are misleading: DIEP0CTL is endpoint 0, but DIEP0_CTL is endpoint 1, and DIEP5_CTL is
+  # endpoint 6.  Their addresses are evenly spaced, so all 7 are in one array, with the number of the endpoint as the index.
+  # Endpoint 0 has the same fields at the same bits, but some of them are narrower, see `WIDER` in check.py
+  - !MergeEnums
+      from: "usb::vals::(D[io]ep\\dCtl|Hc\\d+Char)Eptype"
+      to: "usb::vals::Eptype"
+      check: Names
+  - !MergeEnums
+      from: "usb::vals::Doep\\d(Tsiz.+)"
+      to: "usb::vals::Doep$1"
+      check: Names
+  # The values of the MPS field of endpoint 0, which the other endpoints have in bytes. No field has this type
+  - !MergeEnums
+      from: "usb::vals::D[io]ep0ctlMps"
+      to: "usb::vals::Ep0Mps"
+      check: Names
+  - !MergeFieldsets
+      from: "usb::regs::(D[io]ep)\\d([A-Z].+)"
+      to: "usb::regs::$1$2"
+      check: Names
+  - !MakeBlock
+      blocks: "usb::Usb"
+      from: "diep(\\d)_(.+)"
+      to_outer: "diepx$1"
+      to_inner: "$2"
+      to_block: "usb::InEndpoint"
+  - !MakeBlock
+      blocks: "usb::Usb"
+      from: "diep0(ctl|int|tsiz|dmaaddr|txfsts)"
+      to_outer: "diep0"
+      to_inner: "$1"
+      to_block: "usb::InEndpoint0"
+  - !MergeBlocks
+      from: "usb::InEndpoint0?"
+      to: "usb::InEndpoint"
+      main: "usb::InEndpoint"
+      check: NoCheck
+  - !MakeRegisterArray
+      blocks: usb::Usb
+      from: diep(0|x\d)
+      to: diep
+  - !MakeBlock
+      blocks: "usb::Usb"
+      from: "doep(\\d)_(.+)"
+      to_outer: "doepx$1"
+      to_inner: "$2"
+      to_block: "usb::OutEndpoint"
+  - !MakeBlock
+      blocks: "usb::Usb"
+      from: "doep0(ctl|int|tsiz|dmaaddr)"
+      to_outer: "doep0"
+      to_inner: "$1"
+      to_block: "usb::OutEndpoint0"
+  - !MergeBlocks
+      from: "usb::OutEndpoint0?"
+      to: "usb::OutEndpoint"
+      main: "usb::OutEndpoint"
+      check: NoCheck
+  - !MakeRegisterArray
+      blocks: usb::Usb
+      from: doep(0|x\d)
+      to: doep
+  - !Delete
+      from: "usb::regs::D[io]ep0(ctl|int|tsiz|txfsts)"
+  # inepint0..inepint6, .. -> arrays, also with the number of the endpoint
+  - !MakeFieldArray
+      fieldsets: usb::regs::Daint(msk)?
+      from: ((?:in|out)ep(?:int|msk))\d
+      to: $1
+  # dieptxf1..dieptxf6 -> dieptxf array.  The first two have one bit less for the start address, see `WIDER` in check.py
+  - !MergeFieldsets
+      from: "usb::regs::Dieptxf\\d"
+      to: "usb::regs::Dieptxf"
+      main: "usb::regs::Dieptxf3"
+      check: NoCheck
+  - !MakeRegisterArray
+      blocks: usb::Usb
+      from: dieptxf\d
+      to: dieptxf
+  # HC0_*..HC13_*, the host channels -> hc array
+  - !MergeEnums
+      from: "usb::vals::Hc\\d+(.+)"
+      to: "usb::vals::Hc$1"
+      check: Names
+  - !MergeFieldsets
+      from: "usb::regs::Hc\\d+(.+)"
+      to: "usb::regs::Hc$1"
+      check: Names
   - !MakeBlock
       blocks: "usb::Usb"
       from: "hc(\\d+)_(.+)"
       to_outer: "hc$1"
       to_inner: "$2"
-      to_block: "usb::Hc"
+      to_block: "usb::HostChannel"
+  - !MakeRegisterArray
+      blocks: usb::Usb
+      from: hc\d+
+      to: hc
+  # GRXSTSP is GRXSTSR, but also removes the entry from the FIFO
+  - !MergeEnums
+      from: "usb::vals::Grxsts[rp](.+)"
+      to: "usb::vals::Grxsts$1"
+      check: Names
   - !MergeFieldsets
-      from: "usb::regs::Hc\\d+(.+)"
-      to: "usb::regs::Hc0$1"
-      main: "usb::regs::Hc0.*"
-      check: NoCheck
+      from: "usb::regs::Grxsts[rp]"
+      to: "usb::regs::Grxsts"
+      check: Names
 
   # ===========================================================================
   # VDAC
@@ -774,18 +1156,48 @@ transforms:
       to: "vdac::$1"
   - !Delete
       from: "vdac[0-9].*"
-  # collapse the flat OPA0_*..OPA3_* op-amp registers into a shared block
+  # merge the enums and the fieldsets of the channels and of the op-amps
+  - !MergeEnums
+      from: "vdac::vals::Ch\\dctrl(.+)"
+      to: "vdac::vals::ChCtrl$1"
+      check: Names
+  - !MergeEnums
+      from: "vdac::vals::Opa\\d(.+)"
+      to: "vdac::vals::Opa$1"
+      check: Names
+  - !MergeFieldsets
+      from: "vdac::regs::Ch\\dctrl"
+      to: "vdac::regs::ChCtrl"
+      check: Names
+  - !MergeFieldsets
+      from: "vdac::regs::Ch\\ddata"
+      to: "vdac::regs::ChData"
+      check: Names
+  - !MergeFieldsets
+      from: "vdac::regs::Opa\\d(.+)"
+      to: "vdac::regs::Opa$1"
+      check: Names
+  # CH0CTRL, CH1CTRL -> ch_ctrl array, and CH0DATA, CH1DATA -> ch_data array
+  - !MakeRegisterArray
+      blocks: vdac::Vdac
+      from: ch\d(ctrl|data)
+      to: ch_$1
+  # OPA0_*..OPA3_* -> opa array
   - !MakeBlock
       blocks: "vdac::Vdac"
-      from: "opa(\\d+)_(.+)"
+      from: "opa(\\d)_(.+)"
       to_outer: "opa$1"
       to_inner: "$2"
       to_block: "vdac::Opa"
-  - !MergeFieldsets
-      from: "vdac::regs::Opa\\d+(.+)"
-      to: "vdac::regs::Opa0$1"
-      main: "vdac::regs::Opa0.*"
-      check: NoCheck
+  - !MakeRegisterArray
+      blocks: vdac::Vdac
+      from: opa\d
+      to: opa
+  # ch0en, ch1en -> ch_en array, opa0en..opa3en -> opa_en array, and so on
+  - !MakeFieldArray
+      fieldsets: vdac::regs::(Cmd|Combdata|If|Ifs|Ien|Status)
+      from: (ch|opa)\d(.+)
+      to: ${1}_$2
 
   # ===========================================================================
   # WDOG

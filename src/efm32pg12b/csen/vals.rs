@@ -155,7 +155,7 @@ impl From<Emasample> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input0to7sel {
+pub enum Inputsel {
     _RESERVED_0 = 0x0,
     _RESERVED_1 = 0x01,
     _RESERVED_2 = 0x02,
@@ -173,9 +173,9 @@ pub enum Input0to7sel {
     Aport3ch16to23 = 0x0e,
     Aport3ch24to31 = 0x0f,
 }
-impl Input0to7sel {
+impl Inputsel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input0to7sel {
+    pub const fn from_bits(val: u8) -> Inputsel {
         unsafe { core::mem::transmute(val & 0x0f) }
     }
     #[inline(always)]
@@ -183,317 +183,16 @@ impl Input0to7sel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Input0to7sel {
+impl From<u8> for Inputsel {
     #[inline(always)]
-    fn from(val: u8) -> Input0to7sel {
-        Input0to7sel::from_bits(val)
+    fn from(val: u8) -> Inputsel {
+        Inputsel::from_bits(val)
     }
 }
-impl From<Input0to7sel> for u8 {
+impl From<Inputsel> for u8 {
     #[inline(always)]
-    fn from(val: Input0to7sel) -> u8 {
-        Input0to7sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input16to23sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input16to23sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input16to23sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input16to23sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input16to23sel {
-        Input16to23sel::from_bits(val)
-    }
-}
-impl From<Input16to23sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input16to23sel) -> u8 {
-        Input16to23sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input24to31sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input24to31sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input24to31sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input24to31sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input24to31sel {
-        Input24to31sel::from_bits(val)
-    }
-}
-impl From<Input24to31sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input24to31sel) -> u8 {
-        Input24to31sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input32to39sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input32to39sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input32to39sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input32to39sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input32to39sel {
-        Input32to39sel::from_bits(val)
-    }
-}
-impl From<Input32to39sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input32to39sel) -> u8 {
-        Input32to39sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input40to47sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input40to47sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input40to47sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input40to47sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input40to47sel {
-        Input40to47sel::from_bits(val)
-    }
-}
-impl From<Input40to47sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input40to47sel) -> u8 {
-        Input40to47sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input48to55sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input48to55sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input48to55sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input48to55sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input48to55sel {
-        Input48to55sel::from_bits(val)
-    }
-}
-impl From<Input48to55sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input48to55sel) -> u8 {
-        Input48to55sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input56to63sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input56to63sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input56to63sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input56to63sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input56to63sel {
-        Input56to63sel::from_bits(val)
-    }
-}
-impl From<Input56to63sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input56to63sel) -> u8 {
-        Input56to63sel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Input8to15sel {
-    _RESERVED_0 = 0x0,
-    _RESERVED_1 = 0x01,
-    _RESERVED_2 = 0x02,
-    _RESERVED_3 = 0x03,
-    Aport1ch0to7 = 0x04,
-    Aport1ch8to15 = 0x05,
-    Aport1ch16to23 = 0x06,
-    Aport1ch24to31 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    Aport3ch0to7 = 0x0c,
-    Aport3ch8to15 = 0x0d,
-    Aport3ch16to23 = 0x0e,
-    Aport3ch24to31 = 0x0f,
-}
-impl Input8to15sel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Input8to15sel {
-        unsafe { core::mem::transmute(val & 0x0f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Input8to15sel {
-    #[inline(always)]
-    fn from(val: u8) -> Input8to15sel {
-        Input8to15sel::from_bits(val)
-    }
-}
-impl From<Input8to15sel> for u8 {
-    #[inline(always)]
-    fn from(val: Input8to15sel) -> u8 {
-        Input8to15sel::to_bits(val)
+    fn from(val: Inputsel) -> u8 {
+        Inputsel::to_bits(val)
     }
 }
 #[repr(u8)]

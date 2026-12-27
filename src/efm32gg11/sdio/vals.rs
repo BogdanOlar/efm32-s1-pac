@@ -487,41 +487,6 @@ impl From<Datloc> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ddr50drvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Ddr50drvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ddr50drvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ddr50drvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Ddr50drvstval {
-        Ddr50drvstval::from_bits(val)
-    }
-}
-impl From<Ddr50drvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Ddr50drvstval) -> u8 {
-        Ddr50drvstval::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Dmasel {
     #[doc = "SDMA selected."]
     Sdma = 0x0,
@@ -557,7 +522,7 @@ impl From<Dmasel> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Drvstnsel {
+pub enum Drvst {
     #[doc = "Driver Type B is selected (Default)."]
     Typeb = 0x0,
     #[doc = "Driver Type A is selected."]
@@ -567,9 +532,9 @@ pub enum Drvstnsel {
     #[doc = "Driver Type D is selected."]
     Typed = 0x03,
 }
-impl Drvstnsel {
+impl Drvst {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Drvstnsel {
+    pub const fn from_bits(val: u8) -> Drvst {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -577,86 +542,16 @@ impl Drvstnsel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Drvstnsel {
+impl From<u8> for Drvst {
     #[inline(always)]
-    fn from(val: u8) -> Drvstnsel {
-        Drvstnsel::from_bits(val)
+    fn from(val: u8) -> Drvst {
+        Drvst::from_bits(val)
     }
 }
-impl From<Drvstnsel> for u8 {
+impl From<Drvst> for u8 {
     #[inline(always)]
-    fn from(val: Drvstnsel) -> u8 {
-        Drvstnsel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dspdrvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Dspdrvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dspdrvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Dspdrvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Dspdrvstval {
-        Dspdrvstval::from_bits(val)
-    }
-}
-impl From<Dspdrvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Dspdrvstval) -> u8 {
-        Dspdrvstval::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Hspdrvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Hspdrvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Hspdrvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Hspdrvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Hspdrvstval {
-        Hspdrvstval::from_bits(val)
-    }
-}
-impl From<Hspdrvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Hspdrvstval) -> u8 {
-        Hspdrvstval::to_bits(val)
+    fn from(val: Drvst) -> u8 {
+        Drvst::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -734,41 +629,6 @@ impl From<Ifslottype> for u8 {
     #[inline(always)]
     fn from(val: Ifslottype) -> u8 {
         Ifslottype::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Initdrvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Initdrvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Initdrvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Initdrvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Initdrvstval {
-        Initdrvstval::from_bits(val)
-    }
-}
-impl From<Initdrvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Initdrvstval) -> u8 {
-        Initdrvstval::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -919,146 +779,6 @@ impl From<Sdclkfreqsel> for u8 {
     #[inline(always)]
     fn from(val: Sdclkfreqsel) -> u8 {
         Sdclkfreqsel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Sdr104drvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Sdr104drvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Sdr104drvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Sdr104drvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Sdr104drvstval {
-        Sdr104drvstval::from_bits(val)
-    }
-}
-impl From<Sdr104drvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Sdr104drvstval) -> u8 {
-        Sdr104drvstval::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Sdr12drvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Sdr12drvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Sdr12drvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Sdr12drvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Sdr12drvstval {
-        Sdr12drvstval::from_bits(val)
-    }
-}
-impl From<Sdr12drvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Sdr12drvstval) -> u8 {
-        Sdr12drvstval::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Sdr25drvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Sdr25drvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Sdr25drvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Sdr25drvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Sdr25drvstval {
-        Sdr25drvstval::from_bits(val)
-    }
-}
-impl From<Sdr25drvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Sdr25drvstval) -> u8 {
-        Sdr25drvstval::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Sdr50drvstval {
-    #[doc = "Driver Type B is selected (Default)."]
-    Typeb = 0x0,
-    #[doc = "Driver Type A is selected."]
-    Typea = 0x01,
-    #[doc = "Driver Type C is selected."]
-    Typec = 0x02,
-    #[doc = "Driver Type D is selected."]
-    Typed = 0x03,
-}
-impl Sdr50drvstval {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Sdr50drvstval {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Sdr50drvstval {
-    #[inline(always)]
-    fn from(val: u8) -> Sdr50drvstval {
-        Sdr50drvstval::from_bits(val)
-    }
-}
-impl From<Sdr50drvstval> for u8 {
-    #[inline(always)]
-    fn from(val: Sdr50drvstval) -> u8 {
-        Sdr50drvstval::to_bits(val)
     }
 }
 #[repr(u8)]
