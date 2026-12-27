@@ -1,0 +1,21 @@
+# The transforms which only the EFM32GG12B needs. They run before the ones in common.yaml, so the names are still the ones of
+# the SVD file
+
+transforms:
+  # The PRS channels as a source: PRSL is channels 0 to 7, and PRS is 8 to 15. There is no PRSH (see PRS in common.yaml)
+  - !RenameEnumVariants
+      enum: PRS::vals::CH\d+_CTRL_SOURCESEL
+      from: PRS
+      to: PRSCH8TO15
+  # The pin locations of the PRS channels: channels 0 to 3 have the most of them here (see PRS in common.yaml)
+  - !MergeEnums
+      from: PRS::vals::CH\d+LOC
+      to: PRS::vals::CHLOC
+      main: PRS::vals::CH0LOC
+      check: NoCheck
+  # The fourth channel of the timers has one pin location less than the others, see `MORE_VARIANTS` in check.py
+  - !MergeEnums
+      from: (W?TIMER\d)::vals::CC\dLOC
+      to: $1::vals::CCLOC
+      main: W?TIMER\d::vals::CC0LOC
+      check: NoCheck

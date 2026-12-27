@@ -16,6 +16,7 @@ This file is for people and agents who use the crate or work on it.
 | `efm32pg12b` | Pearl Gecko, Cortex-M4F | Has more peripherals than PG1B. Not tested on hardware |
 | `efm32jg12b` | Jade Gecko, Cortex-M3 | The PG12B without the FPU. Not tested on hardware |
 | `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals. Not tested on hardware |
+| `efm32gg12b` | Giant Gecko, Cortex-M4F | A smaller GG11 without Ethernet, but with a PDM. Not tested on hardware |
 
 The names and shapes are the same on all of them.
 
@@ -92,8 +93,8 @@ fn GPIO_EVEN() {
   HAL.
 - `modify()` isn't atomic. Use a critical section, or the bit set (`address + 0x0600_0000`) and bit clear
   (`address + 0x0400_0000`) aliases of the register. Some peripherals don't have these aliases (reference manuals,
-  table 4.1): EMU, RMU and CRYOTIMER on all of the chips, TRNG on PG12B, JG12B and GG11, and ETH, SDIO, CAN, QSPI and USB
-  on GG11. On PG1B and JG1B they also don't work for WDOG, PCNT, LEUART, LETIMER and RTCC (errata EFR_E201).
+  table 4.1): EMU, RMU and CRYOTIMER on all of the chips, TRNG on all except PG1B and JG1B, and ETH, SDIO, CAN, QSPI and USB
+  on GG11 and GG12B. On PG1B and JG1B they also don't work for WDOG, PCNT, LEUART, LETIMER and RTCC (errata EFR_E201).
 - Array indices are checked with `assert!`: an index out of range panics.
 - Enums have `_RESERVED_x` variants for the values which the SVD doesn't define, so a `match` has to handle them.
 - The external interrupt pin selection has an enum per group of 4 interrupts (`gpio::vals::Extipinsel4to7`), since the same
@@ -103,16 +104,23 @@ fn GPIO_EVEN() {
 
 These come from the hardware, so code for more than one chip has to handle them. `svd/differences.txt` has the complete list,
 these are the most important ones. JG1B and JG12B aren't mentioned, since they are the same as PG1B and PG12B, except for the
-missing `FPUEH` with its interrupt. The first group gives compile errors:
+missing `FPUEH` with its interrupt. What this section says about GG11 also holds for GG12B, unless it says something else.
+The first group gives compile errors:
 
 - Enums can have other variants: `cmu::vals::Hfclklepresc` has more on GG11, and the pin locations have less (`Loc0` to
   `Loc7` for the timers, instead of `Loc0` to `Loc31`).
-- The channel masks of the LDMA are `u8` on PG1B and PG12B (8 channels), and `u32` on GG11 (24 channels).
+- The channel masks of the LDMA are `u8` on PG1B and PG12B (8 channels), `u32` on GG11 (24 channels), and `u16` on GG12B (12
+  channels).
 - The clock enables of WTIMER, VDAC and CSEN are in `CMU_HFPERCLKEN0` on PG12B, and in `CMU_HFPERCLKEN1` on GG11.
+- GG12B has fewer instances than GG11, for example no `TIMER4` and no `I2C2`, and 16 PRS channels instead of 24. The smaller
+  parts of the GG12B family don't have all of its peripherals: only the B4x0 and B8x0 have a USB and an SDIO.
+- Only GG12B has the PDM, the reset pins of the QSPI (`rst_pen(n)`), and more than one pin location for `USB_VBUSEN`
+  (`USB.routeloc0()`). GG11 has it only at location 0.
 
 The second group **compiles on all of the chips, but does something else**:
 
-- The same pin location is another pin on GG11. PG12B has the same pins as PG1B, and more signals.
+- The same pin location is another pin on GG11. PG12B has the same pins as PG1B, and more signals. GG12B has the same pins as
+  GG11, for the signals which it has.
 - Fields can be at other bit positions, for example in `CMU_HFBUSCLKEN0` and `CMU_HFPERCLKEN0`, so use the setters instead of
   raw masks.
 - Enum variants can have other values, for example the sources in `prs::vals::ChCtrlSourcesel` and
@@ -155,7 +163,7 @@ cargo install form
 ./update.sh
 
 # Check without generating
-for chip in efm32pg1b efm32jg1b efm32pg12b efm32jg12b efm32gg11; do
+for chip in efm32pg1b efm32jg1b efm32pg12b efm32jg12b efm32gg11 efm32gg12b; do
     cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,$chip
 done
 
@@ -184,9 +192,9 @@ and some errors (`erasing_op`), about generated code which is correct.
   channels 8 to 15 on PG1B, but 16 to 23 on GG11, so the PAC has `Prsch8to15` and `Prsch16to23` instead.
 - The order matters: a transform sees the names which the ones above it produced.
 - Merge enums with `check: Names`, which fails if the names or values of the variants are different. If they only have the
-  values in common, don't merge them. The only exception is `ChLoc`, the pin locations of the PRS: some channels have fewer
-  of them, but a location is only a number in a table. Values with a meaning of their own stay separate, such as the clocks in
-  `Clkoutsel2`.
+  values in common, don't merge them. The only exceptions are pin locations: some channels of the PRS (`ChLoc`) and of the
+  GG12B's timers (`CcLoc`) have fewer of them, but a location is only a number in a table. Values with a meaning of their own
+  stay separate, such as the clocks in `Clkoutsel2`.
 - The index of an array has to be the same number everywhere, on all of the chips. This is why `aport0xreq` and `em4wu0`
   aren't arrays: the IDAC starts with `aport1xreq`, and the EFM32PG1B has no `em4wu2`. If all of the numbers are there, but
   not evenly spaced, use `mode: Cursed`.

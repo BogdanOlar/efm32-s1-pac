@@ -20,6 +20,7 @@ Only the EFM32PG1B part was tested on hardware so far.
 | `efm32pg12b`  | [EFM32PG12B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
 | `efm32jg12b`  | EFM32JG12B Jade Gecko                                 | Cortex-M3 |
 | `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko)   | Cortex-M4 |
+| `efm32gg12b`  | [EFM32GG12B Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko) | Cortex-M4 |
 
 The target is `thumbv7em-none-eabihf` for a Cortex-M4, and `thumbv7m-none-eabi` for a Cortex-M3.
 
@@ -35,7 +36,7 @@ families of Series 1:
 | EFM32GG11B Giant Gecko               | Supported, not tested yet     |
 | EFM32JG1B, EFM32JG12B Jade Gecko     | Supported, not tested yet     |
 | EFM32PG12B Pearl Gecko               | Supported, not tested yet     |
-| EFM32GG12B Giant Gecko               | Not yet                       |
+| EFM32GG12B Giant Gecko               | Supported, not tested yet     |
 
 Watch the names: the same Gecko can be in more than one series. The older Giant Gecko (EFM32GG, without a number) is in
 Series 0, and the EFM32PG22 Pearl Gecko in Series 2. Both series are out of scope, and so are the EFR32 wireless chips.
@@ -132,6 +133,12 @@ Vendor supplied documents:
 - [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32gg11-datasheet.pdf)
 - [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/efm32gg11-rm.pdf)
 - [Errata](https://www.silabs.com/documents/public/errata/efm32gg11-errata.pdf)
+
+### EFM32GG12B
+
+- [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32gg12-datasheet.pdf)
+- [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/efm32gg12-rm.pdf)
+- [Errata](https://www.silabs.com/documents/public/errata/efm32gg12-errata.pdf)
 
 # License
 

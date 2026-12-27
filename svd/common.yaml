@@ -231,8 +231,8 @@ transforms:
       fieldsets: cmu::regs::(Lfapresc0|Lfbpresc0)
       from: (letimer|leuart)\d
       to: $1
-  # The clock outputs. Their CLKOUTSEL fields are no array: on the EFM32GG11, only the third one can select HFXODIV2Q and
-  # HFXOX2Q
+  # The clock outputs. Their CLKOUTSEL fields are no array: on the EFM32GG11 and EFM32GG12B, only the third one can select
+  # HFXODIV2Q and HFXOX2Q
   - !MergeEnums
       from: "cmu::vals::Clkout\\dloc"
       to: "cmu::vals::ClkoutLoc"
@@ -245,7 +245,7 @@ transforms:
       fieldsets: cmu::regs::Routepen
       from: clkout\dpen
       to: clkout_pen
-  # The EFM32GG11 has three groups of high frequency peripherals, each with its own prescaler
+  # The EFM32GG11 and EFM32GG12B have three groups of high frequency peripherals, each with its own prescaler
   - !MergeEnums
       from: "cmu::vals::Hfperpresc[bc]?Presc"
       to: "cmu::vals::HfperprescPresc"
@@ -911,6 +911,24 @@ transforms:
       to: s_$1
 
   # ===========================================================================
+  # PDM
+  # ===========================================================================
+
+  # The clock polarities of the 4 channels, and the data pins
+  - !MakeFieldArray
+      fieldsets: pdm::regs::Cfg0
+      from: ch\dclkpol
+      to: ch_clkpol
+  - !MergeEnums
+      from: "pdm::vals::Dat\\dloc"
+      to: "pdm::vals::DatLoc"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: pdm::regs::(Routepen|Routeloc0)
+      from: dat\d(pen|loc)
+      to: dat_$1
+
+  # ===========================================================================
   # PRS
   # ===========================================================================
 
@@ -973,7 +991,7 @@ transforms:
     to: ch_ctrl
   # The pin locations of the channels: each channel has another number of them, but a location is only a number in a table,
   # so they all use the enum of the channel with the most of them, see `MORE_VARIANTS` in check.py. On the chips with 12
-  # channels it's channel 6. On the EFM32GG11, efm32gg11.yaml has merged them already
+  # channels it's channel 6. On the EFM32GG11 and EFM32GG12B, their own files have merged them already
   - !MergeEnums
       from: "prs::vals::Ch\\d*loc"
       to: "prs::vals::ChLoc"
@@ -1007,10 +1025,10 @@ transforms:
   - !Delete
       from: "qspi[0-9].*"
 
-  # The chip selects and the data pins
+  # The chip selects, the data pins and the reset pins
   - !MakeFieldArray
       fieldsets: qspi::regs::Routepen
-      from: (cs|dq)\dpen
+      from: (cs|dq|rst)\dpen
       to: ${1}_pen
   - !MakeFieldArray
       fieldsets: qspi::regs::Devsizeconfig

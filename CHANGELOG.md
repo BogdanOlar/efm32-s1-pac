@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+* Added the EFM32GG12B, with the feature `efm32gg12b`. It has the same names as the other chips, and is checked against the
+  SVD file, but wasn't tested on hardware yet. Nothing changes for the other chips.
+
 ## v0.3.0 - 2026-12-27
 
 * Added the EFM32JG1B, EFM32PG12B and EFM32JG12B, with the features `efm32jg1b`, `efm32pg12b` and `efm32jg12b`. They have the

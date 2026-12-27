@@ -21,7 +21,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = "efm32pg1b"
-CHIPS = [REFERENCE, "efm32jg1b", "efm32pg12b", "efm32jg12b", "efm32gg11"]
+CHIPS = [REFERENCE, "efm32jg1b", "efm32pg12b", "efm32jg12b", "efm32gg11", "efm32gg12b"]
 
 # The chips to compare for `svd/differences.txt`. If the second one is also compared with the reference, then the comparison
 # with another chip only has what the reference doesn't have
@@ -31,14 +31,15 @@ COMPARED = [
     ("efm32pg12b", "efm32jg12b"),
     (REFERENCE, "efm32gg11"),
     ("efm32pg12b", "efm32gg11"),
+    ("efm32gg11", "efm32gg12b"),
 ]
 
 # Fields which are different from the SVD file on purpose: (pattern for the chips, register, SVD bits, bits in the PAC), with
 # the bits as (offset, size)
 INTENDED = [
     # The TIMERs are 16 bits wide, the SVD files have the 32 bits of the WTIMERs (reference manuals, 19.1 for the EFM32PG12
-    # and EFM32JG12, and 22.1 for the EFM32GG11)
-    (r"efm32([pj]g12b|gg11)", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
+    # and EFM32JG12, and 22.1 for the EFM32GG11 and EFM32GG12B)
+    (r"efm32([pj]g12b|gg11|gg12b)", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
 ]
 
 # Registers with the type of a larger one on purpose: (pattern for the chips, register). Their fields have to start at the
@@ -46,9 +47,9 @@ INTENDED = [
 WIDER = [
     # Endpoint 0 is in one array with the others. Its fields for the packet size and the number of packets are narrower. The
     # values of its MPS field are in `usb::vals::Ep0Mps`
-    ("efm32gg11", r"USB\.D[IO]EP0(CTL|TSIZ)"),
+    ("efm32gg1(1|2b)", r"USB\.D[IO]EP0(CTL|TSIZ)"),
     # All of the start addresses are in the same FIFO RAM, but these two fields have 11 bits instead of 12
-    ("efm32gg11", r"USB\.DIEPTXF[12]"),
+    ("efm32gg1(1|2b)", r"USB\.DIEPTXF[12]"),
     # Always compares the whole address, the others have a byte mask
     ("efm32gg11", r"ETH\.SPECADDR1TOP"),
 ]
@@ -56,7 +57,7 @@ WIDER = [
 # Fields without the enum of the SVD file on purpose: (pattern for the chips, field)
 WITHOUT_ENUM = [
     # Has a bit for each message object, but the enum has the values of one bit
-    ("efm32gg11", r"CAN\d\.TRANSREQ\.TXRQSTOUT"),
+    ("efm32gg1(1|2b)", r"CAN\d\.TRANSREQ\.TXRQSTOUT"),
 ]
 
 # Fields with the enum of a larger one on purpose: (pattern for the chips, field). It has to have all of their values, with
@@ -64,6 +65,8 @@ WITHOUT_ENUM = [
 MORE_VARIANTS = [
     # A location is only a number in a table of the datasheet, and each channel has another number of them
     (r"efm32.+", r"PRS\.ROUTELOC\d\.CH\d+LOC"),
+    # The same for the fourth channel of the timers, which has one location less than the others
+    ("efm32gg12b", r"W?TIMER\d\.ROUTELOC0\.CC3LOC"),
 ]
 
 # Names which are different from the SVD file on purpose: (pattern for the chips, "interrupt" or the field of the enum,
@@ -73,6 +76,7 @@ RENAMED = [
     (r"efm32[pj]g1b", r"interrupt|LDMA\.CH\d_REQSEL\.SOURCESEL", {"CRYPTO": "CRYPTO0"}),
     # PRSH is another group of channels on each chip
     (r"efm32[pj]g12?b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRSH": "PRSCH8TO15"}),
+    ("efm32gg12b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRS": "PRSCH8TO15"}),
     ("efm32gg11", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRS": "PRSCH8TO15", "PRSH": "PRSCH16TO23"}),
     # The comparator which the register is for: they have the same type
     (r"efm32.+", r"US?ART\d\.TIMECMP\d\.TSTOP", {"TCMP0": "TCMP", "TCMP1": "TCMP", "TCMP2": "TCMP"}),
@@ -253,6 +257,10 @@ def shortened(names):
     )
 
 
+def modules(ir):
+    return {block.split("::")[0] for block in ir.blocks}
+
+
 def differences(a, b):
     """What `a` has, but `b` doesn't have, or has in another form."""
     compile_errors, silent = [], []
@@ -273,7 +281,15 @@ def differences(a, b):
             compile_errors.append(f"{name}: {old[name].get('block')} -> {new[name].get('block')}")
     compare(by_name(a.device["interrupts"]), by_name(b.device["interrupts"]), lambda name: f"Interrupt::{name}")
 
-    for block in compare(a.blocks, b.blocks, str):
+    # If the other chip doesn't have any instance of a peripheral, then it's one line, and not one for each type
+    gone = modules(a) - modules(b)
+    compile_errors += [f"{module}::*: missing" for module in gone]
+    a_blocks, a_fieldsets, a_enums = (
+        {name: value for name, value in items.items() if name.split("::")[0] not in gone}
+        for items in (a.blocks, a.fieldsets, a.enums)
+    )
+
+    for block in compare(a_blocks, b.blocks, str):
         old, new = by_name(a.blocks[block]["items"]), by_name(b.blocks[block]["items"])
         for name in compare(old, new, lambda name: f"{block}.{name}()"):
             for key in ("fieldset", "block", "access"):
@@ -284,7 +300,7 @@ def differences(a, b):
             elif len(offsets(old[name], 0)) > len(offsets(new[name], 0)):
                 silent.append(f"{block}.{name}(n): {len(offsets(old[name], 0))} -> {len(offsets(new[name], 0))} elements")
 
-    for fieldset in compare(a.fieldsets, b.fieldsets, str):
+    for fieldset in compare(a_fieldsets, b.fieldsets, str):
         old, new = (by_name(ir.fieldsets[fieldset].get("fields", [])) for ir in (a, b))
         for name in compare(old, new, lambda name: f"{fieldset}.{name}()"):
             old_type, new_type = (f[name].get("enum") or rust_type(f[name]["bit_size"]) for f in (old, new))
@@ -297,7 +313,7 @@ def differences(a, b):
             if old[name]["bit_offset"] != new[name]["bit_offset"]:
                 silent.append(f"{fieldset}.{name}(): bit {old[name]['bit_offset']} -> {new[name]['bit_offset']}")
 
-    for enum in compare(a.enums, b.enums, str):
+    for enum in compare(a_enums, b.enums, str):
         old, new = ({v["name"]: v["value"] for v in ir.enums[enum]["variants"]} for ir in (a, b))
         missing, extra = [n for n in old if n not in new], [n for n in new if n not in old]
         if missing:
@@ -315,7 +331,7 @@ def names(ir):
     """The names of everything in a PAC, in the way `differences()` writes them."""
     result = {peripheral["name"] for peripheral in ir.device["peripherals"]}
     result |= {f"Interrupt::{interrupt['name']}" for interrupt in ir.device["interrupts"]}
-    result |= {*ir.blocks, *ir.fieldsets, *ir.enums}
+    result |= {*ir.blocks, *ir.fieldsets, *ir.enums, *(f"{module}::*" for module in modules(ir))}
     for name, block in ir.blocks.items():
         result |= {f"{name}.{item['name']}({n})" for item in block["items"] for n in ("", "n")}
     for name, fieldset in ir.fieldsets.items():

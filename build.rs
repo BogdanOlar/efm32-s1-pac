@@ -16,6 +16,8 @@ fn main() {
             include_bytes!("device-efm32jg12b.x").as_slice()
         } else if env::var_os("CARGO_FEATURE_EFM32GG11").is_some() {
             include_bytes!("device-efm32gg11.x").as_slice()
+        } else if env::var_os("CARGO_FEATURE_EFM32GG12B").is_some() {
+            include_bytes!("device-efm32gg12b.x").as_slice()
         } else {
             panic!("No chip feature enabled, see `Cargo.toml`.");
         };
@@ -30,6 +32,7 @@ fn main() {
         println!("cargo:rerun-if-changed=device-efm32pg12b.x");
         println!("cargo:rerun-if-changed=device-efm32jg12b.x");
         println!("cargo:rerun-if-changed=device-efm32gg11.x");
+        println!("cargo:rerun-if-changed=device-efm32gg12b.x");
     }
     println!("cargo:rerun-if-changed=build.rs");
 }

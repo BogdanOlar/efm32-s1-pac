@@ -1,0 +1,442 @@
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum ChCtrlEdsel {
+    #[doc = "Signal is left as it is."]
+    Off = 0x0,
+    #[doc = "A one HFCLK cycle pulse is generated for every positive edge of the incoming signal."]
+    Posedge = 0x01,
+    #[doc = "A one HFCLK clock cycle pulse is generated for every negative edge of the incoming signal."]
+    Negedge = 0x02,
+    #[doc = "A one HFCLK clock cycle pulse is generated for every edge of the incoming signal."]
+    Bothedges = 0x03,
+}
+impl ChCtrlEdsel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> ChCtrlEdsel {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for ChCtrlEdsel {
+    #[inline(always)]
+    fn from(val: u8) -> ChCtrlEdsel {
+        ChCtrlEdsel::from_bits(val)
+    }
+}
+impl From<ChCtrlEdsel> for u8 {
+    #[inline(always)]
+    fn from(val: ChCtrlEdsel) -> u8 {
+        ChCtrlEdsel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum ChCtrlSourcesel {
+    #[doc = "No source selected."]
+    None = 0x0,
+    #[doc = "Peripheral Reflex System."]
+    Prsch0to7 = 0x01,
+    #[doc = "Peripheral Reflex System."]
+    Prsch8to15 = 0x02,
+    _RESERVED_3 = 0x03,
+    #[doc = "Analog Comparator 0."]
+    Acmp0 = 0x04,
+    #[doc = "Analog Comparator 1."]
+    Acmp1 = 0x05,
+    #[doc = "Analog to Digital Converter 0."]
+    Adc0 = 0x06,
+    #[doc = "Real-Time Counter."]
+    Rtc = 0x07,
+    #[doc = "Real-Time Counter and Calendar."]
+    Rtcc = 0x08,
+    #[doc = "General purpose Input/Output."]
+    Gpiol = 0x09,
+    #[doc = "General purpose Input/Output."]
+    Gpioh = 0x0a,
+    #[doc = "Low Energy Timer 0."]
+    Letimer0 = 0x0b,
+    #[doc = "Low Energy Timer 1."]
+    Letimer1 = 0x0c,
+    #[doc = "Pulse Counter 0."]
+    Pcnt0 = 0x0d,
+    #[doc = "Pulse Counter 1."]
+    Pcnt1 = 0x0e,
+    #[doc = "Pulse Counter 2."]
+    Pcnt2 = 0x0f,
+    #[doc = "CRYOTIMER."]
+    Cryotimer = 0x10,
+    #[doc = "Clock Management Unit."]
+    Cmu = 0x11,
+    _RESERVED_12 = 0x12,
+    _RESERVED_13 = 0x13,
+    _RESERVED_14 = 0x14,
+    _RESERVED_15 = 0x15,
+    _RESERVED_16 = 0x16,
+    #[doc = "Digital to Analog Converter 0."]
+    Vdac0 = 0x17,
+    #[doc = "Low Energy Sensor Interface."]
+    Lesensel = 0x18,
+    #[doc = "Low Energy Sensor Interface."]
+    Lesenseh = 0x19,
+    #[doc = "Low Energy Sensor Interface."]
+    Lesensed = 0x1a,
+    #[doc = "Low Energy Sensor Interface."]
+    Lesense = 0x1b,
+    #[doc = "Analog Comparator 2."]
+    Acmp2 = 0x1c,
+    #[doc = "Analog to Digital Converter 0."]
+    Adc1 = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+    _RESERVED_20 = 0x20,
+    _RESERVED_21 = 0x21,
+    _RESERVED_22 = 0x22,
+    _RESERVED_23 = 0x23,
+    _RESERVED_24 = 0x24,
+    _RESERVED_25 = 0x25,
+    _RESERVED_26 = 0x26,
+    _RESERVED_27 = 0x27,
+    _RESERVED_28 = 0x28,
+    _RESERVED_29 = 0x29,
+    _RESERVED_2a = 0x2a,
+    _RESERVED_2b = 0x2b,
+    _RESERVED_2c = 0x2c,
+    _RESERVED_2d = 0x2d,
+    _RESERVED_2e = 0x2e,
+    _RESERVED_2f = 0x2f,
+    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 0."]
+    Usart0 = 0x30,
+    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 1."]
+    Usart1 = 0x31,
+    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 2."]
+    Usart2 = 0x32,
+    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 3."]
+    Usart3 = 0x33,
+    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 4."]
+    Usart4 = 0x34,
+    _RESERVED_35 = 0x35,
+    #[doc = "Universal Asynchronous Receiver/Transmitter 0."]
+    Uart0 = 0x36,
+    #[doc = "Universal Asynchronous Receiver/Transmitter 1."]
+    Uart1 = 0x37,
+    _RESERVED_38 = 0x38,
+    _RESERVED_39 = 0x39,
+    _RESERVED_3a = 0x3a,
+    _RESERVED_3b = 0x3b,
+    #[doc = "Timer 0."]
+    Timer0 = 0x3c,
+    #[doc = "Timer 1."]
+    Timer1 = 0x3d,
+    #[doc = "Timer 2."]
+    Timer2 = 0x3e,
+    _RESERVED_3f = 0x3f,
+    #[doc = "Universal Serial Bus Interface."]
+    Usb = 0x40,
+    _RESERVED_41 = 0x41,
+    _RESERVED_42 = 0x42,
+    Cm4 = 0x43,
+    _RESERVED_44 = 0x44,
+    _RESERVED_45 = 0x45,
+    _RESERVED_46 = 0x46,
+    _RESERVED_47 = 0x47,
+    _RESERVED_48 = 0x48,
+    _RESERVED_49 = 0x49,
+    _RESERVED_4a = 0x4a,
+    _RESERVED_4b = 0x4b,
+    _RESERVED_4c = 0x4c,
+    _RESERVED_4d = 0x4d,
+    _RESERVED_4e = 0x4e,
+    _RESERVED_4f = 0x4f,
+    #[doc = "Timer 3."]
+    Timer3 = 0x50,
+    _RESERVED_51 = 0x51,
+    #[doc = "Wide Timer 0."]
+    Wtimer0 = 0x52,
+    #[doc = "Wide Timer 0."]
+    Wtimer1 = 0x53,
+    _RESERVED_54 = 0x54,
+    _RESERVED_55 = 0x55,
+    _RESERVED_56 = 0x56,
+    _RESERVED_57 = 0x57,
+    _RESERVED_58 = 0x58,
+    _RESERVED_59 = 0x59,
+    _RESERVED_5a = 0x5a,
+    _RESERVED_5b = 0x5b,
+    _RESERVED_5c = 0x5c,
+    _RESERVED_5d = 0x5d,
+    _RESERVED_5e = 0x5e,
+    _RESERVED_5f = 0x5f,
+    _RESERVED_60 = 0x60,
+    _RESERVED_61 = 0x61,
+    _RESERVED_62 = 0x62,
+    _RESERVED_63 = 0x63,
+    _RESERVED_64 = 0x64,
+    _RESERVED_65 = 0x65,
+    _RESERVED_66 = 0x66,
+    _RESERVED_67 = 0x67,
+    _RESERVED_68 = 0x68,
+    _RESERVED_69 = 0x69,
+    _RESERVED_6a = 0x6a,
+    _RESERVED_6b = 0x6b,
+    _RESERVED_6c = 0x6c,
+    _RESERVED_6d = 0x6d,
+    _RESERVED_6e = 0x6e,
+    _RESERVED_6f = 0x6f,
+    _RESERVED_70 = 0x70,
+    _RESERVED_71 = 0x71,
+    _RESERVED_72 = 0x72,
+    _RESERVED_73 = 0x73,
+    _RESERVED_74 = 0x74,
+    _RESERVED_75 = 0x75,
+    _RESERVED_76 = 0x76,
+    _RESERVED_77 = 0x77,
+    _RESERVED_78 = 0x78,
+    #[doc = "PDM Interface."]
+    Pdm = 0x79,
+    _RESERVED_7a = 0x7a,
+    _RESERVED_7b = 0x7b,
+    _RESERVED_7c = 0x7c,
+    _RESERVED_7d = 0x7d,
+    _RESERVED_7e = 0x7e,
+    _RESERVED_7f = 0x7f,
+}
+impl ChCtrlSourcesel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> ChCtrlSourcesel {
+        unsafe { core::mem::transmute(val & 0x7f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for ChCtrlSourcesel {
+    #[inline(always)]
+    fn from(val: u8) -> ChCtrlSourcesel {
+        ChCtrlSourcesel::from_bits(val)
+    }
+}
+impl From<ChCtrlSourcesel> for u8 {
+    #[inline(always)]
+    fn from(val: ChCtrlSourcesel) -> u8 {
+        ChCtrlSourcesel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum ChLoc {
+    #[doc = "Location 0."]
+    Loc0 = 0x0,
+    #[doc = "Location 1."]
+    Loc1 = 0x01,
+    #[doc = "Location 2."]
+    Loc2 = 0x02,
+    #[doc = "Location 3."]
+    Loc3 = 0x03,
+    _RESERVED_4 = 0x04,
+    _RESERVED_5 = 0x05,
+    _RESERVED_6 = 0x06,
+    _RESERVED_7 = 0x07,
+    _RESERVED_8 = 0x08,
+    _RESERVED_9 = 0x09,
+    _RESERVED_a = 0x0a,
+    _RESERVED_b = 0x0b,
+    _RESERVED_c = 0x0c,
+    _RESERVED_d = 0x0d,
+    _RESERVED_e = 0x0e,
+    _RESERVED_f = 0x0f,
+    _RESERVED_10 = 0x10,
+    _RESERVED_11 = 0x11,
+    _RESERVED_12 = 0x12,
+    _RESERVED_13 = 0x13,
+    _RESERVED_14 = 0x14,
+    _RESERVED_15 = 0x15,
+    _RESERVED_16 = 0x16,
+    _RESERVED_17 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+    _RESERVED_20 = 0x20,
+    _RESERVED_21 = 0x21,
+    _RESERVED_22 = 0x22,
+    _RESERVED_23 = 0x23,
+    _RESERVED_24 = 0x24,
+    _RESERVED_25 = 0x25,
+    _RESERVED_26 = 0x26,
+    _RESERVED_27 = 0x27,
+    _RESERVED_28 = 0x28,
+    _RESERVED_29 = 0x29,
+    _RESERVED_2a = 0x2a,
+    _RESERVED_2b = 0x2b,
+    _RESERVED_2c = 0x2c,
+    _RESERVED_2d = 0x2d,
+    _RESERVED_2e = 0x2e,
+    _RESERVED_2f = 0x2f,
+    _RESERVED_30 = 0x30,
+    _RESERVED_31 = 0x31,
+    _RESERVED_32 = 0x32,
+    _RESERVED_33 = 0x33,
+    _RESERVED_34 = 0x34,
+    _RESERVED_35 = 0x35,
+    _RESERVED_36 = 0x36,
+    _RESERVED_37 = 0x37,
+    _RESERVED_38 = 0x38,
+    _RESERVED_39 = 0x39,
+    _RESERVED_3a = 0x3a,
+    _RESERVED_3b = 0x3b,
+    _RESERVED_3c = 0x3c,
+    _RESERVED_3d = 0x3d,
+    _RESERVED_3e = 0x3e,
+    _RESERVED_3f = 0x3f,
+}
+impl ChLoc {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> ChLoc {
+        unsafe { core::mem::transmute(val & 0x3f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for ChLoc {
+    #[inline(always)]
+    fn from(val: u8) -> ChLoc {
+        ChLoc::from_bits(val)
+    }
+}
+impl From<ChLoc> for u8 {
+    #[inline(always)]
+    fn from(val: ChLoc) -> u8 {
+        ChLoc::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum DmaReqPrssel {
+    #[doc = "PRS Channel 0 selected."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected."]
+    Prsch15 = 0x0f,
+}
+impl DmaReqPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> DmaReqPrssel {
+        unsafe { core::mem::transmute(val & 0x0f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for DmaReqPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> DmaReqPrssel {
+        DmaReqPrssel::from_bits(val)
+    }
+}
+impl From<DmaReqPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: DmaReqPrssel) -> u8 {
+        DmaReqPrssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Sevonprssel {
+    #[doc = "PRS Channel 0 selected."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected."]
+    Prsch15 = 0x0f,
+}
+impl Sevonprssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Sevonprssel {
+        unsafe { core::mem::transmute(val & 0x0f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Sevonprssel {
+    #[inline(always)]
+    fn from(val: u8) -> Sevonprssel {
+        Sevonprssel::from_bits(val)
+    }
+}
+impl From<Sevonprssel> for u8 {
+    #[inline(always)]
+    fn from(val: Sevonprssel) -> u8 {
+        Sevonprssel::to_bits(val)
+    }
+}

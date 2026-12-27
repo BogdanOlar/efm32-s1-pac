@@ -6,10 +6,7 @@ has aren't listed, except for enum variants, since a `match` has to handle them.
 
 FPUEH: missing
 Interrupt::FPUEH: missing
-fpueh::Fpueh: missing
-fpueh::regs::Ien: missing
-fpueh::regs::If: missing
-fpueh::regs::Ifs: missing
+fpueh::*: missing
 
 # efm32pg1b -> efm32jg1b: compiles, but the positions, values or sizes are different
 
@@ -73,10 +70,7 @@ prs::vals::ChCtrlSourcesel: Acmp0 6 -> 3, Acmp1 7 -> 4, Adc0 8 -> 5, Cmu 61 -> 1
 
 FPUEH: missing
 Interrupt::FPUEH: missing
-fpueh::Fpueh: missing
-fpueh::regs::Ien: missing
-fpueh::regs::If: missing
-fpueh::regs::Ifs: missing
+fpueh::*: missing
 
 # efm32pg12b -> efm32jg12b: compiles, but the positions, values or sizes are different
 
@@ -302,3 +296,168 @@ smu::regs::Ppupatd1.usart(): bit 8 -> 19
 smu::regs::Ppupatd1.wdog(): bit 12 -> 26
 smu::regs::Ppupatd1.wtimer(): bit 14 -> 28
 smu::vals::Periphid: Adc0 2 -> 4, Cmu 5 -> 8, Cryotimer 7 -> 9, Crypto0 8 -> 10, Csen 10 -> 11, Emu 13 -> 15, Fpueh 14 -> 17, Gpcrc 16 -> 18, Gpio 17 -> 19, I2c0 18 -> 20, I2c1 19 -> 21, Idac0 20 -> 23, Ldma 22 -> 26, Lesense 23 -> 27, Letimer0 24 -> 28, Leuart0 25 -> 30, Msc 21 -> 24, Pcnt0 27 -> 32, Pcnt1 28 -> 33, Pcnt2 29 -> 34, Prs 12 -> 13, Rmu 33 -> 36, Rtcc 34 -> 38, Smu 35 -> 40, Timer0 37 -> 41, Timer1 38 -> 42, Trng0 39 -> 48, Usart0 40 -> 51, Usart1 41 -> 52, Usart2 42 -> 53, Usart3 43 -> 54, Vdac0 11 -> 12, Wdog0 44 -> 58, Wdog1 45 -> 59, Wtimer0 46 -> 60, Wtimer1 47 -> 61
+
+# efm32gg11 -> efm32gg12b: doesn't compile
+
+ACMP3: missing
+ETH: missing
+I2C2: missing
+Interrupt::ETH: missing
+Interrupt::I2C2: missing
+Interrupt::TIMER4: missing
+Interrupt::TIMER5: missing
+Interrupt::TIMER6: missing
+Interrupt::USART5_RX: missing
+Interrupt::USART5_TX: missing
+Interrupt::WTIMER2: missing
+Interrupt::WTIMER3: missing
+TIMER4: missing
+TIMER5: missing
+TIMER6: missing
+USART5: missing
+WTIMER2: missing
+WTIMER3: missing
+adc::vals::ScanctrlxPrssel: missing Prsch16..Prsch23
+adc::vals::SinglectrlxPrssel: missing Prsch16..Prsch23
+can::vals::Rxloc: missing Loc7
+can::vals::Txloc: missing Loc7
+cmu::regs::Hfbusclken0.eth(): missing
+cmu::vals::Prsdownsel: missing Prsch16..Prsch23
+cmu::vals::Prsupsel: missing Prsch16..Prsch23
+csen::vals::Prssel: missing Prsch16..Prsch23
+ebi::vals::Adloc: missing Loc2
+emu::vals::Ram0ctrlRampowerdown: also has Blk1to3, Blk2to3, Blk3
+emu::vals::Ram0ctrlRampowerdown: missing Blk1to7, Blk2to7, Blk3to7, Blk4to7, Blk5to7, Blk6to7, Blk7
+emu::vals::Ram1ctrlRampowerdown: also has Blk0to3, Blk1to3, Blk2to3, Blk3
+emu::vals::Ram1ctrlRampowerdown: missing Blk0to7, Blk1to7, Blk2to7, Blk3to7, Blk4to7, Blk5to7, Blk6to7, Blk7
+eth::*: missing
+gpio::vals::Etmloc: missing Loc5
+gpio::vals::Extipsel: missing Portg, Porth, Porti
+idac::vals::Prssel: missing Prsch16..Prsch23
+ldma::regs::Chbusy.busy(): u32 -> u16
+ldma::regs::Chdone.chdone(): u32 -> u16
+ldma::regs::Chen.chen(): u32 -> u16
+ldma::regs::Dbghalt.dbghalt(): u32 -> u16
+ldma::regs::Ien.done(): u32 -> u16
+ldma::regs::If.done(): u32 -> u16
+ldma::regs::Ifs.done(): u32 -> u16
+ldma::regs::Linkload.linkload(): u32 -> u16
+ldma::regs::Reqclear.reqclear(): u32 -> u16
+ldma::regs::Reqdis.reqdis(): u32 -> u16
+ldma::regs::Reqpend.reqpend(): u32 -> u16
+ldma::regs::Swreq.swreq(): u32 -> u16
+ldma::vals::ChReqselSourcesel: also has Pdm
+ldma::vals::ChReqselSourcesel: missing I2c2, Timer4..Timer6, Usart5, Wtimer2..Wtimer3
+lesense::vals::DecctrlPrssel: missing Prsch16..Prsch23
+lesense::vals::Prssel: missing Prsch16..Prsch23
+letimer::vals::Prsclearsel: missing Prsch16..Prsch23
+letimer::vals::Prsstartsel: missing Prsch16..Prsch23
+letimer::vals::Prsstopsel: missing Prsch16..Prsch23
+leuart::vals::Rxprssel: missing Prsch16..Prsch23
+msc::regs::Ramctrl.ram2cacheen(): missing
+pcnt::vals::SPrssel: missing Prsch16..Prsch23
+pcnt::vals::Tccprssel: missing Prsch16..Prsch23
+prs::vals::ChCtrlSourcesel: also has Pdm
+prs::vals::ChCtrlSourcesel: missing Acmp3, Prsch16to23, Timer4..Timer6, Usart5, Wtimer2..Wtimer3
+prs::vals::DmaReqPrssel: missing Prsch16..Prsch23
+prs::vals::Sevonprssel: missing Prsch16..Prsch23
+qspi::vals::Qspiloc: missing Loc2
+rtcc::vals::CcCtrlPrsSel: missing Prsch16..Prsch23
+smu::regs::Ppupatd0.eth(): missing
+smu::vals::Periphid: also has Pdm
+smu::vals::Periphid: missing Acmp3, Eth, I2c2, Timer4..Timer6, Usart5, Wtimer2..Wtimer3
+timer::vals::CcCtrlPrsSel: missing Prsch16..Prsch23
+timer::vals::DtprsFsel: missing Prsch16..Prsch23
+timer::vals::Dtprssel: missing Prsch16..Prsch23
+trng::regs::Initwaitval.value(): u8 -> u16
+usart::vals::Clkprssel: missing Prsch16..Prsch23
+usart::vals::Ctsloc: missing Loc6
+usart::vals::Irprssel: missing Prsch16..Prsch23
+usart::vals::Rtsloc: missing Loc6
+usart::vals::Rxprssel: missing Prsch16..Prsch23
+usart::vals::Tsel: missing Prsch16..Prsch23
+vdac::vals::ChCtrlPrssel: missing Prsch16..Prsch23
+vdac::vals::OpaCtrlPrssel: missing Prsch16..Prsch23
+wdog::vals::PchPrsctrlPrssel: missing Prsch16..Prsch23
+
+# efm32gg11 -> efm32gg12b: compiles, but the positions, values or sizes are different
+
+cmu::regs::Hfbusclken0.gpcrc(): bit 8 -> 7
+cmu::regs::Hfbusclken0.gpio(): bit 5 -> 4
+cmu::regs::Hfbusclken0.ldma(): bit 7 -> 6
+cmu::regs::Hfbusclken0.prs(): bit 6 -> 5
+cmu::regs::Hfbusclken0.qspi0(): bit 9 -> 8
+cmu::regs::Hfbusclken0.sdio(): bit 4 -> 3
+cmu::regs::Hfbusclken0.usb(): bit 10 -> 9
+cmu::regs::Hfperclken0.acmp(): bit 13 -> 9
+cmu::regs::Hfperclken0.acmp(n): 4 -> 3 elements
+cmu::regs::Hfperclken0.adc(): bit 20 -> 14
+cmu::regs::Hfperclken0.cryotimer(): bit 22 -> 17
+cmu::regs::Hfperclken0.i2c(): bit 17 -> 12
+cmu::regs::Hfperclken0.i2c(n): 3 -> 2 elements
+cmu::regs::Hfperclken0.idac(): bit 23 -> 18
+cmu::regs::Hfperclken0.timer(): bit 0 -> 5
+cmu::regs::Hfperclken0.timer(n): 7 -> 4 elements
+cmu::regs::Hfperclken0.trng0(): bit 24 -> 19
+cmu::regs::Hfperclken0.usart(): bit 7 -> 0
+cmu::regs::Hfperclken0.usart(n): 6 -> 5 elements
+cmu::regs::Hfperclken1.can(): bit 6 -> 4
+cmu::regs::Hfperclken1.csen(): bit 9 -> 7
+cmu::regs::Hfperclken1.uart(): bit 4 -> 0
+cmu::regs::Hfperclken1.vdac(): bit 8 -> 6
+cmu::regs::Hfperclken1.wtimer(): bit 0 -> 2
+cmu::regs::Hfperclken1.wtimer(n): 4 -> 2 elements
+emu::regs::Em23pernoretaincmd.acmp_unlock(n): 4 -> 3 elements
+emu::regs::Em23pernoretaincmd.i2c_unlock(n): 3 -> 2 elements
+emu::regs::Em23pernoretainctrl.acmp_dis(n): 4 -> 3 elements
+emu::regs::Em23pernoretainctrl.i2c_dis(n): 3 -> 2 elements
+emu::regs::Em23pernoretainstatus.acmp_locked(n): 4 -> 3 elements
+emu::regs::Em23pernoretainstatus.i2c_locked(n): 3 -> 2 elements
+ldma::Ldma.ch(n): 24 -> 12 elements
+prs::Prs.ch_ctrl(n): 24 -> 16 elements
+prs::Prs.routeloc(n): 6 -> 4 elements
+prs::regs::Peek.ch_val(n): 24 -> 16 elements
+prs::regs::Routepen.ch_pen(n): 24 -> 16 elements
+prs::regs::Swlevel.ch_level(n): 24 -> 16 elements
+prs::regs::Swpulse.ch_pulse(n): 24 -> 16 elements
+prs::vals::ChCtrlSourcesel: Adc1 30 -> 29
+smu::regs::Ppupatd0.acmp(n): 4 -> 3 elements
+smu::regs::Ppupatd0.adc(): bit 4 -> 3
+smu::regs::Ppupatd0.can(): bit 6 -> 5
+smu::regs::Ppupatd0.cmu(): bit 8 -> 7
+smu::regs::Ppupatd0.cryotimer(): bit 9 -> 8
+smu::regs::Ppupatd0.crypto(): bit 10 -> 9
+smu::regs::Ppupatd0.csen(): bit 11 -> 10
+smu::regs::Ppupatd0.ebi(): bit 14 -> 13
+smu::regs::Ppupatd0.emu(): bit 15 -> 14
+smu::regs::Ppupatd0.fpueh(): bit 17 -> 15
+smu::regs::Ppupatd0.gpcrc(): bit 18 -> 16
+smu::regs::Ppupatd0.gpio(): bit 19 -> 17
+smu::regs::Ppupatd0.i2c(): bit 20 -> 18
+smu::regs::Ppupatd0.i2c(n): 3 -> 2 elements
+smu::regs::Ppupatd0.idac(): bit 23 -> 20
+smu::regs::Ppupatd0.lcd(): bit 25 -> 22
+smu::regs::Ppupatd0.ldma(): bit 26 -> 23
+smu::regs::Ppupatd0.lesense(): bit 27 -> 24
+smu::regs::Ppupatd0.letimer(): bit 28 -> 25
+smu::regs::Ppupatd0.leuart(): bit 30 -> 27
+smu::regs::Ppupatd0.msc(): bit 24 -> 21
+smu::regs::Ppupatd0.prs(): bit 13 -> 12
+smu::regs::Ppupatd0.vdac(): bit 12 -> 11
+smu::regs::Ppupatd1.qspi0(): bit 3 -> 4
+smu::regs::Ppupatd1.rmu(): bit 4 -> 5
+smu::regs::Ppupatd1.rtc(): bit 5 -> 6
+smu::regs::Ppupatd1.rtcc(): bit 6 -> 7
+smu::regs::Ppupatd1.sdio(): bit 7 -> 8
+smu::regs::Ppupatd1.smu(): bit 8 -> 9
+smu::regs::Ppupatd1.timer(): bit 9 -> 10
+smu::regs::Ppupatd1.timer(n): 7 -> 4 elements
+smu::regs::Ppupatd1.trng0(): bit 16 -> 14
+smu::regs::Ppupatd1.uart(): bit 17 -> 15
+smu::regs::Ppupatd1.usart(): bit 19 -> 17
+smu::regs::Ppupatd1.usart(n): 6 -> 5 elements
+smu::regs::Ppupatd1.usb(): bit 25 -> 22
+smu::regs::Ppupatd1.wdog(): bit 26 -> 23
+smu::regs::Ppupatd1.wtimer(): bit 28 -> 25
+smu::regs::Ppupatd1.wtimer(n): 4 -> 2 elements
+smu::vals::Periphid: Adc0 4 -> 3, Adc1 5 -> 4, Can0 6 -> 5, Can1 7 -> 6, Cmu 8 -> 7, Cryotimer 9 -> 8, Crypto0 10 -> 9, Csen 11 -> 10, Ebi 14 -> 13, Emu 15 -> 14, Fpueh 17 -> 15, Gpcrc 18 -> 16, Gpio 19 -> 17, I2c0 20 -> 18, I2c1 21 -> 19, Idac0 23 -> 20, Lcd 25 -> 22, Ldma 26 -> 23, Lesense 27 -> 24, Letimer0 28 -> 25, Letimer1 29 -> 26, Leuart0 30 -> 27, Leuart1 31 -> 28, Msc 24 -> 21, Prs 13 -> 12, Qspi0 35 -> 36, Rmu 36 -> 37, Rtc 37 -> 38, Rtcc 38 -> 39, Sdio 39 -> 40, Smu 40 -> 41, Timer0 41 -> 42, Timer1 42 -> 43, Timer2 43 -> 44, Timer3 44 -> 45, Trng0 48 -> 46, Uart0 49 -> 47, Uart1 50 -> 48, Usart0 51 -> 49, Usart1 52 -> 50, Usart2 53 -> 51, Usart3 54 -> 52, Usart4 55 -> 53, Usb 57 -> 54, Vdac0 12 -> 11, Wdog0 58 -> 55, Wdog1 59 -> 56, Wtimer0 60 -> 57, Wtimer1 61 -> 58
