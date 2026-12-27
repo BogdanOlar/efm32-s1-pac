@@ -118,7 +118,8 @@ GG11 also has peripherals which share the types of others, so that one driver ca
 | Path | Contents |
 |---|---|
 | `svd/<chip>.svd` | Vendor register descriptions. Keep them as they are, and fix problems in the transforms |
-| `svd/<chip>.yaml` | chiptool transforms. **This is where the API is shaped** |
+| `svd/common.yaml` | chiptool transforms for all of the chips. **This is where the API is shaped** |
+| `svd/<chip>.yaml` | Transforms which only this chip needs, if any. They run before the common ones |
 | `svd/check.py` | Checks that nothing of the SVD files got lost, and writes `svd/differences.txt`. Part of `update.sh` |
 | `svd/differences.txt` | Generated: what is different between the chips. Useful for code which supports both |
 | `src/<chip>/`, `src/common.rs` | **Generated: never edit by hand**, `update.sh` deletes or overwrites them |
@@ -154,8 +155,9 @@ and some errors (`erasing_op`), about generated code which is correct.
 
 ### Changing the transforms
 
-- The same peripheral must have the **same names and shape on both chips**, so that a HAL driver can support both. Apply a
-  change to both YAML files, unless the hardware is different.
+- The same peripheral must have the **same names and shape on all of the chips**, so that a HAL driver can support them. Make
+  changes in `common.yaml`. A transform which doesn't match anything on a chip is fine there. Only use the file of a chip when
+  the same pattern needs something else for it.
 - A peripheral has a number if any chip of the series has more than one of them, even where the SVD file doesn't have it
   (`CRYPTO0`). This is also for its interrupt and its DMA source, and its clock enable is an array.
 - Write patterns which don't depend on the number of instances: `timer\d+`, not `timer[01]`. They match the whole path, so
@@ -175,7 +177,7 @@ and some errors (`erasing_op`), about generated code which is correct.
 - Look at the diff of `svd/differences.txt`: a new line has to be a difference of the hardware.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.
-- If the interrupts change, update `device-<chip>.x` by hand: `update.sh` throws away the one which chiptool generates.
+- If the interrupts change, update `device-<chip>.x` by hand. chiptool writes its own one to `target/generate/<chip>/`.
 - Commit the transforms together with the generated code.
 
 ### Releases
@@ -204,6 +206,5 @@ as the EFM32GG, without a number) and Series 2 (such as the EFM32PG22) don't fit
 other drivers. The EFM32TG11B is in Series 1, but out of scope too: it has a Cortex-M0+, without the atomic operations which
 the HAL needs, 2 interrupt priority bits instead of 3, and one interrupt for each USART instead of two.
 
-Add `svd/<chip>.svd`, `svd/<chip>.yaml` (start from `efm32pg1b.yaml`) and `device-<chip>.x`, then the chip's name to:
-`Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh` (loop and `cargo check`), and
-the tables in `README.md` and in this file.
+Add `svd/<chip>.svd` and `device-<chip>.x`, then the chip's name to: `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and
+`compile_error!`s), `build.rs`, `update.sh` (`CHIPS`), `svd/check.py`, and the tables in `README.md` and in this file.

@@ -1,7 +1,13 @@
+# The transforms for all of the chips. A chip which needs its own ones has them in a file with its name, and they come first
+
 transforms:
   - !Sanitize
   - !DeleteFieldsets
-      from: .*
+      from:
+        include: .*
+        # Keep the types of the timer counter registers, so that they are used in the same way on all of the chips. On the
+        # EFM32PG1B, they don't fill the whole register (see TIMER and WTIMER)
+        exclude: "w?timer\\d+::regs::(Cnt|Topb?|Cc\\d+Ccv[pb]?)"
       useless: true
   - !CleanDescriptions
 
@@ -29,6 +35,31 @@ transforms:
       check: NoCheck
 
   # ===========================================================================
+  # ACMP
+  # ===========================================================================
+
+  # ACMP0 + ... + ACMPn -> acmp::Acmp
+  - !MergeBlocks
+      from: acmp\d+::Acmp\d+
+      to: acmp::Acmp
+      check: NoCheck
+  - !Rename
+      from: "acmp0::(.+)"
+      to: "acmp::$1"
+  - !Delete
+      from: "acmp[0-9].*"
+  # Hysteresis0 + Hysteresis1 -> Hysteresis
+  - !MergeFieldsets
+      from: "acmp::regs::Hysteresis(\\d+)"
+      to: "acmp::regs::Hysteresis"
+      check: NoCheck
+  # Hysteresis0Hyst + Hysteresis1Hyst -> HysteresisHyst
+  - !MergeEnums
+      from: "acmp::vals::Hysteresis(\\d+)Hyst"
+      to: "acmp::vals::HysteresisHyst"
+      check: Names
+
+  # ===========================================================================
   # ADC
   # ===========================================================================
 
@@ -44,29 +75,25 @@ transforms:
       from: "adc[0-9].*"
 
   # ===========================================================================
-  # ACMP
+  # CAN
   # ===========================================================================
 
-  # ACMP0 + ... + ACMPn -> acmp::Acmp
+  # CAN0 + ... + CANn -> can::Can
   - !MergeBlocks
-      from: acmp\d+::Acmp\d+
-      to: acmp::Acmp
+      from: can\d+::Can\d+
+      to: can::Can
       check: NoCheck
   - !Rename
-      from: "acmp0::(.+)"
-      to: "acmp::$1"
+      from: "can0::(.+)"
+      to: "can::$1"
   - !Delete
-      from: "acmp[0-9].*"
-  # Hysteresis0 + Hysteresis1 -> Hysteresis  
+      from: "can[0-9].*"
+  # merge the fieldsets of the two message interfaces (MIR0_*, MIR1_*)
   - !MergeFieldsets
-      from: "acmp::regs::Hysteresis(\\d+)"
-      to: "acmp::regs::Hysteresis"
+      from: "can::regs::Mir[01](.+)"
+      to: "can::regs::Mir0$1"
+      main: "can::regs::Mir0.*"
       check: NoCheck
-  # Hysteresis0Hyst + Hysteresis1Hyst -> HysteresisHyst
-  - !MergeEnums
-      from: "acmp::vals::Hysteresis(\\d+)Hyst"
-      to: "acmp::vals::HysteresisHyst"
-      check: Names
 
   # ===========================================================================
   # CMU
@@ -84,7 +111,7 @@ transforms:
   - !MakeFieldArray
     fieldsets: cmu::regs::Hfperclken0
     from: acmp\d+
-    to: acmp   
+    to: acmp
   - !MakeFieldArray
     fieldsets: cmu::regs::Hfperclken0
     from: i2c\d+
@@ -105,10 +132,25 @@ transforms:
     fieldsets: cmu::regs::Lfbclken0
     from: leuart\d+
     to: leuart
-  # `crypto` has no number here, see CRYPTO
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfperclken1
+    from: wtimer\d+
+    to: wtimer
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfperclken1
+    from: uart\d+
+    to: uart
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfperclken1
+    from: can\d+
+    to: can
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfperclken1
+    from: vdac\d+
+    to: vdac
   - !MakeFieldArray
     fieldsets: cmu::regs::Hfbusclken0
-    from: crypto
+    from: crypto\d*
     to: crypto
 
   # ===========================================================================
@@ -123,6 +165,16 @@ transforms:
   - !RenameInterrupts
       from: CRYPTO
       to: CRYPTO0
+  # CRYPTO0 + ... + CRYPTOn -> crypto::Crypto
+  - !MergeBlocks
+      from: crypto\d+::Crypto\d+
+      to: crypto::Crypto
+      check: NoCheck
+  - !Rename
+      from: "crypto0::(.+)"
+      to: "crypto::$1"
+  - !Delete
+      from: "crypto[0-9].*"
 
   # ===========================================================================
   # EMU
@@ -283,6 +335,35 @@ transforms:
       to: "loop_"
 
   # ===========================================================================
+  # LESENSE
+  # ===========================================================================
+
+  # collapse the flat CH0_*..CH15_* channel registers into a shared block
+  - !MakeBlock
+      blocks: "lesense::Lesense"
+      from: "ch(\\d+)_(.+)"
+      to_outer: "ch$1"
+      to_inner: "$2"
+      to_block: "lesense::Ch"
+  - !MergeFieldsets
+      from: "lesense::regs::Ch\\d+(.+)"
+      to: "lesense::regs::Ch0$1"
+      main: "lesense::regs::Ch0.*"
+      check: NoCheck
+  # collapse the flat ST0_*..ST31_* state registers into a shared block
+  - !MakeBlock
+      blocks: "lesense::Lesense"
+      from: "st(\\d+)_(.+)"
+      to_outer: "st$1"
+      to_inner: "$2"
+      to_block: "lesense::St"
+  - !MergeFieldsets
+      from: "lesense::regs::St\\d+(.+)"
+      to: "lesense::regs::St0$1"
+      main: "lesense::regs::St0.*"
+      check: NoCheck
+
+  # ===========================================================================
   # LETIMER
   # ===========================================================================
 
@@ -330,7 +411,7 @@ transforms:
   # ===========================================================================
   # PRS
   # ===========================================================================
-  
+
   # make arrays out of multiple register fields dealing with PRS channels
   - !MakeFieldArray
     fieldsets: prs::regs::Swpulse
@@ -365,8 +446,8 @@ transforms:
       from: "prs::vals::Ch(\\d+)Ctrl(.+)"
       to: "prs::vals::ChCtrl$2"
       check: Names
-  # The PRS channels as a source, in groups of 8. In the SVD files, PRSH is channels 8 to 15 on the EFM32PG1B, but 16 to 23
-  # on the EFM32GG11, where 8 to 15 are PRS. Use the same name for the same channels on all of the chips
+  # The PRS channels as a source, in groups of 8. Named after the channels, because PRSH isn't the same group on all of the
+  # chips: 8 to 15 on those with 12 channels, and 16 to 23 on the EFM32GG11, which renames it in efm32gg11.yaml
   - !RenameEnumVariants
       enum: prs::vals::ChCtrlSourcesel
       from: Prsl
@@ -380,6 +461,21 @@ transforms:
     blocks: prs::Prs
     from: ch\d+_ctrl
     to: ch_ctrl
+
+  # ===========================================================================
+  # QSPI
+  # ===========================================================================
+
+  # QSPI0 + ... + QSPIn -> qspi::Qspi
+  - !MergeBlocks
+      from: qspi\d+::Qspi\d+
+      to: qspi::Qspi
+      check: NoCheck
+  - !Rename
+      from: "qspi0::(.+)"
+      to: "qspi::$1"
+  - !Delete
+      from: "qspi[0-9].*"
 
   # ===========================================================================
   # RTCC
@@ -430,7 +526,7 @@ transforms:
       to: ret
 
   # ===========================================================================
-  # TIMER
+  # TIMER and WTIMER
   # ===========================================================================
 
   # TIMER0 + ... + TIMERn -> timer::Timer
@@ -443,6 +539,31 @@ transforms:
       to: "timer::$1"
   - !Delete
       from: "timer[0-9].*"
+  # WTIMER0 + ... + WTIMERn -> wtimer::Wtimer
+  - !MergeBlocks
+      from: wtimer\d+::Wtimer\d+
+      to: "wtimer::Wtimer"
+      check: NoCheck
+  - !Rename
+      from: "wtimer0::(.+)"
+      to: "wtimer::$1"
+  - !Delete
+      from: "wtimer[0-9].*"
+  # The WTIMERs are the same as the TIMERs, but 32 bits wide instead of 16: they share all of the types, except for the ones
+  # with counter values (see below), so that one driver can support both.  The enums have to be first: the types of the
+  # fields must be the same for the fieldsets to pass the check
+  - !MergeEnums
+      from: "w?timer::vals::(.+)"
+      to: "timer::vals::$1"
+      main: "timer::vals::.+"
+      check: Names
+  - !MergeFieldsets
+      from:
+        include: "w?timer::regs::(.+)"
+        exclude: "w?timer::regs::(Cnt|Topb?|Cc\\d+Ccv[pb]?)"
+      to: "timer::regs::$1"
+      main: "timer::regs::.+"
+      check: Names
   # TIMER CC: the CC1/CC2/CC3 fieldsets are identical copies of CC0 (same
   # fields and bit positions; only the per-instance enum names differ).  Merge
   # them into CC so all CC channels share one set of fieldset types.  This
@@ -452,6 +573,11 @@ transforms:
       to: "timer::regs::Cc$2"
       main: "timer::regs::Cc.*"
       check: NoCheck
+  - !MergeFieldsets
+      from: "wtimer::regs::Cc(\\d+)(.+)"
+      to: "wtimer::regs::Cc$2"
+      main: "wtimer::regs::Cc.*"
+      check: NoCheck
   # collapse the 4 flat CC0_*..CC3_* channel registers into a cluster.
   - !MakeBlock
       blocks: "timer::Timer"
@@ -459,9 +585,15 @@ transforms:
       to_outer: "cc$1"
       to_inner: "$2"
       to_block: "timer::Channel"
+  - !MakeBlock
+      blocks: "wtimer::Wtimer"
+      from: "cc(\\d+)_(.+)"
+      to_outer: "cc$1"
+      to_inner: "$2"
+      to_block: "wtimer::Channel"
   # Create a single cc register array with 4 elements
   - !MakeRegisterArray
-      blocks: timer::Timer
+      blocks: (timer::Timer|wtimer::Wtimer)
       from: cc\d+
       to: cc
   # cc0, cc1, cc2, cc3 -> cc array
@@ -512,21 +644,144 @@ transforms:
   - !Rename
       from: "timer::vals::CcCtrlPrssel"
       to: "timer::vals::CcCtrlPrsSel"
+  # The TIMERs are 16 bits wide, and the WTIMERs 32 bits (reference manual, 22.1).  They share the register descriptions, so
+  # the SVD has 32 bit fields for both.  Make the ones of the TIMERs 16 bit, same as on the EFM32PG1B.
+  - !DeleteFields
+      fieldset: timer::regs::Cnt
+      from: cnt
+  - !AddFields
+      fieldset: timer::regs::Cnt
+      fields:
+        - name: cnt
+          description: Counter Value.
+          bit_offset: 0
+          bit_size: 16
+  - !DeleteFields
+      fieldset: timer::regs::Top
+      from: top
+  - !AddFields
+      fieldset: timer::regs::Top
+      fields:
+        - name: top
+          description: Counter Top Value.
+          bit_offset: 0
+          bit_size: 16
+  - !DeleteFields
+      fieldset: timer::regs::Topb
+      from: topb
+  - !AddFields
+      fieldset: timer::regs::Topb
+      fields:
+        - name: topb
+          description: Counter Top Value Buffer.
+          bit_offset: 0
+          bit_size: 16
+  - !DeleteFields
+      fieldset: timer::regs::CcCcv
+      from: ccv
+  - !AddFields
+      fieldset: timer::regs::CcCcv
+      fields:
+        - name: ccv
+          description: CC Channel Value.
+          bit_offset: 0
+          bit_size: 16
+  - !DeleteFields
+      fieldset: timer::regs::CcCcvp
+      from: ccvp
+  - !AddFields
+      fieldset: timer::regs::CcCcvp
+      fields:
+        - name: ccvp
+          description: CC Channel Value Peek.
+          bit_offset: 0
+          bit_size: 16
+  - !DeleteFields
+      fieldset: timer::regs::CcCcvb
+      from: ccvb
+  - !AddFields
+      fieldset: timer::regs::CcCcvb
+      fields:
+        - name: ccvb
+          description: CC Channel Value Buffer.
+          bit_offset: 0
+          bit_size: 16
 
   # ===========================================================================
-  # USART
+  # TRNG
   # ===========================================================================
 
-  # USART0 + ... + USARTn -> usart::Usart
+  # TRNG0 + ... + TRNGn -> trng::Trng
   - !MergeBlocks
-      from: usart\d+::Usart\d+
+      from: trng\d+::Trng\d+
+      to: trng::Trng
+      check: NoCheck
+  - !Rename
+      from: "trng0::(.+)"
+      to: "trng::$1"
+  - !Delete
+      from: "trng[0-9].*"
+
+  # ===========================================================================
+  # USART and UART
+  # ===========================================================================
+
+  # USART0 + ... + USARTn + UART0 + ... + UARTn -> usart::Usart
+  # The UARTs have the same register map as the USARTs (reference manual, 20.4), so that one driver can support both
+  - !MergeBlocks
+      from: us?art\d+::Us?art\d+
       to: "usart::Usart"
+      main: usart0::Usart0
       check: NoCheck
   - !Rename
       from: "usart0::(.+)"
       to: "usart::$1"
   - !Delete
-      from: "usart[0-9].*"
+      from: "us?art[0-9].*"
+
+  # ===========================================================================
+  # USB
+  # ===========================================================================
+
+  # collapse the flat HC0_*..HC13_* host channel registers into a shared block
+  - !MakeBlock
+      blocks: "usb::Usb"
+      from: "hc(\\d+)_(.+)"
+      to_outer: "hc$1"
+      to_inner: "$2"
+      to_block: "usb::Hc"
+  - !MergeFieldsets
+      from: "usb::regs::Hc\\d+(.+)"
+      to: "usb::regs::Hc0$1"
+      main: "usb::regs::Hc0.*"
+      check: NoCheck
+
+  # ===========================================================================
+  # VDAC
+  # ===========================================================================
+
+  # VDAC0 + ... + VDACn -> vdac::Vdac
+  - !MergeBlocks
+      from: vdac\d+::Vdac\d+
+      to: vdac::Vdac
+      check: NoCheck
+  - !Rename
+      from: "vdac0::(.+)"
+      to: "vdac::$1"
+  - !Delete
+      from: "vdac[0-9].*"
+  # collapse the flat OPA0_*..OPA3_* op-amp registers into a shared block
+  - !MakeBlock
+      blocks: "vdac::Vdac"
+      from: "opa(\\d+)_(.+)"
+      to_outer: "opa$1"
+      to_inner: "$2"
+      to_block: "vdac::Opa"
+  - !MergeFieldsets
+      from: "vdac::regs::Opa\\d+(.+)"
+      to: "vdac::regs::Opa0$1"
+      main: "vdac::regs::Opa0.*"
+      check: NoCheck
 
   # ===========================================================================
   # WDOG
