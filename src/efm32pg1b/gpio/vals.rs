@@ -1,7 +1,7 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Extipinsel {
+pub enum Extipinsel0to3 {
     #[doc = "Pin 0."]
     Pin0 = 0x0,
     #[doc = "Pin 1."]
@@ -11,9 +11,9 @@ pub enum Extipinsel {
     #[doc = "Pin 3."]
     Pin3 = 0x03,
 }
-impl Extipinsel {
+impl Extipinsel0to3 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Extipinsel {
+    pub const fn from_bits(val: u8) -> Extipinsel0to3 {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -21,16 +21,121 @@ impl Extipinsel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Extipinsel {
+impl From<u8> for Extipinsel0to3 {
     #[inline(always)]
-    fn from(val: u8) -> Extipinsel {
-        Extipinsel::from_bits(val)
+    fn from(val: u8) -> Extipinsel0to3 {
+        Extipinsel0to3::from_bits(val)
     }
 }
-impl From<Extipinsel> for u8 {
+impl From<Extipinsel0to3> for u8 {
     #[inline(always)]
-    fn from(val: Extipinsel) -> u8 {
-        Extipinsel::to_bits(val)
+    fn from(val: Extipinsel0to3) -> u8 {
+        Extipinsel0to3::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Extipinsel12to15 {
+    #[doc = "Pin 12."]
+    Pin12 = 0x0,
+    #[doc = "Pin 13."]
+    Pin13 = 0x01,
+    #[doc = "Pin 14."]
+    Pin14 = 0x02,
+    #[doc = "Pin 15."]
+    Pin15 = 0x03,
+}
+impl Extipinsel12to15 {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Extipinsel12to15 {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Extipinsel12to15 {
+    #[inline(always)]
+    fn from(val: u8) -> Extipinsel12to15 {
+        Extipinsel12to15::from_bits(val)
+    }
+}
+impl From<Extipinsel12to15> for u8 {
+    #[inline(always)]
+    fn from(val: Extipinsel12to15) -> u8 {
+        Extipinsel12to15::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Extipinsel4to7 {
+    #[doc = "Pin 4."]
+    Pin4 = 0x0,
+    #[doc = "Pin 5."]
+    Pin5 = 0x01,
+    #[doc = "Pin 6."]
+    Pin6 = 0x02,
+    #[doc = "Pin 7."]
+    Pin7 = 0x03,
+}
+impl Extipinsel4to7 {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Extipinsel4to7 {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Extipinsel4to7 {
+    #[inline(always)]
+    fn from(val: u8) -> Extipinsel4to7 {
+        Extipinsel4to7::from_bits(val)
+    }
+}
+impl From<Extipinsel4to7> for u8 {
+    #[inline(always)]
+    fn from(val: Extipinsel4to7) -> u8 {
+        Extipinsel4to7::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Extipinsel8to11 {
+    #[doc = "Pin 8."]
+    Pin8 = 0x0,
+    #[doc = "Pin 9."]
+    Pin9 = 0x01,
+    #[doc = "Pin 10."]
+    Pin10 = 0x02,
+    #[doc = "Pin 11."]
+    Pin11 = 0x03,
+}
+impl Extipinsel8to11 {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Extipinsel8to11 {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Extipinsel8to11 {
+    #[inline(always)]
+    fn from(val: u8) -> Extipinsel8to11 {
+        Extipinsel8to11::from_bits(val)
+    }
+}
+impl From<Extipinsel8to11> for u8 {
+    #[inline(always)]
+    fn from(val: Extipinsel8to11) -> u8 {
+        Extipinsel8to11::to_bits(val)
     }
 }
 #[repr(u8)]

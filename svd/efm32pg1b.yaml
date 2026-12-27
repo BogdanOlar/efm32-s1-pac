@@ -14,8 +14,7 @@ transforms:
   - !MergeEnums
       from: ".+::vals::.*Lockkey"
       to: "msc::vals::Lockkey"
-      check: NoCheck
-      skip_unmergeable: true
+      check: Names
 
   # ===========================================================================
   # IFS/IFC fieldset merging: IFC is identical to IFS (same fields, same bit
@@ -67,8 +66,7 @@ transforms:
   - !MergeEnums
       from: "acmp::vals::Hysteresis(\\d+)Hyst"
       to: "acmp::vals::HysteresisHyst"
-      check: NoCheck
-      skip_unmergeable: true
+      check: Names
 
   # ===========================================================================
   # CMU
@@ -160,16 +158,29 @@ transforms:
   - !MergeEnums
       from: "gpio::vals::P[a-z]Mode[lh]Mode\\d+"
       to: "gpio::vals::Mode"
-      check: NoCheck
+      check: Names
   # merge the per-pin external interrupt select enums
   - !MergeEnums
       from: "gpio::vals::Extipsel\\d+"
       to: "gpio::vals::Extipsel"
-      check: NoCheck
+      check: Names
+  # The pin select values have a different meaning in each group of 4 interrupts: for interrupt 4, 0 selects pin 4
   - !MergeEnums
-      from: "gpio::vals::Extipinsel\\d+"
-      to: "gpio::vals::Extipinsel"
-      check: NoCheck
+      from: "gpio::vals::Extipinsel[0-3]"
+      to: "gpio::vals::Extipinsel0to3"
+      check: Names
+  - !MergeEnums
+      from: "gpio::vals::Extipinsel[4-7]"
+      to: "gpio::vals::Extipinsel4to7"
+      check: Names
+  - !MergeEnums
+      from: "gpio::vals::Extipinsel([89]|1[01])"
+      to: "gpio::vals::Extipinsel8to11"
+      check: Names
+  - !MergeEnums
+      from: "gpio::vals::Extipinsel1[2-5]"
+      to: "gpio::vals::Extipinsel12to15"
+      check: Names
   # mode0..mode7 -> mode array (MODEL), mode8..mode15 -> mode array (MODEH)
   - !MakeFieldArray
     fieldsets: gpio::regs::Mode[lh]
@@ -305,8 +316,7 @@ transforms:
   - !MergeEnums
       from: "prs::vals::Ch(\\d+)Ctrl(.+)"
       to: "prs::vals::ChCtrl$2"
-      check: NoCheck
-      skip_unmergeable: true
+      check: Names
   # Group all ChCtrl registers into an array
   - !MakeRegisterArray
     blocks: prs::Prs
@@ -347,8 +357,7 @@ transforms:
   - !MergeEnums
       from: "rtcc::vals::Cc(\\d+)(.+)"
       to: "rtcc::vals::Cc$2"
-      check: NoCheck
-      skip_unmergeable: true
+      check: Names
   # Fix names
   - !Rename
       from: "rtcc::vals::CcCtrlIcedge"
@@ -431,8 +440,7 @@ transforms:
   - !MergeEnums
       from: "timer::vals::Cc(\\d+)(.+)"
       to: "timer::vals::Cc$2"
-      check: NoCheck
-      skip_unmergeable: true
+      check: Names
   # Fix names
   - !Rename
       from: "timer::vals::Ccloc"
