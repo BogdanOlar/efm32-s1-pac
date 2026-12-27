@@ -762,26 +762,18 @@ impl Dtfault {
     #[doc = "DTI PRS 0 Fault."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtprs0f(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn dtprs_f(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DTI PRS 0 Fault."]
     #[inline(always)]
-    pub const fn set_dtprs0f(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "DTI PRS 1 Fault."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtprs1f(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI PRS 1 Fault."]
-    #[inline(always)]
-    pub const fn set_dtprs1f(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_dtprs_f(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DTI Debugger Fault."]
     #[must_use]
@@ -817,8 +809,8 @@ impl Default for Dtfault {
 impl core::fmt::Debug for Dtfault {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Dtfault")
-            .field("dtprs0f", &self.dtprs0f())
-            .field("dtprs1f", &self.dtprs1f())
+            .field("dtprs_f[0]", &self.dtprs_f(0usize))
+            .field("dtprs_f[1]", &self.dtprs_f(1usize))
             .field("dtdbgf", &self.dtdbgf())
             .field("dtlockupf", &self.dtlockupf())
             .finish()
@@ -829,9 +821,9 @@ impl defmt::Format for Dtfault {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dtfault {{ dtprs0f: {=bool:?}, dtprs1f: {=bool:?}, dtdbgf: {=bool:?}, dtlockupf: {=bool:?} }}",
-            self.dtprs0f(),
-            self.dtprs1f(),
+            "Dtfault {{ dtprs_f[0]: {=bool:?}, dtprs_f[1]: {=bool:?}, dtdbgf: {=bool:?}, dtlockupf: {=bool:?} }}",
+            self.dtprs_f(0usize),
+            self.dtprs_f(1usize),
             self.dtdbgf(),
             self.dtlockupf()
         )
@@ -845,26 +837,18 @@ impl Dtfaultc {
     #[doc = "DTI PRS0 Fault Clear."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtprs0fc(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn dtprs_fc(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DTI PRS0 Fault Clear."]
     #[inline(always)]
-    pub const fn set_dtprs0fc(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "DTI PRS1 Fault Clear."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtprs1fc(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI PRS1 Fault Clear."]
-    #[inline(always)]
-    pub const fn set_dtprs1fc(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_dtprs_fc(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DTI Debugger Fault Clear."]
     #[must_use]
@@ -900,8 +884,8 @@ impl Default for Dtfaultc {
 impl core::fmt::Debug for Dtfaultc {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Dtfaultc")
-            .field("dtprs0fc", &self.dtprs0fc())
-            .field("dtprs1fc", &self.dtprs1fc())
+            .field("dtprs_fc[0]", &self.dtprs_fc(0usize))
+            .field("dtprs_fc[1]", &self.dtprs_fc(1usize))
             .field("dtdbgfc", &self.dtdbgfc())
             .field("tlockupfc", &self.tlockupfc())
             .finish()
@@ -912,9 +896,9 @@ impl defmt::Format for Dtfaultc {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dtfaultc {{ dtprs0fc: {=bool:?}, dtprs1fc: {=bool:?}, dtdbgfc: {=bool:?}, tlockupfc: {=bool:?} }}",
-            self.dtprs0fc(),
-            self.dtprs1fc(),
+            "Dtfaultc {{ dtprs_fc[0]: {=bool:?}, dtprs_fc[1]: {=bool:?}, dtdbgfc: {=bool:?}, tlockupfc: {=bool:?} }}",
+            self.dtprs_fc(0usize),
+            self.dtprs_fc(1usize),
             self.dtdbgfc(),
             self.tlockupfc()
         )
@@ -928,26 +912,18 @@ impl Dtfc {
     #[doc = "DTI PRS Fault Source 0 Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtprs0fsel(&self) -> super::vals::Dtprs0fsel {
-        let val = (self.0 >> 0usize) & 0x1f;
-        super::vals::Dtprs0fsel::from_bits(val as u8)
+    pub const fn dtprs_fsel(&self, n: usize) -> super::vals::DtprsFsel {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x1f;
+        super::vals::DtprsFsel::from_bits(val as u8)
     }
     #[doc = "DTI PRS Fault Source 0 Select."]
     #[inline(always)]
-    pub const fn set_dtprs0fsel(&mut self, val: super::vals::Dtprs0fsel) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
-    }
-    #[doc = "DTI PRS Fault Source 1 Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtprs1fsel(&self) -> super::vals::Dtprs1fsel {
-        let val = (self.0 >> 8usize) & 0x1f;
-        super::vals::Dtprs1fsel::from_bits(val as u8)
-    }
-    #[doc = "DTI PRS Fault Source 1 Select."]
-    #[inline(always)]
-    pub const fn set_dtprs1fsel(&mut self, val: super::vals::Dtprs1fsel) {
-        self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
+    pub const fn set_dtprs_fsel(&mut self, n: usize, val: super::vals::DtprsFsel) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x1f << offs)) | (((val.to_bits() as u32) & 0x1f) << offs);
     }
     #[doc = "DTI Fault Action."]
     #[must_use]
@@ -964,26 +940,18 @@ impl Dtfc {
     #[doc = "DTI PRS 0 Fault Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtprs0fen(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn dtprs_fen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DTI PRS 0 Fault Enable."]
     #[inline(always)]
-    pub const fn set_dtprs0fen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-    #[doc = "DTI PRS 1 Fault Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtprs1fen(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI PRS 1 Fault Enable."]
-    #[inline(always)]
-    pub const fn set_dtprs1fen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+    pub const fn set_dtprs_fen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DTI Debugger Fault Enable."]
     #[must_use]
@@ -1019,11 +987,11 @@ impl Default for Dtfc {
 impl core::fmt::Debug for Dtfc {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Dtfc")
-            .field("dtprs0fsel", &self.dtprs0fsel())
-            .field("dtprs1fsel", &self.dtprs1fsel())
+            .field("dtprs_fsel[0]", &self.dtprs_fsel(0usize))
+            .field("dtprs_fsel[1]", &self.dtprs_fsel(1usize))
             .field("dtfa", &self.dtfa())
-            .field("dtprs0fen", &self.dtprs0fen())
-            .field("dtprs1fen", &self.dtprs1fen())
+            .field("dtprs_fen[0]", &self.dtprs_fen(0usize))
+            .field("dtprs_fen[1]", &self.dtprs_fen(1usize))
             .field("dtdbgfen", &self.dtdbgfen())
             .field("dtlockupfen", &self.dtlockupfen())
             .finish()
@@ -1034,12 +1002,12 @@ impl defmt::Format for Dtfc {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dtfc {{ dtprs0fsel: {:?}, dtprs1fsel: {:?}, dtfa: {:?}, dtprs0fen: {=bool:?}, dtprs1fen: {=bool:?}, dtdbgfen: {=bool:?}, dtlockupfen: {=bool:?} }}",
-            self.dtprs0fsel(),
-            self.dtprs1fsel(),
+            "Dtfc {{ dtprs_fsel[0]: {:?}, dtprs_fsel[1]: {:?}, dtfa: {:?}, dtprs_fen[0]: {=bool:?}, dtprs_fen[1]: {=bool:?}, dtdbgfen: {=bool:?}, dtlockupfen: {=bool:?} }}",
+            self.dtprs_fsel(0usize),
+            self.dtprs_fsel(1usize),
             self.dtfa(),
-            self.dtprs0fen(),
-            self.dtprs1fen(),
+            self.dtprs_fen(0usize),
+            self.dtprs_fen(1usize),
             self.dtdbgfen(),
             self.dtlockupfen()
         )
@@ -1090,74 +1058,34 @@ impl Dtogen {
     #[doc = "DTI CC0 Output Generation Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtogcc0en(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn dtogcc_en(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DTI CC0 Output Generation Enable."]
     #[inline(always)]
-    pub const fn set_dtogcc0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "DTI CC1 Output Generation Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtogcc1en(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI CC1 Output Generation Enable."]
-    #[inline(always)]
-    pub const fn set_dtogcc1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "DTI CC2 Output Generation Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtogcc2en(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI CC2 Output Generation Enable."]
-    #[inline(always)]
-    pub const fn set_dtogcc2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+    pub const fn set_dtogcc_en(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "DTI CDTI0 Output Generation Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn dtogcdti0en(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn dtogcdti_en(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DTI CDTI0 Output Generation Enable."]
     #[inline(always)]
-    pub const fn set_dtogcdti0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "DTI CDTI1 Output Generation Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtogcdti1en(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI CDTI1 Output Generation Enable."]
-    #[inline(always)]
-    pub const fn set_dtogcdti1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "DTI CDTI2 Output Generation Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dtogcdti2en(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DTI CDTI2 Output Generation Enable."]
-    #[inline(always)]
-    pub const fn set_dtogcdti2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_dtogcdti_en(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Dtogen {
@@ -1169,12 +1097,12 @@ impl Default for Dtogen {
 impl core::fmt::Debug for Dtogen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Dtogen")
-            .field("dtogcc0en", &self.dtogcc0en())
-            .field("dtogcc1en", &self.dtogcc1en())
-            .field("dtogcc2en", &self.dtogcc2en())
-            .field("dtogcdti0en", &self.dtogcdti0en())
-            .field("dtogcdti1en", &self.dtogcdti1en())
-            .field("dtogcdti2en", &self.dtogcdti2en())
+            .field("dtogcc_en[0]", &self.dtogcc_en(0usize))
+            .field("dtogcc_en[1]", &self.dtogcc_en(1usize))
+            .field("dtogcc_en[2]", &self.dtogcc_en(2usize))
+            .field("dtogcdti_en[0]", &self.dtogcdti_en(0usize))
+            .field("dtogcdti_en[1]", &self.dtogcdti_en(1usize))
+            .field("dtogcdti_en[2]", &self.dtogcdti_en(2usize))
             .finish()
     }
 }
@@ -1183,13 +1111,13 @@ impl defmt::Format for Dtogen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dtogen {{ dtogcc0en: {=bool:?}, dtogcc1en: {=bool:?}, dtogcc2en: {=bool:?}, dtogcdti0en: {=bool:?}, dtogcdti1en: {=bool:?}, dtogcdti2en: {=bool:?} }}",
-            self.dtogcc0en(),
-            self.dtogcc1en(),
-            self.dtogcc2en(),
-            self.dtogcdti0en(),
-            self.dtogcdti1en(),
-            self.dtogcdti2en()
+            "Dtogen {{ dtogcc_en[0]: {=bool:?}, dtogcc_en[1]: {=bool:?}, dtogcc_en[2]: {=bool:?}, dtogcdti_en[0]: {=bool:?}, dtogcdti_en[1]: {=bool:?}, dtogcdti_en[2]: {=bool:?} }}",
+            self.dtogcc_en(0usize),
+            self.dtogcc_en(1usize),
+            self.dtogcc_en(2usize),
+            self.dtogcdti_en(0usize),
+            self.dtogcdti_en(1usize),
+            self.dtogcdti_en(2usize)
         )
     }
 }
@@ -1709,15 +1637,15 @@ impl Routeloc2 {
     #[doc = "I/O Location."]
     #[must_use]
     #[inline(always)]
-    pub const fn cdti_loc(&self, n: usize) -> super::vals::Cdti0loc {
+    pub const fn cdti_loc(&self, n: usize) -> super::vals::CdtiLoc {
         assert!(n < 3usize);
         let offs = 0usize + n * 8usize;
         let val = (self.0 >> offs) & 0x3f;
-        super::vals::Cdti0loc::from_bits(val as u8)
+        super::vals::CdtiLoc::from_bits(val as u8)
     }
     #[doc = "I/O Location."]
     #[inline(always)]
-    pub const fn set_cdti_loc(&mut self, n: usize, val: super::vals::Cdti0loc) {
+    pub const fn set_cdti_loc(&mut self, n: usize, val: super::vals::CdtiLoc) {
         assert!(n < 3usize);
         let offs = 0usize + n * 8usize;
         self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
@@ -1867,146 +1795,50 @@ impl Status {
     #[doc = "CC0 CCVB Valid."]
     #[must_use]
     #[inline(always)]
-    pub const fn ccvbv0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn ccvbv(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CC0 CCVB Valid."]
     #[inline(always)]
-    pub const fn set_ccvbv0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "CC1 CCVB Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccvbv1(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC1 CCVB Valid."]
-    #[inline(always)]
-    pub const fn set_ccvbv1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "CC2 CCVB Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccvbv2(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC2 CCVB Valid."]
-    #[inline(always)]
-    pub const fn set_ccvbv2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "CC3 CCVB Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccvbv3(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC3 CCVB Valid."]
-    #[inline(always)]
-    pub const fn set_ccvbv3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_ccvbv(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CC0 Input Capture Valid."]
     #[must_use]
     #[inline(always)]
-    pub const fn icv0(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn icv(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CC0 Input Capture Valid."]
     #[inline(always)]
-    pub const fn set_icv0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-    }
-    #[doc = "CC1 Input Capture Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn icv1(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC1 Input Capture Valid."]
-    #[inline(always)]
-    pub const fn set_icv1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "CC2 Input Capture Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn icv2(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC2 Input Capture Valid."]
-    #[inline(always)]
-    pub const fn set_icv2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "CC3 Input Capture Valid."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn icv3(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC3 Input Capture Valid."]
-    #[inline(always)]
-    pub const fn set_icv3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_icv(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CC0 Polarity."]
     #[must_use]
     #[inline(always)]
-    pub const fn ccpol0(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
+    pub const fn ccpol(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 24usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CC0 Polarity."]
     #[inline(always)]
-    pub const fn set_ccpol0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-    #[doc = "CC1 Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccpol1(&self) -> bool {
-        let val = (self.0 >> 25usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC1 Polarity."]
-    #[inline(always)]
-    pub const fn set_ccpol1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-    }
-    #[doc = "CC2 Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccpol2(&self) -> bool {
-        let val = (self.0 >> 26usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC2 Polarity."]
-    #[inline(always)]
-    pub const fn set_ccpol2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-    }
-    #[doc = "CC3 Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ccpol3(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC3 Polarity."]
-    #[inline(always)]
-    pub const fn set_ccpol3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+    pub const fn set_ccpol(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 24usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Status {
@@ -2021,18 +1853,18 @@ impl core::fmt::Debug for Status {
             .field("running", &self.running())
             .field("dir", &self.dir())
             .field("topbv", &self.topbv())
-            .field("ccvbv0", &self.ccvbv0())
-            .field("ccvbv1", &self.ccvbv1())
-            .field("ccvbv2", &self.ccvbv2())
-            .field("ccvbv3", &self.ccvbv3())
-            .field("icv0", &self.icv0())
-            .field("icv1", &self.icv1())
-            .field("icv2", &self.icv2())
-            .field("icv3", &self.icv3())
-            .field("ccpol0", &self.ccpol0())
-            .field("ccpol1", &self.ccpol1())
-            .field("ccpol2", &self.ccpol2())
-            .field("ccpol3", &self.ccpol3())
+            .field("ccvbv[0]", &self.ccvbv(0usize))
+            .field("ccvbv[1]", &self.ccvbv(1usize))
+            .field("ccvbv[2]", &self.ccvbv(2usize))
+            .field("ccvbv[3]", &self.ccvbv(3usize))
+            .field("icv[0]", &self.icv(0usize))
+            .field("icv[1]", &self.icv(1usize))
+            .field("icv[2]", &self.icv(2usize))
+            .field("icv[3]", &self.icv(3usize))
+            .field("ccpol[0]", &self.ccpol(0usize))
+            .field("ccpol[1]", &self.ccpol(1usize))
+            .field("ccpol[2]", &self.ccpol(2usize))
+            .field("ccpol[3]", &self.ccpol(3usize))
             .finish()
     }
 }
@@ -2041,22 +1873,22 @@ impl defmt::Format for Status {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Status {{ running: {=bool:?}, dir: {=bool:?}, topbv: {=bool:?}, ccvbv0: {=bool:?}, ccvbv1: {=bool:?}, ccvbv2: {=bool:?}, ccvbv3: {=bool:?}, icv0: {=bool:?}, icv1: {=bool:?}, icv2: {=bool:?}, icv3: {=bool:?}, ccpol0: {=bool:?}, ccpol1: {=bool:?}, ccpol2: {=bool:?}, ccpol3: {=bool:?} }}",
+            "Status {{ running: {=bool:?}, dir: {=bool:?}, topbv: {=bool:?}, ccvbv[0]: {=bool:?}, ccvbv[1]: {=bool:?}, ccvbv[2]: {=bool:?}, ccvbv[3]: {=bool:?}, icv[0]: {=bool:?}, icv[1]: {=bool:?}, icv[2]: {=bool:?}, icv[3]: {=bool:?}, ccpol[0]: {=bool:?}, ccpol[1]: {=bool:?}, ccpol[2]: {=bool:?}, ccpol[3]: {=bool:?} }}",
             self.running(),
             self.dir(),
             self.topbv(),
-            self.ccvbv0(),
-            self.ccvbv1(),
-            self.ccvbv2(),
-            self.ccvbv3(),
-            self.icv0(),
-            self.icv1(),
-            self.icv2(),
-            self.icv3(),
-            self.ccpol0(),
-            self.ccpol1(),
-            self.ccpol2(),
-            self.ccpol3()
+            self.ccvbv(0usize),
+            self.ccvbv(1usize),
+            self.ccvbv(2usize),
+            self.ccvbv(3usize),
+            self.icv(0usize),
+            self.icv(1usize),
+            self.icv(2usize),
+            self.icv(3usize),
+            self.ccpol(0usize),
+            self.ccpol(1usize),
+            self.ccpol(2usize),
+            self.ccpol(3usize)
         )
     }
 }

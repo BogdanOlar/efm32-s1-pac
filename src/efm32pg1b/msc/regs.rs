@@ -803,26 +803,18 @@ impl Startup {
     #[doc = "Startup Delay 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn stdly0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+    pub const fn stdly(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 12usize;
+        let val = (self.0 >> offs) & 0x03ff;
         val as u16
     }
     #[doc = "Startup Delay 0."]
     #[inline(always)]
-    pub const fn set_stdly0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
-    }
-    #[doc = "Startup Delay 0."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stdly1(&self) -> u16 {
-        let val = (self.0 >> 12usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Startup Delay 0."]
-    #[inline(always)]
-    pub const fn set_stdly1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 12usize)) | (((val as u32) & 0x03ff) << 12usize);
+    pub const fn set_stdly(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 12usize;
+        self.0 = (self.0 & !(0x03ff << offs)) | (((val as u32) & 0x03ff) << offs);
     }
     #[doc = "Active Startup Wait."]
     #[must_use]
@@ -882,8 +874,8 @@ impl Default for Startup {
 impl core::fmt::Debug for Startup {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Startup")
-            .field("stdly0", &self.stdly0())
-            .field("stdly1", &self.stdly1())
+            .field("stdly[0]", &self.stdly(0usize))
+            .field("stdly[1]", &self.stdly(1usize))
             .field("astwait", &self.astwait())
             .field("stwsen", &self.stwsen())
             .field("stwsaen", &self.stwsaen())
@@ -896,9 +888,9 @@ impl defmt::Format for Startup {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Startup {{ stdly0: {=u16:?}, stdly1: {=u16:?}, astwait: {=bool:?}, stwsen: {=bool:?}, stwsaen: {=bool:?}, stws: {=u8:?} }}",
-            self.stdly0(),
-            self.stdly1(),
+            "Startup {{ stdly[0]: {=u16:?}, stdly[1]: {=u16:?}, astwait: {=bool:?}, stwsen: {=bool:?}, stwsaen: {=bool:?}, stws: {=u8:?} }}",
+            self.stdly(0usize),
+            self.stdly(1usize),
             self.astwait(),
             self.stwsen(),
             self.stwsaen(),
@@ -1111,14 +1103,18 @@ impl Writecmd {
     #[doc = "Mass Erase Region 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn erasemain0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn erasemain(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Mass Erase Region 0."]
     #[inline(always)]
-    pub const fn set_erasemain0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_erasemain(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clear WDATA State."]
     #[must_use]
@@ -1148,7 +1144,7 @@ impl core::fmt::Debug for Writecmd {
             .field("writeonce", &self.writeonce())
             .field("writetrig", &self.writetrig())
             .field("eraseabort", &self.eraseabort())
-            .field("erasemain0", &self.erasemain0())
+            .field("erasemain[0]", &self.erasemain(0usize))
             .field("clearwdata", &self.clearwdata())
             .finish()
     }
@@ -1158,14 +1154,14 @@ impl defmt::Format for Writecmd {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Writecmd {{ laddrim: {=bool:?}, erasepage: {=bool:?}, writeend: {=bool:?}, writeonce: {=bool:?}, writetrig: {=bool:?}, eraseabort: {=bool:?}, erasemain0: {=bool:?}, clearwdata: {=bool:?} }}",
+            "Writecmd {{ laddrim: {=bool:?}, erasepage: {=bool:?}, writeend: {=bool:?}, writeonce: {=bool:?}, writetrig: {=bool:?}, eraseabort: {=bool:?}, erasemain[0]: {=bool:?}, clearwdata: {=bool:?} }}",
             self.laddrim(),
             self.erasepage(),
             self.writeend(),
             self.writeonce(),
             self.writetrig(),
             self.eraseabort(),
-            self.erasemain0(),
+            self.erasemain(0usize),
             self.clearwdata()
         )
     }

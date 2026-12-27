@@ -1202,26 +1202,34 @@ impl Ien {
     #[doc = "VMONIO0FALL Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMONIO0FALL Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMONIO0RISE Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMONIO0RISE Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMONFVDDFALL Interrupt Enable."]
     #[must_use]
@@ -1371,8 +1379,8 @@ impl core::fmt::Debug for Ien {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -1392,15 +1400,15 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "Ien {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -1495,26 +1503,34 @@ impl If {
     #[doc = "VMON IOVDD0 Channel Fall."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel Fall."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON IOVDD0 Channel Rise."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel Rise."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON VDDFLASH Channel Fall."]
     #[must_use]
@@ -1664,8 +1680,8 @@ impl core::fmt::Debug for If {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -1685,15 +1701,15 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "If {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -1788,26 +1804,34 @@ impl Ifs {
     #[doc = "Set VMONIO0FALL Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set VMONIO0FALL Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set VMONIO0RISE Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set VMONIO0RISE Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set VMONFVDDFALL Interrupt Flag."]
     #[must_use]
@@ -1957,8 +1981,8 @@ impl core::fmt::Debug for Ifs {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -1978,15 +2002,15 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "Ifs {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -2242,14 +2266,18 @@ impl Status {
     #[doc = "VMON IOVDD0 Channel."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn vmonio(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel."]
     #[inline(always)]
-    pub const fn set_vmonio0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_vmonio(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON VDDFLASH Channel."]
     #[must_use]
@@ -2289,7 +2317,7 @@ impl core::fmt::Debug for Status {
             .field("vmonavdd", &self.vmonavdd())
             .field("vmonaltavdd", &self.vmonaltavdd())
             .field("vmondvdd", &self.vmondvdd())
-            .field("vmonio0", &self.vmonio0())
+            .field("vmonio[0]", &self.vmonio(0usize))
             .field("vmonfvdd", &self.vmonfvdd())
             .field("em4ioret", &self.em4ioret())
             .finish()
@@ -2300,12 +2328,12 @@ impl defmt::Format for Status {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Status {{ vmonrdy: {=bool:?}, vmonavdd: {=bool:?}, vmonaltavdd: {=bool:?}, vmondvdd: {=bool:?}, vmonio0: {=bool:?}, vmonfvdd: {=bool:?}, em4ioret: {=bool:?} }}",
+            "Status {{ vmonrdy: {=bool:?}, vmonavdd: {=bool:?}, vmonaltavdd: {=bool:?}, vmondvdd: {=bool:?}, vmonio[0]: {=bool:?}, vmonfvdd: {=bool:?}, em4ioret: {=bool:?} }}",
             self.vmonrdy(),
             self.vmonavdd(),
             self.vmonaltavdd(),
             self.vmondvdd(),
-            self.vmonio0(),
+            self.vmonio(0usize),
             self.vmonfvdd(),
             self.em4ioret()
         )
@@ -2774,8 +2802,8 @@ impl defmt::Format for Vmondvddctrl {
 #[doc = "VMON IOVDD0 Channel Control."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Vmonio0ctrl(pub u32);
-impl Vmonio0ctrl {
+pub struct VmonioCtrl(pub u32);
+impl VmonioCtrl {
     #[doc = "Enable."]
     #[must_use]
     #[inline(always)]
@@ -2849,15 +2877,15 @@ impl Vmonio0ctrl {
         self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
     }
 }
-impl Default for Vmonio0ctrl {
+impl Default for VmonioCtrl {
     #[inline(always)]
-    fn default() -> Vmonio0ctrl {
-        Vmonio0ctrl(0)
+    fn default() -> VmonioCtrl {
+        VmonioCtrl(0)
     }
 }
-impl core::fmt::Debug for Vmonio0ctrl {
+impl core::fmt::Debug for VmonioCtrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Vmonio0ctrl")
+        f.debug_struct("VmonioCtrl")
             .field("en", &self.en())
             .field("risewu", &self.risewu())
             .field("fallwu", &self.fallwu())
@@ -2868,11 +2896,11 @@ impl core::fmt::Debug for Vmonio0ctrl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Vmonio0ctrl {
+impl defmt::Format for VmonioCtrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Vmonio0ctrl {{ en: {=bool:?}, risewu: {=bool:?}, fallwu: {=bool:?}, retdis: {=bool:?}, thresfine: {=u8:?}, threscoarse: {=u8:?} }}",
+            "VmonioCtrl {{ en: {=bool:?}, risewu: {=bool:?}, fallwu: {=bool:?}, retdis: {=bool:?}, thresfine: {=u8:?}, threscoarse: {=u8:?} }}",
             self.en(),
             self.risewu(),
             self.fallwu(),

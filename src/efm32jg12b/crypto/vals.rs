@@ -35,6 +35,41 @@ impl From<Blocksize> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum CstatusV {
+    Ddata0 = 0x0,
+    Ddata1 = 0x01,
+    Ddata2 = 0x02,
+    Ddata3 = 0x03,
+    Ddata4 = 0x04,
+    Data0 = 0x05,
+    Data1 = 0x06,
+    Data2 = 0x07,
+}
+impl CstatusV {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> CstatusV {
+        unsafe { core::mem::transmute(val & 0x07) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for CstatusV {
+    #[inline(always)]
+    fn from(val: u8) -> CstatusV {
+        CstatusV::from_bits(val)
+    }
+}
+impl From<CstatusV> for u8 {
+    #[inline(always)]
+    fn from(val: CstatusV) -> u8 {
+        CstatusV::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Data0zero {
     _RESERVED_0 = 0x0,
     #[doc = "In DATA0 bits 0 to 31 are all zero."]
@@ -82,41 +117,6 @@ impl From<Data0zero> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dma0mode {
-    #[doc = "Target register is fully read/written during every DMA transaction."]
-    Full = 0x0,
-    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + necessary zero padding is read. Zero padding is automatically added when writing."]
-    Lenlimit = 0x01,
-    #[doc = "Target register is fully read/written during every DMA transaction. Bytewise DMA."]
-    Fullbyte = 0x02,
-    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + necessary zero padding is read. Bytewise DMA. Zero padding is automatically added when writing."]
-    Lenlimitbyte = 0x03,
-}
-impl Dma0mode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dma0mode {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Dma0mode {
-    #[inline(always)]
-    fn from(val: u8) -> Dma0mode {
-        Dma0mode::from_bits(val)
-    }
-}
-impl From<Dma0mode> for u8 {
-    #[inline(always)]
-    fn from(val: Dma0mode) -> u8 {
-        Dma0mode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Dma0rsel {
     Data0 = 0x0,
     Ddata0 = 0x01,
@@ -148,41 +148,6 @@ impl From<Dma0rsel> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dma1mode {
-    #[doc = "Target register is fully read/written during every DMA transaction."]
-    Full = 0x0,
-    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + 1 bytes + necessary zero padding is read. Zero padding is automatically added when writing."]
-    Lenlimit = 0x01,
-    #[doc = "Target register is fully read/written during every DMA transaction. Bytewise DMA."]
-    Fullbyte = 0x02,
-    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + 1 bytes + necessary zero padding is read. Bytewise DMA. Zero padding is automatically added when writing."]
-    Lenlimitbyte = 0x03,
-}
-impl Dma1mode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dma1mode {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Dma1mode {
-    #[inline(always)]
-    fn from(val: u8) -> Dma1mode {
-        Dma1mode::from_bits(val)
-    }
-}
-impl From<Dma1mode> for u8 {
-    #[inline(always)]
-    fn from(val: Dma1mode) -> u8 {
-        Dma1mode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Dma1rsel {
     Data1 = 0x0,
     Ddata1 = 0x01,
@@ -209,6 +174,41 @@ impl From<Dma1rsel> for u8 {
     #[inline(always)]
     fn from(val: Dma1rsel) -> u8 {
         Dma1rsel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum DmaMode {
+    #[doc = "Target register is fully read/written during every DMA transaction."]
+    Full = 0x0,
+    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + necessary zero padding is read. Zero padding is automatically added when writing."]
+    Lenlimit = 0x01,
+    #[doc = "Target register is fully read/written during every DMA transaction. Bytewise DMA."]
+    Fullbyte = 0x02,
+    #[doc = "Length Limited. When the current length, i.e. LENGTHA or LENGTHB indicates that there are less bytes available than the register size, only length + necessary zero padding is read. Bytewise DMA. Zero padding is automatically added when writing."]
+    Lenlimitbyte = 0x03,
+}
+impl DmaMode {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> DmaMode {
+        unsafe { core::mem::transmute(val & 0x03) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for DmaMode {
+    #[inline(always)]
+    fn from(val: u8) -> DmaMode {
+        DmaMode::from_bits(val)
+    }
+}
+impl From<DmaMode> for u8 {
+    #[inline(always)]
+    fn from(val: DmaMode) -> u8 {
+        DmaMode::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -370,75 +370,5 @@ impl From<Resultwidth> for u8 {
     #[inline(always)]
     fn from(val: Resultwidth) -> u8 {
         Resultwidth::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum V0 {
-    Ddata0 = 0x0,
-    Ddata1 = 0x01,
-    Ddata2 = 0x02,
-    Ddata3 = 0x03,
-    Ddata4 = 0x04,
-    Data0 = 0x05,
-    Data1 = 0x06,
-    Data2 = 0x07,
-}
-impl V0 {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> V0 {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for V0 {
-    #[inline(always)]
-    fn from(val: u8) -> V0 {
-        V0::from_bits(val)
-    }
-}
-impl From<V0> for u8 {
-    #[inline(always)]
-    fn from(val: V0) -> u8 {
-        V0::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum V1 {
-    Ddata0 = 0x0,
-    Ddata1 = 0x01,
-    Ddata2 = 0x02,
-    Ddata3 = 0x03,
-    Ddata4 = 0x04,
-    Data0 = 0x05,
-    Data1 = 0x06,
-    Data2 = 0x07,
-}
-impl V1 {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> V1 {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for V1 {
-    #[inline(always)]
-    fn from(val: u8) -> V1 {
-        V1::from_bits(val)
-    }
-}
-impl From<V1> for u8 {
-    #[inline(always)]
-    fn from(val: V1) -> u8 {
-        V1::to_bits(val)
     }
 }

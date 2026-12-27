@@ -36,23 +36,15 @@ impl LeTimer {
     }
     #[doc = "Compare Value Register 0."]
     #[inline(always)]
-    pub const fn comp0(self) -> crate::common::Reg<regs::Comp0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Compare Value Register 1."]
-    #[inline(always)]
-    pub const fn comp1(self) -> crate::common::Reg<regs::Comp1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    pub const fn comp(self, n: usize) -> crate::common::Reg<regs::Comp, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
     #[doc = "Repeat Counter Register 0."]
     #[inline(always)]
-    pub const fn rep0(self) -> crate::common::Reg<regs::Rep0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "Repeat Counter Register 1."]
-    #[inline(always)]
-    pub const fn rep1(self) -> crate::common::Reg<regs::Rep1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
+    pub const fn rep(self, n: usize) -> crate::common::Reg<regs::Rep, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 4usize) as _) }
     }
     #[doc = "Interrupt Flag Register."]
     #[inline(always)]

@@ -234,12 +234,12 @@ impl Cmu {
     }
     #[doc = "High Frequency Peripheral Clock Prescaler B Register."]
     #[inline(always)]
-    pub const fn hfperprescb(self) -> crate::common::Reg<regs::Hfperprescb, crate::common::RW> {
+    pub const fn hfperprescb(self) -> crate::common::Reg<regs::Hfperpresc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0118usize) as _) }
     }
     #[doc = "High Frequency Peripheral Clock Prescaler C Register."]
     #[inline(always)]
-    pub const fn hfperprescc(self) -> crate::common::Reg<regs::Hfperprescc, crate::common::RW> {
+    pub const fn hfperprescc(self) -> crate::common::Reg<regs::Hfperpresc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x011cusize) as _) }
     }
     #[doc = "Low Frequency a Prescaler Register 0 (Async Reg)."]

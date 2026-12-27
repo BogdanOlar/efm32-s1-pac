@@ -1697,37 +1697,37 @@ impl Scanctrl {
     #[doc = "Scan Sequence Resolution Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn res(&self) -> super::vals::ScanctrlRes {
+    pub const fn res(&self) -> super::vals::Res {
         let val = (self.0 >> 3usize) & 0x03;
-        super::vals::ScanctrlRes::from_bits(val as u8)
+        super::vals::Res::from_bits(val as u8)
     }
     #[doc = "Scan Sequence Resolution Select."]
     #[inline(always)]
-    pub const fn set_res(&mut self, val: super::vals::ScanctrlRes) {
+    pub const fn set_res(&mut self, val: super::vals::Res) {
         self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
     }
     #[doc = "Scan Sequence Reference Selection."]
     #[must_use]
     #[inline(always)]
-    pub const fn ref_(&self) -> super::vals::ScanctrlRef {
+    pub const fn ref_(&self) -> super::vals::Ref {
         let val = (self.0 >> 5usize) & 0x07;
-        super::vals::ScanctrlRef::from_bits(val as u8)
+        super::vals::Ref::from_bits(val as u8)
     }
     #[doc = "Scan Sequence Reference Selection."]
     #[inline(always)]
-    pub const fn set_ref_(&mut self, val: super::vals::ScanctrlRef) {
+    pub const fn set_ref_(&mut self, val: super::vals::Ref) {
         self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
     }
     #[doc = "Scan Acquisition Time."]
     #[must_use]
     #[inline(always)]
-    pub const fn at(&self) -> super::vals::ScanctrlAt {
+    pub const fn at(&self) -> super::vals::At {
         let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::ScanctrlAt::from_bits(val as u8)
+        super::vals::At::from_bits(val as u8)
     }
     #[doc = "Scan Acquisition Time."]
     #[inline(always)]
-    pub const fn set_at(&mut self, val: super::vals::ScanctrlAt) {
+    pub const fn set_at(&mut self, val: super::vals::At) {
         self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
     }
     #[doc = "Scan Sequence PRS Trigger Enable."]
@@ -1920,13 +1920,13 @@ impl Scanctrlx {
     #[doc = "REPDELAY Select for SCAN REP Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn repdelay(&self) -> super::vals::ScanctrlxRepdelay {
+    pub const fn repdelay(&self) -> super::vals::Repdelay {
         let val = (self.0 >> 29usize) & 0x07;
-        super::vals::ScanctrlxRepdelay::from_bits(val as u8)
+        super::vals::Repdelay::from_bits(val as u8)
     }
     #[doc = "REPDELAY Select for SCAN REP Mode."]
     #[inline(always)]
-    pub const fn set_repdelay(&mut self, val: super::vals::ScanctrlxRepdelay) {
+    pub const fn set_repdelay(&mut self, val: super::vals::Repdelay) {
         self.0 = (self.0 & !(0x07 << 29usize)) | (((val.to_bits() as u32) & 0x07) << 29usize);
     }
 }
@@ -2169,50 +2169,18 @@ impl Scaninputsel {
     #[doc = "Inputs Chosen for ADCn_INPUT7-ADCn_INPUT0 as Referred in SCANMASK."]
     #[must_use]
     #[inline(always)]
-    pub const fn input0to7sel(&self) -> super::vals::Input0to7sel {
-        let val = (self.0 >> 0usize) & 0x1f;
-        super::vals::Input0to7sel::from_bits(val as u8)
+    pub const fn inputsel(&self, n: usize) -> super::vals::Inputsel {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x1f;
+        super::vals::Inputsel::from_bits(val as u8)
     }
     #[doc = "Inputs Chosen for ADCn_INPUT7-ADCn_INPUT0 as Referred in SCANMASK."]
     #[inline(always)]
-    pub const fn set_input0to7sel(&mut self, val: super::vals::Input0to7sel) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT8-ADCn_INPUT15 as Referred in SCANMASK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input8to15sel(&self) -> super::vals::Input8to15sel {
-        let val = (self.0 >> 8usize) & 0x1f;
-        super::vals::Input8to15sel::from_bits(val as u8)
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT8-ADCn_INPUT15 as Referred in SCANMASK."]
-    #[inline(always)]
-    pub const fn set_input8to15sel(&mut self, val: super::vals::Input8to15sel) {
-        self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT16-ADCn_INPUT23 as Referred in SCANMASK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input16to23sel(&self) -> super::vals::Input16to23sel {
-        let val = (self.0 >> 16usize) & 0x1f;
-        super::vals::Input16to23sel::from_bits(val as u8)
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT16-ADCn_INPUT23 as Referred in SCANMASK."]
-    #[inline(always)]
-    pub const fn set_input16to23sel(&mut self, val: super::vals::Input16to23sel) {
-        self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT24-ADCn_INPUT31 as Referred in SCANMASK."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn input24to31sel(&self) -> super::vals::Input24to31sel {
-        let val = (self.0 >> 24usize) & 0x1f;
-        super::vals::Input24to31sel::from_bits(val as u8)
-    }
-    #[doc = "Inputs Chosen for ADCn_INPUT24-ADCn_INPUT31 as Referred in SCANMASK."]
-    #[inline(always)]
-    pub const fn set_input24to31sel(&mut self, val: super::vals::Input24to31sel) {
-        self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
+    pub const fn set_inputsel(&mut self, n: usize, val: super::vals::Inputsel) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x1f << offs)) | (((val.to_bits() as u32) & 0x1f) << offs);
     }
 }
 impl Default for Scaninputsel {
@@ -2224,10 +2192,10 @@ impl Default for Scaninputsel {
 impl core::fmt::Debug for Scaninputsel {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Scaninputsel")
-            .field("input0to7sel", &self.input0to7sel())
-            .field("input8to15sel", &self.input8to15sel())
-            .field("input16to23sel", &self.input16to23sel())
-            .field("input24to31sel", &self.input24to31sel())
+            .field("inputsel[0]", &self.inputsel(0usize))
+            .field("inputsel[1]", &self.inputsel(1usize))
+            .field("inputsel[2]", &self.inputsel(2usize))
+            .field("inputsel[3]", &self.inputsel(3usize))
             .finish()
     }
 }
@@ -2236,11 +2204,11 @@ impl defmt::Format for Scaninputsel {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Scaninputsel {{ input0to7sel: {:?}, input8to15sel: {:?}, input16to23sel: {:?}, input24to31sel: {:?} }}",
-            self.input0to7sel(),
-            self.input8to15sel(),
-            self.input16to23sel(),
-            self.input24to31sel()
+            "Scaninputsel {{ inputsel[0]: {:?}, inputsel[1]: {:?}, inputsel[2]: {:?}, inputsel[3]: {:?} }}",
+            self.inputsel(0usize),
+            self.inputsel(1usize),
+            self.inputsel(2usize),
+            self.inputsel(3usize)
         )
     }
 }
@@ -2252,97 +2220,97 @@ impl Scannegsel {
     #[doc = "Negative Input Select Register for ADCn_INPUT0 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input0negsel(&self) -> super::vals::Input0negsel {
+    pub const fn input0negsel(&self) -> super::vals::Input0to7negsel {
         let val = (self.0 >> 0usize) & 0x03;
-        super::vals::Input0negsel::from_bits(val as u8)
+        super::vals::Input0to7negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT0 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input0negsel(&mut self, val: super::vals::Input0negsel) {
+    pub const fn set_input0negsel(&mut self, val: super::vals::Input0to7negsel) {
         self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT2 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input2negsel(&self) -> super::vals::Input2negsel {
+    pub const fn input2negsel(&self) -> super::vals::Input0to7negsel {
         let val = (self.0 >> 2usize) & 0x03;
-        super::vals::Input2negsel::from_bits(val as u8)
+        super::vals::Input0to7negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT2 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input2negsel(&mut self, val: super::vals::Input2negsel) {
+    pub const fn set_input2negsel(&mut self, val: super::vals::Input0to7negsel) {
         self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT4 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input4negsel(&self) -> super::vals::Input4negsel {
+    pub const fn input4negsel(&self) -> super::vals::Input0to7negsel {
         let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Input4negsel::from_bits(val as u8)
+        super::vals::Input0to7negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT4 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input4negsel(&mut self, val: super::vals::Input4negsel) {
+    pub const fn set_input4negsel(&mut self, val: super::vals::Input0to7negsel) {
         self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT1 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input6negsel(&self) -> super::vals::Input6negsel {
+    pub const fn input6negsel(&self) -> super::vals::Input0to7negsel {
         let val = (self.0 >> 6usize) & 0x03;
-        super::vals::Input6negsel::from_bits(val as u8)
+        super::vals::Input0to7negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT1 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input6negsel(&mut self, val: super::vals::Input6negsel) {
+    pub const fn set_input6negsel(&mut self, val: super::vals::Input0to7negsel) {
         self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT9 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input9negsel(&self) -> super::vals::Input9negsel {
+    pub const fn input9negsel(&self) -> super::vals::Input8to15negsel {
         let val = (self.0 >> 8usize) & 0x03;
-        super::vals::Input9negsel::from_bits(val as u8)
+        super::vals::Input8to15negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT9 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input9negsel(&mut self, val: super::vals::Input9negsel) {
+    pub const fn set_input9negsel(&mut self, val: super::vals::Input8to15negsel) {
         self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT11 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input11negsel(&self) -> super::vals::Input11negsel {
+    pub const fn input11negsel(&self) -> super::vals::Input8to15negsel {
         let val = (self.0 >> 10usize) & 0x03;
-        super::vals::Input11negsel::from_bits(val as u8)
+        super::vals::Input8to15negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT11 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input11negsel(&mut self, val: super::vals::Input11negsel) {
+    pub const fn set_input11negsel(&mut self, val: super::vals::Input8to15negsel) {
         self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT13 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input13negsel(&self) -> super::vals::Input13negsel {
+    pub const fn input13negsel(&self) -> super::vals::Input8to15negsel {
         let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Input13negsel::from_bits(val as u8)
+        super::vals::Input8to15negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT13 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input13negsel(&mut self, val: super::vals::Input13negsel) {
+    pub const fn set_input13negsel(&mut self, val: super::vals::Input8to15negsel) {
         self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT15 in Differential Scan Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn input15negsel(&self) -> super::vals::Input15negsel {
+    pub const fn input15negsel(&self) -> super::vals::Input8to15negsel {
         let val = (self.0 >> 14usize) & 0x03;
-        super::vals::Input15negsel::from_bits(val as u8)
+        super::vals::Input8to15negsel::from_bits(val as u8)
     }
     #[doc = "Negative Input Select Register for ADCn_INPUT15 in Differential Scan Mode."]
     #[inline(always)]
-    pub const fn set_input15negsel(&mut self, val: super::vals::Input15negsel) {
+    pub const fn set_input15negsel(&mut self, val: super::vals::Input8to15negsel) {
         self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
     }
 }
@@ -2427,25 +2395,25 @@ impl Singlectrl {
     #[doc = "Single Channel Resolution Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn res(&self) -> super::vals::SinglectrlRes {
+    pub const fn res(&self) -> super::vals::Res {
         let val = (self.0 >> 3usize) & 0x03;
-        super::vals::SinglectrlRes::from_bits(val as u8)
+        super::vals::Res::from_bits(val as u8)
     }
     #[doc = "Single Channel Resolution Select."]
     #[inline(always)]
-    pub const fn set_res(&mut self, val: super::vals::SinglectrlRes) {
+    pub const fn set_res(&mut self, val: super::vals::Res) {
         self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
     }
     #[doc = "Single Channel Reference Selection."]
     #[must_use]
     #[inline(always)]
-    pub const fn ref_(&self) -> super::vals::SinglectrlRef {
+    pub const fn ref_(&self) -> super::vals::Ref {
         let val = (self.0 >> 5usize) & 0x07;
-        super::vals::SinglectrlRef::from_bits(val as u8)
+        super::vals::Ref::from_bits(val as u8)
     }
     #[doc = "Single Channel Reference Selection."]
     #[inline(always)]
-    pub const fn set_ref_(&mut self, val: super::vals::SinglectrlRef) {
+    pub const fn set_ref_(&mut self, val: super::vals::Ref) {
         self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
     }
     #[doc = "Single Channel Positive Input Selection."]
@@ -2475,13 +2443,13 @@ impl Singlectrl {
     #[doc = "Single Channel Acquisition Time."]
     #[must_use]
     #[inline(always)]
-    pub const fn at(&self) -> super::vals::SinglectrlAt {
+    pub const fn at(&self) -> super::vals::At {
         let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::SinglectrlAt::from_bits(val as u8)
+        super::vals::At::from_bits(val as u8)
     }
     #[doc = "Single Channel Acquisition Time."]
     #[inline(always)]
-    pub const fn set_at(&mut self, val: super::vals::SinglectrlAt) {
+    pub const fn set_at(&mut self, val: super::vals::At) {
         self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
     }
     #[doc = "Single Channel PRS Trigger Enable."]
@@ -2678,13 +2646,13 @@ impl Singlectrlx {
     #[doc = "REPDELAY Select for SINGLE REP Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn repdelay(&self) -> super::vals::SinglectrlxRepdelay {
+    pub const fn repdelay(&self) -> super::vals::Repdelay {
         let val = (self.0 >> 29usize) & 0x07;
-        super::vals::SinglectrlxRepdelay::from_bits(val as u8)
+        super::vals::Repdelay::from_bits(val as u8)
     }
     #[doc = "REPDELAY Select for SINGLE REP Mode."]
     #[inline(always)]
-    pub const fn set_repdelay(&mut self, val: super::vals::SinglectrlxRepdelay) {
+    pub const fn set_repdelay(&mut self, val: super::vals::Repdelay) {
         self.0 = (self.0 & !(0x07 << 29usize)) | (((val.to_bits() as u32) & 0x07) << 29usize);
     }
 }

@@ -1106,38 +1106,18 @@ impl Ien {
     #[doc = "TCMP0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn tcmp0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn tcmp(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "TCMP0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_tcmp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "TCMP1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp1(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "TCMP1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_tcmp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "TCMP2 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp2(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "TCMP2 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_tcmp2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_tcmp(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ien {
@@ -1163,9 +1143,9 @@ impl core::fmt::Debug for Ien {
             .field("ssm", &self.ssm())
             .field("ccf", &self.ccf())
             .field("txidle", &self.txidle())
-            .field("tcmp0", &self.tcmp0())
-            .field("tcmp1", &self.tcmp1())
-            .field("tcmp2", &self.tcmp2())
+            .field("tcmp[0]", &self.tcmp(0usize))
+            .field("tcmp[1]", &self.tcmp(1usize))
+            .field("tcmp[2]", &self.tcmp(2usize))
             .finish()
     }
 }
@@ -1174,7 +1154,7 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ txc: {=bool:?}, txbl: {=bool:?}, rxdatav: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp0: {=bool:?}, tcmp1: {=bool:?}, tcmp2: {=bool:?} }}",
+            "Ien {{ txc: {=bool:?}, txbl: {=bool:?}, rxdatav: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp[0]: {=bool:?}, tcmp[1]: {=bool:?}, tcmp[2]: {=bool:?} }}",
             self.txc(),
             self.txbl(),
             self.rxdatav(),
@@ -1189,9 +1169,9 @@ impl defmt::Format for Ien {
             self.ssm(),
             self.ccf(),
             self.txidle(),
-            self.tcmp0(),
-            self.tcmp1(),
-            self.tcmp2()
+            self.tcmp(0usize),
+            self.tcmp(1usize),
+            self.tcmp(2usize)
         )
     }
 }
@@ -1371,38 +1351,18 @@ impl If {
     #[doc = "Timer Comparator 0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn tcmp0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn tcmp(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Timer Comparator 0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_tcmp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "Timer Comparator 1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp1(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer Comparator 1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_tcmp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Timer Comparator 2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp2(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer Comparator 2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_tcmp2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_tcmp(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for If {
@@ -1428,9 +1388,9 @@ impl core::fmt::Debug for If {
             .field("ssm", &self.ssm())
             .field("ccf", &self.ccf())
             .field("txidle", &self.txidle())
-            .field("tcmp0", &self.tcmp0())
-            .field("tcmp1", &self.tcmp1())
-            .field("tcmp2", &self.tcmp2())
+            .field("tcmp[0]", &self.tcmp(0usize))
+            .field("tcmp[1]", &self.tcmp(1usize))
+            .field("tcmp[2]", &self.tcmp(2usize))
             .finish()
     }
 }
@@ -1439,7 +1399,7 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ txc: {=bool:?}, txbl: {=bool:?}, rxdatav: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp0: {=bool:?}, tcmp1: {=bool:?}, tcmp2: {=bool:?} }}",
+            "If {{ txc: {=bool:?}, txbl: {=bool:?}, rxdatav: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp[0]: {=bool:?}, tcmp[1]: {=bool:?}, tcmp[2]: {=bool:?} }}",
             self.txc(),
             self.txbl(),
             self.rxdatav(),
@@ -1454,9 +1414,9 @@ impl defmt::Format for If {
             self.ssm(),
             self.ccf(),
             self.txidle(),
-            self.tcmp0(),
-            self.tcmp1(),
-            self.tcmp2()
+            self.tcmp(0usize),
+            self.tcmp(1usize),
+            self.tcmp(2usize)
         )
     }
 }
@@ -1612,38 +1572,18 @@ impl Ifs {
     #[doc = "Set TCMP0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn tcmp0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn tcmp(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set TCMP0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_tcmp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "Set TCMP1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp1(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set TCMP1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_tcmp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Set TCMP2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmp2(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set TCMP2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_tcmp2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_tcmp(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 14usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ifs {
@@ -1667,9 +1607,9 @@ impl core::fmt::Debug for Ifs {
             .field("ssm", &self.ssm())
             .field("ccf", &self.ccf())
             .field("txidle", &self.txidle())
-            .field("tcmp0", &self.tcmp0())
-            .field("tcmp1", &self.tcmp1())
-            .field("tcmp2", &self.tcmp2())
+            .field("tcmp[0]", &self.tcmp(0usize))
+            .field("tcmp[1]", &self.tcmp(1usize))
+            .field("tcmp[2]", &self.tcmp(2usize))
             .finish()
     }
 }
@@ -1678,7 +1618,7 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ txc: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp0: {=bool:?}, tcmp1: {=bool:?}, tcmp2: {=bool:?} }}",
+            "Ifs {{ txc: {=bool:?}, rxfull: {=bool:?}, rxof: {=bool:?}, rxuf: {=bool:?}, txof: {=bool:?}, txuf: {=bool:?}, perr: {=bool:?}, ferr: {=bool:?}, mpaf: {=bool:?}, ssm: {=bool:?}, ccf: {=bool:?}, txidle: {=bool:?}, tcmp[0]: {=bool:?}, tcmp[1]: {=bool:?}, tcmp[2]: {=bool:?} }}",
             self.txc(),
             self.rxfull(),
             self.rxof(),
@@ -1691,9 +1631,9 @@ impl defmt::Format for Ifs {
             self.ssm(),
             self.ccf(),
             self.txidle(),
-            self.tcmp0(),
-            self.tcmp1(),
-            self.tcmp2()
+            self.tcmp(0usize),
+            self.tcmp(1usize),
+            self.tcmp(2usize)
         )
     }
 }
@@ -2309,26 +2249,18 @@ impl Rxdouble {
     #[doc = "RX Data 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdata0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn rxdata(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "RX Data 0."]
     #[inline(always)]
-    pub const fn set_rxdata0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "RX Data 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdata1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "RX Data 1."]
-    #[inline(always)]
-    pub const fn set_rxdata1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+    pub const fn set_rxdata(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
 impl Default for Rxdouble {
@@ -2340,8 +2272,8 @@ impl Default for Rxdouble {
 impl core::fmt::Debug for Rxdouble {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Rxdouble")
-            .field("rxdata0", &self.rxdata0())
-            .field("rxdata1", &self.rxdata1())
+            .field("rxdata[0]", &self.rxdata(0usize))
+            .field("rxdata[1]", &self.rxdata(1usize))
             .finish()
     }
 }
@@ -2350,9 +2282,9 @@ impl defmt::Format for Rxdouble {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Rxdouble {{ rxdata0: {=u8:?}, rxdata1: {=u8:?} }}",
-            self.rxdata0(),
-            self.rxdata1()
+            "Rxdouble {{ rxdata[0]: {=u8:?}, rxdata[1]: {=u8:?} }}",
+            self.rxdata(0usize),
+            self.rxdata(1usize)
         )
     }
 }
@@ -2364,74 +2296,50 @@ impl Rxdoublex {
     #[doc = "RX Data 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdata0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x01ff;
+    pub const fn rxdata(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01ff;
         val as u16
     }
     #[doc = "RX Data 0."]
     #[inline(always)]
-    pub const fn set_rxdata0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 0usize)) | (((val as u32) & 0x01ff) << 0usize);
+    pub const fn set_rxdata(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        self.0 = (self.0 & !(0x01ff << offs)) | (((val as u32) & 0x01ff) << offs);
     }
     #[doc = "Data Parity Error 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn perr0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn perr(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Data Parity Error 0."]
     #[inline(always)]
-    pub const fn set_perr0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+    pub const fn set_perr(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Data Framing Error 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn ferr0(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn ferr(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Data Framing Error 0."]
     #[inline(always)]
-    pub const fn set_ferr0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "RX Data 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdata1(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x01ff;
-        val as u16
-    }
-    #[doc = "RX Data 1."]
-    #[inline(always)]
-    pub const fn set_rxdata1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 16usize)) | (((val as u32) & 0x01ff) << 16usize);
-    }
-    #[doc = "Data Parity Error 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn perr1(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Data Parity Error 1."]
-    #[inline(always)]
-    pub const fn set_perr1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Data Framing Error 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ferr1(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Data Framing Error 1."]
-    #[inline(always)]
-    pub const fn set_ferr1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+    pub const fn set_ferr(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Rxdoublex {
@@ -2443,12 +2351,12 @@ impl Default for Rxdoublex {
 impl core::fmt::Debug for Rxdoublex {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Rxdoublex")
-            .field("rxdata0", &self.rxdata0())
-            .field("perr0", &self.perr0())
-            .field("ferr0", &self.ferr0())
-            .field("rxdata1", &self.rxdata1())
-            .field("perr1", &self.perr1())
-            .field("ferr1", &self.ferr1())
+            .field("rxdata[0]", &self.rxdata(0usize))
+            .field("rxdata[1]", &self.rxdata(1usize))
+            .field("perr[0]", &self.perr(0usize))
+            .field("perr[1]", &self.perr(1usize))
+            .field("ferr[0]", &self.ferr(0usize))
+            .field("ferr[1]", &self.ferr(1usize))
             .finish()
     }
 }
@@ -2457,13 +2365,13 @@ impl defmt::Format for Rxdoublex {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Rxdoublex {{ rxdata0: {=u16:?}, perr0: {=bool:?}, ferr0: {=bool:?}, rxdata1: {=u16:?}, perr1: {=bool:?}, ferr1: {=bool:?} }}",
-            self.rxdata0(),
-            self.perr0(),
-            self.ferr0(),
-            self.rxdata1(),
-            self.perr1(),
-            self.ferr1()
+            "Rxdoublex {{ rxdata[0]: {=u16:?}, rxdata[1]: {=u16:?}, perr[0]: {=bool:?}, perr[1]: {=bool:?}, ferr[0]: {=bool:?}, ferr[1]: {=bool:?} }}",
+            self.rxdata(0usize),
+            self.rxdata(1usize),
+            self.perr(0usize),
+            self.perr(1usize),
+            self.ferr(0usize),
+            self.ferr(1usize)
         )
     }
 }
@@ -2475,74 +2383,50 @@ impl Rxdoublexp {
     #[doc = "RX Data 0 Peek."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdatap0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x01ff;
+    pub const fn rxdatap(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01ff;
         val as u16
     }
     #[doc = "RX Data 0 Peek."]
     #[inline(always)]
-    pub const fn set_rxdatap0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 0usize)) | (((val as u32) & 0x01ff) << 0usize);
+    pub const fn set_rxdatap(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        self.0 = (self.0 & !(0x01ff << offs)) | (((val as u32) & 0x01ff) << offs);
     }
     #[doc = "Data Parity Error 0 Peek."]
     #[must_use]
     #[inline(always)]
-    pub const fn perrp0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn perrp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Data Parity Error 0 Peek."]
     #[inline(always)]
-    pub const fn set_perrp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+    pub const fn set_perrp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Data Framing Error 0 Peek."]
     #[must_use]
     #[inline(always)]
-    pub const fn ferrp0(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn ferrp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Data Framing Error 0 Peek."]
     #[inline(always)]
-    pub const fn set_ferrp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "RX Data 1 Peek."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdatap1(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x01ff;
-        val as u16
-    }
-    #[doc = "RX Data 1 Peek."]
-    #[inline(always)]
-    pub const fn set_rxdatap1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 16usize)) | (((val as u32) & 0x01ff) << 16usize);
-    }
-    #[doc = "Data Parity Error 1 Peek."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn perrp1(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Data Parity Error 1 Peek."]
-    #[inline(always)]
-    pub const fn set_perrp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Data Framing Error 1 Peek."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ferrp1(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Data Framing Error 1 Peek."]
-    #[inline(always)]
-    pub const fn set_ferrp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+    pub const fn set_ferrp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Rxdoublexp {
@@ -2554,12 +2438,12 @@ impl Default for Rxdoublexp {
 impl core::fmt::Debug for Rxdoublexp {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Rxdoublexp")
-            .field("rxdatap0", &self.rxdatap0())
-            .field("perrp0", &self.perrp0())
-            .field("ferrp0", &self.ferrp0())
-            .field("rxdatap1", &self.rxdatap1())
-            .field("perrp1", &self.perrp1())
-            .field("ferrp1", &self.ferrp1())
+            .field("rxdatap[0]", &self.rxdatap(0usize))
+            .field("rxdatap[1]", &self.rxdatap(1usize))
+            .field("perrp[0]", &self.perrp(0usize))
+            .field("perrp[1]", &self.perrp(1usize))
+            .field("ferrp[0]", &self.ferrp(0usize))
+            .field("ferrp[1]", &self.ferrp(1usize))
             .finish()
     }
 }
@@ -2568,13 +2452,13 @@ impl defmt::Format for Rxdoublexp {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Rxdoublexp {{ rxdatap0: {=u16:?}, perrp0: {=bool:?}, ferrp0: {=bool:?}, rxdatap1: {=u16:?}, perrp1: {=bool:?}, ferrp1: {=bool:?} }}",
-            self.rxdatap0(),
-            self.perrp0(),
-            self.ferrp0(),
-            self.rxdatap1(),
-            self.perrp1(),
-            self.ferrp1()
+            "Rxdoublexp {{ rxdatap[0]: {=u16:?}, rxdatap[1]: {=u16:?}, perrp[0]: {=bool:?}, perrp[1]: {=bool:?}, ferrp[0]: {=bool:?}, ferrp[1]: {=bool:?} }}",
+            self.rxdatap(0usize),
+            self.rxdatap(1usize),
+            self.perrp(0usize),
+            self.perrp(1usize),
+            self.ferrp(0usize),
+            self.ferrp(1usize)
         )
     }
 }
@@ -2832,8 +2716,8 @@ impl defmt::Format for Status {
 #[doc = "Used to Generate Interrupts and Various Delays."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Timecmp0(pub u32);
-impl Timecmp0 {
+pub struct Timecmp(pub u32);
+impl Timecmp {
     #[doc = "Timer Comparator 0."]
     #[must_use]
     #[inline(always)]
@@ -2849,25 +2733,25 @@ impl Timecmp0 {
     #[doc = "Timer Start Source."]
     #[must_use]
     #[inline(always)]
-    pub const fn tstart(&self) -> super::vals::Timecmp0Tstart {
+    pub const fn tstart(&self) -> super::vals::TimecmpTstart {
         let val = (self.0 >> 16usize) & 0x07;
-        super::vals::Timecmp0Tstart::from_bits(val as u8)
+        super::vals::TimecmpTstart::from_bits(val as u8)
     }
     #[doc = "Timer Start Source."]
     #[inline(always)]
-    pub const fn set_tstart(&mut self, val: super::vals::Timecmp0Tstart) {
+    pub const fn set_tstart(&mut self, val: super::vals::TimecmpTstart) {
         self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
     }
     #[doc = "Source Used to Disable Comparator 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn tstop(&self) -> super::vals::Timecmp0Tstop {
+    pub const fn tstop(&self) -> super::vals::TimecmpTstop {
         let val = (self.0 >> 20usize) & 0x07;
-        super::vals::Timecmp0Tstop::from_bits(val as u8)
+        super::vals::TimecmpTstop::from_bits(val as u8)
     }
     #[doc = "Source Used to Disable Comparator 0."]
     #[inline(always)]
-    pub const fn set_tstop(&mut self, val: super::vals::Timecmp0Tstop) {
+    pub const fn set_tstop(&mut self, val: super::vals::TimecmpTstop) {
         self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
     }
     #[doc = "Restart Timer on TCMP0."]
@@ -2883,15 +2767,15 @@ impl Timecmp0 {
         self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
     }
 }
-impl Default for Timecmp0 {
+impl Default for Timecmp {
     #[inline(always)]
-    fn default() -> Timecmp0 {
-        Timecmp0(0)
+    fn default() -> Timecmp {
+        Timecmp(0)
     }
 }
-impl core::fmt::Debug for Timecmp0 {
+impl core::fmt::Debug for Timecmp {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Timecmp0")
+        f.debug_struct("Timecmp")
             .field("tcmpval", &self.tcmpval())
             .field("tstart", &self.tstart())
             .field("tstop", &self.tstop())
@@ -2900,177 +2784,11 @@ impl core::fmt::Debug for Timecmp0 {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Timecmp0 {
+impl defmt::Format for Timecmp {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Timecmp0 {{ tcmpval: {=u8:?}, tstart: {:?}, tstop: {:?}, restarten: {=bool:?} }}",
-            self.tcmpval(),
-            self.tstart(),
-            self.tstop(),
-            self.restarten()
-        )
-    }
-}
-#[doc = "Used to Generate Interrupts and Various Delays."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Timecmp1(pub u32);
-impl Timecmp1 {
-    #[doc = "Timer Comparator 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmpval(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Timer Comparator 1."]
-    #[inline(always)]
-    pub const fn set_tcmpval(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Timer Start Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tstart(&self) -> super::vals::Timecmp1Tstart {
-        let val = (self.0 >> 16usize) & 0x07;
-        super::vals::Timecmp1Tstart::from_bits(val as u8)
-    }
-    #[doc = "Timer Start Source."]
-    #[inline(always)]
-    pub const fn set_tstart(&mut self, val: super::vals::Timecmp1Tstart) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Source Used to Disable Comparator 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tstop(&self) -> super::vals::Timecmp1Tstop {
-        let val = (self.0 >> 20usize) & 0x07;
-        super::vals::Timecmp1Tstop::from_bits(val as u8)
-    }
-    #[doc = "Source Used to Disable Comparator 1."]
-    #[inline(always)]
-    pub const fn set_tstop(&mut self, val: super::vals::Timecmp1Tstop) {
-        self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
-    }
-    #[doc = "Restart Timer on TCMP1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn restarten(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Restart Timer on TCMP1."]
-    #[inline(always)]
-    pub const fn set_restarten(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-}
-impl Default for Timecmp1 {
-    #[inline(always)]
-    fn default() -> Timecmp1 {
-        Timecmp1(0)
-    }
-}
-impl core::fmt::Debug for Timecmp1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Timecmp1")
-            .field("tcmpval", &self.tcmpval())
-            .field("tstart", &self.tstart())
-            .field("tstop", &self.tstop())
-            .field("restarten", &self.restarten())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Timecmp1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Timecmp1 {{ tcmpval: {=u8:?}, tstart: {:?}, tstop: {:?}, restarten: {=bool:?} }}",
-            self.tcmpval(),
-            self.tstart(),
-            self.tstop(),
-            self.restarten()
-        )
-    }
-}
-#[doc = "Used to Generate Interrupts and Various Delays."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Timecmp2(pub u32);
-impl Timecmp2 {
-    #[doc = "Timer Comparator 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tcmpval(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Timer Comparator 2."]
-    #[inline(always)]
-    pub const fn set_tcmpval(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Timer Start Source."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tstart(&self) -> super::vals::Timecmp2Tstart {
-        let val = (self.0 >> 16usize) & 0x07;
-        super::vals::Timecmp2Tstart::from_bits(val as u8)
-    }
-    #[doc = "Timer Start Source."]
-    #[inline(always)]
-    pub const fn set_tstart(&mut self, val: super::vals::Timecmp2Tstart) {
-        self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
-    }
-    #[doc = "Source Used to Disable Comparator 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn tstop(&self) -> super::vals::Timecmp2Tstop {
-        let val = (self.0 >> 20usize) & 0x07;
-        super::vals::Timecmp2Tstop::from_bits(val as u8)
-    }
-    #[doc = "Source Used to Disable Comparator 2."]
-    #[inline(always)]
-    pub const fn set_tstop(&mut self, val: super::vals::Timecmp2Tstop) {
-        self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
-    }
-    #[doc = "Restart Timer on TCMP2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn restarten(&self) -> bool {
-        let val = (self.0 >> 24usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Restart Timer on TCMP2."]
-    #[inline(always)]
-    pub const fn set_restarten(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-    }
-}
-impl Default for Timecmp2 {
-    #[inline(always)]
-    fn default() -> Timecmp2 {
-        Timecmp2(0)
-    }
-}
-impl core::fmt::Debug for Timecmp2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Timecmp2")
-            .field("tcmpval", &self.tcmpval())
-            .field("tstart", &self.tstart())
-            .field("tstop", &self.tstop())
-            .field("restarten", &self.restarten())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Timecmp2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Timecmp2 {{ tcmpval: {=u8:?}, tstart: {:?}, tstop: {:?}, restarten: {=bool:?} }}",
+            "Timecmp {{ tcmpval: {=u8:?}, tstart: {:?}, tstop: {:?}, restarten: {=bool:?} }}",
             self.tcmpval(),
             self.tstart(),
             self.tstop(),
@@ -3205,74 +2923,34 @@ impl Trigctrl {
     #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP0VAL."]
     #[must_use]
     #[inline(always)]
-    pub const fn txarx0en(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn txarx_en(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 7usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP0VAL."]
     #[inline(always)]
-    pub const fn set_txarx0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP1VAL."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txarx1en(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP1VAL."]
-    #[inline(always)]
-    pub const fn set_txarx1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP2VAL."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txarx2en(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Transmit Trigger After RX End of Frame Plus TCMP2VAL."]
-    #[inline(always)]
-    pub const fn set_txarx2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_txarx_en(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 7usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL0 Baud-times."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxatx0en(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
+    pub const fn rxatx_en(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 10usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL0 Baud-times."]
     #[inline(always)]
-    pub const fn set_rxatx0en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL1 Baud-times."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxatx1en(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL1 Baud-times."]
-    #[inline(always)]
-    pub const fn set_rxatx1en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL2 Baud-times."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxatx2en(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable Receive Trigger After TX End of Frame Plus TCMPVAL2 Baud-times."]
-    #[inline(always)]
-    pub const fn set_rxatx2en(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_rxatx_en(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 10usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Trigger PRS Channel Select."]
     #[must_use]
@@ -3299,12 +2977,12 @@ impl core::fmt::Debug for Trigctrl {
             .field("rxten", &self.rxten())
             .field("txten", &self.txten())
             .field("autotxten", &self.autotxten())
-            .field("txarx0en", &self.txarx0en())
-            .field("txarx1en", &self.txarx1en())
-            .field("txarx2en", &self.txarx2en())
-            .field("rxatx0en", &self.rxatx0en())
-            .field("rxatx1en", &self.rxatx1en())
-            .field("rxatx2en", &self.rxatx2en())
+            .field("txarx_en[0]", &self.txarx_en(0usize))
+            .field("txarx_en[1]", &self.txarx_en(1usize))
+            .field("txarx_en[2]", &self.txarx_en(2usize))
+            .field("rxatx_en[0]", &self.rxatx_en(0usize))
+            .field("rxatx_en[1]", &self.rxatx_en(1usize))
+            .field("rxatx_en[2]", &self.rxatx_en(2usize))
             .field("tsel", &self.tsel())
             .finish()
     }
@@ -3314,16 +2992,16 @@ impl defmt::Format for Trigctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Trigctrl {{ rxten: {=bool:?}, txten: {=bool:?}, autotxten: {=bool:?}, txarx0en: {=bool:?}, txarx1en: {=bool:?}, txarx2en: {=bool:?}, rxatx0en: {=bool:?}, rxatx1en: {=bool:?}, rxatx2en: {=bool:?}, tsel: {:?} }}",
+            "Trigctrl {{ rxten: {=bool:?}, txten: {=bool:?}, autotxten: {=bool:?}, txarx_en[0]: {=bool:?}, txarx_en[1]: {=bool:?}, txarx_en[2]: {=bool:?}, rxatx_en[0]: {=bool:?}, rxatx_en[1]: {=bool:?}, rxatx_en[2]: {=bool:?}, tsel: {:?} }}",
             self.rxten(),
             self.txten(),
             self.autotxten(),
-            self.txarx0en(),
-            self.txarx1en(),
-            self.txarx2en(),
-            self.rxatx0en(),
-            self.rxatx1en(),
-            self.rxatx2en(),
+            self.txarx_en(0usize),
+            self.txarx_en(1usize),
+            self.txarx_en(2usize),
+            self.rxatx_en(0usize),
+            self.rxatx_en(1usize),
+            self.rxatx_en(2usize),
             self.tsel()
         )
     }
@@ -3484,26 +3162,18 @@ impl Txdouble {
     #[doc = "TX Data."]
     #[must_use]
     #[inline(always)]
-    pub const fn txdata0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn txdata(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "TX Data."]
     #[inline(always)]
-    pub const fn set_txdata0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "TX Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txdata1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "TX Data."]
-    #[inline(always)]
-    pub const fn set_txdata1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+    pub const fn set_txdata(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
 impl Default for Txdouble {
@@ -3515,8 +3185,8 @@ impl Default for Txdouble {
 impl core::fmt::Debug for Txdouble {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Txdouble")
-            .field("txdata0", &self.txdata0())
-            .field("txdata1", &self.txdata1())
+            .field("txdata[0]", &self.txdata(0usize))
+            .field("txdata[1]", &self.txdata(1usize))
             .finish()
     }
 }
@@ -3525,9 +3195,9 @@ impl defmt::Format for Txdouble {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Txdouble {{ txdata0: {=u8:?}, txdata1: {=u8:?} }}",
-            self.txdata0(),
-            self.txdata1()
+            "Txdouble {{ txdata[0]: {=u8:?}, txdata[1]: {=u8:?} }}",
+            self.txdata(0usize),
+            self.txdata(1usize)
         )
     }
 }
@@ -3539,146 +3209,98 @@ impl Txdoublex {
     #[doc = "TX Data."]
     #[must_use]
     #[inline(always)]
-    pub const fn txdata0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x01ff;
+    pub const fn txdata(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01ff;
         val as u16
     }
     #[doc = "TX Data."]
     #[inline(always)]
-    pub const fn set_txdata0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 0usize)) | (((val as u32) & 0x01ff) << 0usize);
+    pub const fn set_txdata(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 16usize;
+        self.0 = (self.0 & !(0x01ff << offs)) | (((val as u32) & 0x01ff) << offs);
     }
     #[doc = "Unblock RX After Transmission."]
     #[must_use]
     #[inline(always)]
-    pub const fn ubrxat0(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
+    pub const fn ubrxat(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Unblock RX After Transmission."]
     #[inline(always)]
-    pub const fn set_ubrxat0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_ubrxat(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set TXTRI After Transmission."]
     #[must_use]
     #[inline(always)]
-    pub const fn txtriat0(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
+    pub const fn txtriat(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 12usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set TXTRI After Transmission."]
     #[inline(always)]
-    pub const fn set_txtriat0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_txtriat(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 12usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Transmit Data as Break."]
     #[must_use]
     #[inline(always)]
-    pub const fn txbreak0(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
+    pub const fn txbreak(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 13usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Transmit Data as Break."]
     #[inline(always)]
-    pub const fn set_txbreak0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+    pub const fn set_txbreak(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 13usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clear TXEN After Transmission."]
     #[must_use]
     #[inline(always)]
-    pub const fn txdisat0(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
+    pub const fn txdisat(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clear TXEN After Transmission."]
     #[inline(always)]
-    pub const fn set_txdisat0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+    pub const fn set_txdisat(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 14usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enable RX After Transmission."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxenat0(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn rxenat(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Enable RX After Transmission."]
     #[inline(always)]
-    pub const fn set_rxenat0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "TX Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txdata1(&self) -> u16 {
-        let val = (self.0 >> 16usize) & 0x01ff;
-        val as u16
-    }
-    #[doc = "TX Data."]
-    #[inline(always)]
-    pub const fn set_txdata1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x01ff << 16usize)) | (((val as u32) & 0x01ff) << 16usize);
-    }
-    #[doc = "Unblock RX After Transmission."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ubrxat1(&self) -> bool {
-        let val = (self.0 >> 27usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Unblock RX After Transmission."]
-    #[inline(always)]
-    pub const fn set_ubrxat1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-    }
-    #[doc = "Set TXTRI After Transmission."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txtriat1(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set TXTRI After Transmission."]
-    #[inline(always)]
-    pub const fn set_txtriat1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "Transmit Data as Break."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txbreak1(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Transmit Data as Break."]
-    #[inline(always)]
-    pub const fn set_txbreak1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-    }
-    #[doc = "Clear TXEN After Transmission."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txdisat1(&self) -> bool {
-        let val = (self.0 >> 30usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear TXEN After Transmission."]
-    #[inline(always)]
-    pub const fn set_txdisat1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-    }
-    #[doc = "Enable RX After Transmission."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxenat1(&self) -> bool {
-        let val = (self.0 >> 31usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Enable RX After Transmission."]
-    #[inline(always)]
-    pub const fn set_rxenat1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+    pub const fn set_rxenat(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 15usize + n * 16usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Txdoublex {
@@ -3690,18 +3312,18 @@ impl Default for Txdoublex {
 impl core::fmt::Debug for Txdoublex {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Txdoublex")
-            .field("txdata0", &self.txdata0())
-            .field("ubrxat0", &self.ubrxat0())
-            .field("txtriat0", &self.txtriat0())
-            .field("txbreak0", &self.txbreak0())
-            .field("txdisat0", &self.txdisat0())
-            .field("rxenat0", &self.rxenat0())
-            .field("txdata1", &self.txdata1())
-            .field("ubrxat1", &self.ubrxat1())
-            .field("txtriat1", &self.txtriat1())
-            .field("txbreak1", &self.txbreak1())
-            .field("txdisat1", &self.txdisat1())
-            .field("rxenat1", &self.rxenat1())
+            .field("txdata[0]", &self.txdata(0usize))
+            .field("txdata[1]", &self.txdata(1usize))
+            .field("ubrxat[0]", &self.ubrxat(0usize))
+            .field("ubrxat[1]", &self.ubrxat(1usize))
+            .field("txtriat[0]", &self.txtriat(0usize))
+            .field("txtriat[1]", &self.txtriat(1usize))
+            .field("txbreak[0]", &self.txbreak(0usize))
+            .field("txbreak[1]", &self.txbreak(1usize))
+            .field("txdisat[0]", &self.txdisat(0usize))
+            .field("txdisat[1]", &self.txdisat(1usize))
+            .field("rxenat[0]", &self.rxenat(0usize))
+            .field("rxenat[1]", &self.rxenat(1usize))
             .finish()
     }
 }
@@ -3710,19 +3332,19 @@ impl defmt::Format for Txdoublex {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Txdoublex {{ txdata0: {=u16:?}, ubrxat0: {=bool:?}, txtriat0: {=bool:?}, txbreak0: {=bool:?}, txdisat0: {=bool:?}, rxenat0: {=bool:?}, txdata1: {=u16:?}, ubrxat1: {=bool:?}, txtriat1: {=bool:?}, txbreak1: {=bool:?}, txdisat1: {=bool:?}, rxenat1: {=bool:?} }}",
-            self.txdata0(),
-            self.ubrxat0(),
-            self.txtriat0(),
-            self.txbreak0(),
-            self.txdisat0(),
-            self.rxenat0(),
-            self.txdata1(),
-            self.ubrxat1(),
-            self.txtriat1(),
-            self.txbreak1(),
-            self.txdisat1(),
-            self.rxenat1()
+            "Txdoublex {{ txdata[0]: {=u16:?}, txdata[1]: {=u16:?}, ubrxat[0]: {=bool:?}, ubrxat[1]: {=bool:?}, txtriat[0]: {=bool:?}, txtriat[1]: {=bool:?}, txbreak[0]: {=bool:?}, txbreak[1]: {=bool:?}, txdisat[0]: {=bool:?}, txdisat[1]: {=bool:?}, rxenat[0]: {=bool:?}, rxenat[1]: {=bool:?} }}",
+            self.txdata(0usize),
+            self.txdata(1usize),
+            self.ubrxat(0usize),
+            self.ubrxat(1usize),
+            self.txtriat(0usize),
+            self.txtriat(1usize),
+            self.txbreak(0usize),
+            self.txbreak(1usize),
+            self.txdisat(0usize),
+            self.txdisat(1usize),
+            self.rxenat(0usize),
+            self.rxenat(1usize)
         )
     }
 }

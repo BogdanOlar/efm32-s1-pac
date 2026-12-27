@@ -12,3 +12,9 @@ transforms:
       enum: PRS::vals::CH\d+_CTRL_SOURCESEL
       from: PRSH
       to: PRSCH16TO23
+  # The pin locations of the PRS channels: channels 0 to 3 have the most of them here (see PRS in common.yaml)
+  - !MergeEnums
+      from: PRS::vals::CH\d+LOC
+      to: PRS::vals::CHLOC
+      main: PRS::vals::CH0LOC
+      check: NoCheck

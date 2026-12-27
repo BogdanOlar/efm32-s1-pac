@@ -31,18 +31,9 @@ impl Prs {
     }
     #[doc = "I/O Routing Location Register."]
     #[inline(always)]
-    pub const fn routeloc0(self) -> crate::common::Reg<regs::Routeloc0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "I/O Routing Location Register."]
-    #[inline(always)]
-    pub const fn routeloc1(self) -> crate::common::Reg<regs::Routeloc1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "I/O Routing Location Register."]
-    #[inline(always)]
-    pub const fn routeloc2(self) -> crate::common::Reg<regs::Routeloc2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    pub const fn routeloc(self, n: usize) -> crate::common::Reg<regs::Routeloc, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
     #[doc = "Control Register."]
     #[inline(always)]
@@ -51,13 +42,9 @@ impl Prs {
     }
     #[doc = "DMA Request 0 Register."]
     #[inline(always)]
-    pub const fn dmareq0(self) -> crate::common::Reg<regs::DmaReq, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "DMA Request 1 Register."]
-    #[inline(always)]
-    pub const fn dmareq1(self) -> crate::common::Reg<regs::DmaReq, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
+    pub const fn dmareq(self, n: usize) -> crate::common::Reg<regs::DmaReq, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize + n * 4usize) as _) }
     }
     #[doc = "PRS Channel Values."]
     #[inline(always)]

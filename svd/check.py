@@ -59,6 +59,13 @@ WITHOUT_ENUM = [
     ("efm32gg11", r"CAN\d\.TRANSREQ\.TXRQSTOUT"),
 ]
 
+# Fields with the enum of a larger one on purpose: (pattern for the chips, field). It has to have all of their values, with
+# the same names, but can have more of them
+MORE_VARIANTS = [
+    # A location is only a number in a table of the datasheet, and each channel has another number of them
+    (r"efm32.+", r"PRS\.ROUTELOC\d\.CH\d+LOC"),
+]
+
 # Names which are different from the SVD file on purpose: (pattern for the chips, "interrupt" or the field of the enum,
 # {SVD name: PAC name})
 RENAMED = [
@@ -67,6 +74,8 @@ RENAMED = [
     # PRSH is another group of channels on each chip
     (r"efm32[pj]g12?b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRSH": "PRSCH8TO15"}),
     ("efm32gg11", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRS": "PRSCH8TO15", "PRSH": "PRSCH16TO23"}),
+    # The comparator which the register is for: they have the same type
+    (r"efm32.+", r"US?ART\d\.TIMECMP\d\.TSTOP", {"TCMP0": "TCMP", "TCMP1": "TCMP", "TCMP2": "TCMP"}),
 ]
 
 ACCESS = {"read-only": "Read", "write-only": "Write", "read-write": "ReadWrite"}
@@ -210,6 +219,8 @@ def check_svd(chip, ir):
                     problems.append(f"{field_name}: lost its enum")
                 elif values:
                     variants = {v["value"]: normalized(v["name"]) for v in ir.enums[field["enum"]]["variants"]}
+                    if listed(MORE_VARIANTS, chip, field_name):
+                        variants = {value: name for value, name in variants.items() if value in values}
                     if values != variants:
                         problems.append(f"{field_name}: {field['enum']} has other names or values")
             if not listed(WIDER, chip, name):

@@ -73,7 +73,9 @@ fn GPIO_EVEN() {
 - Repeated registers and fields are arrays, where the transforms make them so: `GPIO.port(n)`, `TIMER0.cc(n)`,
   `LDMA.ch(n)`, `set_mode(n, ..)`.
 - Array indices start at 0, also where the numbers in the manual start at 1: `USB.dieptxf(0)` is `USB_DIEPTXF1`,
-  `ETH.specaddr(0)` is `ETH_SPECADDR1`, and `ETH.spectype(0)` is `ETH_SPECTYPE1`.
+  `ETH.specaddr(0)` is `ETH_SPECADDR1`, and `ETH.spectype(0)` is `ETH_SPECTYPE1`. If the fields are in more than one register,
+  they start at 0 in each of them: pin 8 is `modeh()` and `set_mode(0, ..)`, and PRS channel 5 is `PRS.routeloc(1)` and
+  `set_ch_loc(1, ..)`.
 - `USB.diep(n)` and `USB.doep(n)` have the number of the endpoint, same as the bits in `DAINT`. The manual is different: its
   `USB_DIEP0_CTL` is endpoint 1, and only `USB_DIEP0CTL` is endpoint 0. The `mps` field of endpoint 0 isn't in bytes, it has
   the values of `usb::vals::Ep0Mps`.
@@ -181,7 +183,12 @@ and some errors (`erasing_op`), about generated code which is correct.
   channels 8 to 15 on PG1B, but 16 to 23 on GG11, so the PAC has `Prsch8to15` and `Prsch16to23` instead.
 - The order matters: a transform sees the names which the ones above it produced.
 - Merge enums with `check: Names`, which fails if the names or values of the variants are different. If they only have the
-  values in common, don't merge them.
+  values in common, don't merge them. The only exception is `ChLoc`, the pin locations of the PRS: some channels have fewer
+  of them, but a location is only a number in a table. Values with a meaning of their own stay separate, such as the clocks in
+  `Clkoutsel2`.
+- The index of an array has to be the same number everywhere, on all of the chips. This is why `aport0xreq` and `em4wu0`
+  aren't arrays: the IDAC starts with `aport1xreq`, and the EFM32PG1B has no `em4wu2`. If all of the numbers are there, but
+  not evenly spaced, use `mode: Cursed`.
 - Merge the enums first, then the fieldsets which use them, also with `check: Names`, and make the arrays at the end. Blocks
   need `check: NoCheck`, because the types inside of them have different names until they are merged too, and so do fieldsets
   if their enums aren't merged before. Compare them in the SVD files first.
@@ -191,7 +198,8 @@ and some errors (`erasing_op`), about generated code which is correct.
   removes the peripherals which use a deleted block, without any error.
 - `svd/check.py` finds what got lost, and enums which got other names or values, but not bad names. If something has to
   be different from the SVD file, add it to a list in the script, with the reason: `INTENDED` for fields, `WIDER` for registers
-  with the type of a larger one, `WITHOUT_ENUM`, and `RENAMED` for interrupts and enum values.
+  with the type of a larger one, `MORE_VARIANTS` for enums of a larger one, `WITHOUT_ENUM`, and `RENAMED` for interrupts and
+  enum values.
 - Look at the diff of `svd/differences.txt`: a new line has to be a difference of the hardware.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.

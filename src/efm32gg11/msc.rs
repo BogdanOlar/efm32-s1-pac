@@ -140,13 +140,11 @@ impl Msc {
     }
     #[doc = "RAM ECC Error Address Register."]
     #[inline(always)]
-    pub const fn rameccaddr(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0108usize) as _) }
-    }
-    #[doc = "RAM1 ECC Error Address Register."]
-    #[inline(always)]
-    pub const fn ram1eccaddr(self) -> crate::common::Reg<u32, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x010cusize) as _) }
+    pub const fn ram_eccaddr(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
+        assert!(n < 2usize);
+        unsafe {
+            crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0108usize + n * 4usize) as _)
+        }
     }
 }
 pub mod regs;

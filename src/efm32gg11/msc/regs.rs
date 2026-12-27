@@ -525,50 +525,34 @@ impl Eccctrl {
     #[doc = "RAM ECC Write Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn rameccewen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn ram_eccewen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM ECC Write Enable."]
     #[inline(always)]
-    pub const fn set_rameccewen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+    pub const fn set_ram_eccewen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "RAM ECC Check Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn rameccchken(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn ram_eccchken(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM ECC Check Enable."]
     #[inline(always)]
-    pub const fn set_rameccchken(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "RAM1 ECC Write Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1eccewen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 ECC Write Enable."]
-    #[inline(always)]
-    pub const fn set_ram1eccewen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "RAM1 ECC Check Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1eccchken(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 ECC Check Enable."]
-    #[inline(always)]
-    pub const fn set_ram1eccchken(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_ram_eccchken(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Eccctrl {
@@ -580,10 +564,10 @@ impl Default for Eccctrl {
 impl core::fmt::Debug for Eccctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Eccctrl")
-            .field("rameccewen", &self.rameccewen())
-            .field("rameccchken", &self.rameccchken())
-            .field("ram1eccewen", &self.ram1eccewen())
-            .field("ram1eccchken", &self.ram1eccchken())
+            .field("ram_eccewen[0]", &self.ram_eccewen(0usize))
+            .field("ram_eccewen[1]", &self.ram_eccewen(1usize))
+            .field("ram_eccchken[0]", &self.ram_eccchken(0usize))
+            .field("ram_eccchken[1]", &self.ram_eccchken(1usize))
             .finish()
     }
 }
@@ -592,11 +576,11 @@ impl defmt::Format for Eccctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Eccctrl {{ rameccewen: {=bool:?}, rameccchken: {=bool:?}, ram1eccewen: {=bool:?}, ram1eccchken: {=bool:?} }}",
-            self.rameccewen(),
-            self.rameccchken(),
-            self.ram1eccewen(),
-            self.ram1eccchken()
+            "Eccctrl {{ ram_eccewen[0]: {=bool:?}, ram_eccewen[1]: {=bool:?}, ram_eccchken[0]: {=bool:?}, ram_eccchken[1]: {=bool:?} }}",
+            self.ram_eccewen(0usize),
+            self.ram_eccewen(1usize),
+            self.ram_eccchken(0usize),
+            self.ram_eccchken(1usize)
         )
     }
 }
@@ -704,50 +688,34 @@ impl Ien {
     #[doc = "RAMERR1B Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr1b(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn ram_err1b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAMERR1B Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ramerr1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_ram_err1b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "RAMERR2B Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr2b(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn ram_err2b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAMERR2B Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_ramerr2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "RAM1ERR1B Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err1b(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1ERR1B Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ram1err1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "RAM1ERR2B Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err2b(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1ERR2B Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_ram1err2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_ram_err2b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ien {
@@ -767,10 +735,10 @@ impl core::fmt::Debug for Ien {
             .field("icacherr", &self.icacherr())
             .field("wdataov", &self.wdataov())
             .field("lvewrite", &self.lvewrite())
-            .field("ramerr1b", &self.ramerr1b())
-            .field("ramerr2b", &self.ramerr2b())
-            .field("ram1err1b", &self.ram1err1b())
-            .field("ram1err2b", &self.ram1err2b())
+            .field("ram_err1b[0]", &self.ram_err1b(0usize))
+            .field("ram_err1b[1]", &self.ram_err1b(1usize))
+            .field("ram_err2b[0]", &self.ram_err2b(0usize))
+            .field("ram_err2b[1]", &self.ram_err2b(1usize))
             .finish()
     }
 }
@@ -779,7 +747,7 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ramerr1b: {=bool:?}, ramerr2b: {=bool:?}, ram1err1b: {=bool:?}, ram1err2b: {=bool:?} }}",
+            "Ien {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ram_err1b[0]: {=bool:?}, ram_err1b[1]: {=bool:?}, ram_err2b[0]: {=bool:?}, ram_err2b[1]: {=bool:?} }}",
             self.erase(),
             self.write(),
             self.chof(),
@@ -788,10 +756,10 @@ impl defmt::Format for Ien {
             self.icacherr(),
             self.wdataov(),
             self.lvewrite(),
-            self.ramerr1b(),
-            self.ramerr2b(),
-            self.ram1err1b(),
-            self.ram1err2b()
+            self.ram_err1b(0usize),
+            self.ram_err1b(1usize),
+            self.ram_err2b(0usize),
+            self.ram_err2b(1usize)
         )
     }
 }
@@ -899,50 +867,34 @@ impl If {
     #[doc = "RAM 1-bit ECC Error Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr1b(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn ram_err1b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM 1-bit ECC Error Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ramerr1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_ram_err1b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "RAM 2-bit ECC Error Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr2b(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn ram_err2b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM 2-bit ECC Error Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ramerr2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "RAM1 1-bit ECC Error Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err1b(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 1-bit ECC Error Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ram1err1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "RAM1 2-bit ECC Error Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err2b(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 2-bit ECC Error Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ram1err2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_ram_err2b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for If {
@@ -962,10 +914,10 @@ impl core::fmt::Debug for If {
             .field("icacherr", &self.icacherr())
             .field("wdataov", &self.wdataov())
             .field("lvewrite", &self.lvewrite())
-            .field("ramerr1b", &self.ramerr1b())
-            .field("ramerr2b", &self.ramerr2b())
-            .field("ram1err1b", &self.ram1err1b())
-            .field("ram1err2b", &self.ram1err2b())
+            .field("ram_err1b[0]", &self.ram_err1b(0usize))
+            .field("ram_err1b[1]", &self.ram_err1b(1usize))
+            .field("ram_err2b[0]", &self.ram_err2b(0usize))
+            .field("ram_err2b[1]", &self.ram_err2b(1usize))
             .finish()
     }
 }
@@ -974,7 +926,7 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ramerr1b: {=bool:?}, ramerr2b: {=bool:?}, ram1err1b: {=bool:?}, ram1err2b: {=bool:?} }}",
+            "If {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ram_err1b[0]: {=bool:?}, ram_err1b[1]: {=bool:?}, ram_err2b[0]: {=bool:?}, ram_err2b[1]: {=bool:?} }}",
             self.erase(),
             self.write(),
             self.chof(),
@@ -983,10 +935,10 @@ impl defmt::Format for If {
             self.icacherr(),
             self.wdataov(),
             self.lvewrite(),
-            self.ramerr1b(),
-            self.ramerr2b(),
-            self.ram1err1b(),
-            self.ram1err2b()
+            self.ram_err1b(0usize),
+            self.ram_err1b(1usize),
+            self.ram_err2b(0usize),
+            self.ram_err2b(1usize)
         )
     }
 }
@@ -1094,50 +1046,34 @@ impl Ifs {
     #[doc = "Set RAMERR1B Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr1b(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
+    pub const fn ram_err1b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set RAMERR1B Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ramerr1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_ram_err1b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set RAMERR2B Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramerr2b(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn ram_err2b(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set RAMERR2B Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_ramerr2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "Set RAM1ERR1B Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err1b(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set RAM1ERR1B Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ram1err1b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "Set RAM1ERR2B Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1err2b(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set RAM1ERR2B Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_ram1err2b(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_ram_err2b(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 17usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ifs {
@@ -1157,10 +1093,10 @@ impl core::fmt::Debug for Ifs {
             .field("icacherr", &self.icacherr())
             .field("wdataov", &self.wdataov())
             .field("lvewrite", &self.lvewrite())
-            .field("ramerr1b", &self.ramerr1b())
-            .field("ramerr2b", &self.ramerr2b())
-            .field("ram1err1b", &self.ram1err1b())
-            .field("ram1err2b", &self.ram1err2b())
+            .field("ram_err1b[0]", &self.ram_err1b(0usize))
+            .field("ram_err1b[1]", &self.ram_err1b(1usize))
+            .field("ram_err2b[0]", &self.ram_err2b(0usize))
+            .field("ram_err2b[1]", &self.ram_err2b(1usize))
             .finish()
     }
 }
@@ -1169,7 +1105,7 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ramerr1b: {=bool:?}, ramerr2b: {=bool:?}, ram1err1b: {=bool:?}, ram1err2b: {=bool:?} }}",
+            "Ifs {{ erase: {=bool:?}, write: {=bool:?}, chof: {=bool:?}, cmof: {=bool:?}, pwrupf: {=bool:?}, icacherr: {=bool:?}, wdataov: {=bool:?}, lvewrite: {=bool:?}, ram_err1b[0]: {=bool:?}, ram_err1b[1]: {=bool:?}, ram_err2b[0]: {=bool:?}, ram_err2b[1]: {=bool:?} }}",
             self.erase(),
             self.write(),
             self.chof(),
@@ -1178,10 +1114,10 @@ impl defmt::Format for Ifs {
             self.icacherr(),
             self.wdataov(),
             self.lvewrite(),
-            self.ramerr1b(),
-            self.ramerr2b(),
-            self.ram1err1b(),
-            self.ram1err2b()
+            self.ram_err1b(0usize),
+            self.ram_err1b(1usize),
+            self.ram_err2b(0usize),
+            self.ram_err2b(1usize)
         )
     }
 }
@@ -1267,50 +1203,34 @@ impl Ramctrl {
     #[doc = "RAM WAIT STATE Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramwsen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn ram_wsen(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM WAIT STATE Enable."]
     #[inline(always)]
-    pub const fn set_ramwsen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_ram_wsen(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 8usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "RAM Prefetch Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn ramprefetchen(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn ram_prefetchen(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "RAM Prefetch Enable."]
     #[inline(always)]
-    pub const fn set_ramprefetchen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "RAM1 WAIT STATE Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1wsen(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 WAIT STATE Enable."]
-    #[inline(always)]
-    pub const fn set_ram1wsen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "RAM1 Prefetch Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram1prefetchen(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM1 Prefetch Enable."]
-    #[inline(always)]
-    pub const fn set_ram1prefetchen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+    pub const fn set_ram_prefetchen(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 8usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "RAM2 CACHE Enable."]
     #[must_use]
@@ -1324,30 +1244,6 @@ impl Ramctrl {
     pub const fn set_ram2cacheen(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
     }
-    #[doc = "RAM2 WAIT STATE Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram2wsen(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM2 WAIT STATE Enable."]
-    #[inline(always)]
-    pub const fn set_ram2wsen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "RAM2 Prefetch Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ram2prefetchen(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "RAM2 Prefetch Enable."]
-    #[inline(always)]
-    pub const fn set_ram2prefetchen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
 }
 impl Default for Ramctrl {
     #[inline(always)]
@@ -1358,13 +1254,13 @@ impl Default for Ramctrl {
 impl core::fmt::Debug for Ramctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ramctrl")
-            .field("ramwsen", &self.ramwsen())
-            .field("ramprefetchen", &self.ramprefetchen())
-            .field("ram1wsen", &self.ram1wsen())
-            .field("ram1prefetchen", &self.ram1prefetchen())
+            .field("ram_wsen[0]", &self.ram_wsen(0usize))
+            .field("ram_wsen[1]", &self.ram_wsen(1usize))
+            .field("ram_wsen[2]", &self.ram_wsen(2usize))
+            .field("ram_prefetchen[0]", &self.ram_prefetchen(0usize))
+            .field("ram_prefetchen[1]", &self.ram_prefetchen(1usize))
+            .field("ram_prefetchen[2]", &self.ram_prefetchen(2usize))
             .field("ram2cacheen", &self.ram2cacheen())
-            .field("ram2wsen", &self.ram2wsen())
-            .field("ram2prefetchen", &self.ram2prefetchen())
             .finish()
     }
 }
@@ -1373,14 +1269,14 @@ impl defmt::Format for Ramctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ramctrl {{ ramwsen: {=bool:?}, ramprefetchen: {=bool:?}, ram1wsen: {=bool:?}, ram1prefetchen: {=bool:?}, ram2cacheen: {=bool:?}, ram2wsen: {=bool:?}, ram2prefetchen: {=bool:?} }}",
-            self.ramwsen(),
-            self.ramprefetchen(),
-            self.ram1wsen(),
-            self.ram1prefetchen(),
-            self.ram2cacheen(),
-            self.ram2wsen(),
-            self.ram2prefetchen()
+            "Ramctrl {{ ram_wsen[0]: {=bool:?}, ram_wsen[1]: {=bool:?}, ram_wsen[2]: {=bool:?}, ram_prefetchen[0]: {=bool:?}, ram_prefetchen[1]: {=bool:?}, ram_prefetchen[2]: {=bool:?}, ram2cacheen: {=bool:?} }}",
+            self.ram_wsen(0usize),
+            self.ram_wsen(1usize),
+            self.ram_wsen(2usize),
+            self.ram_prefetchen(0usize),
+            self.ram_prefetchen(1usize),
+            self.ram_prefetchen(2usize),
+            self.ram2cacheen()
         )
     }
 }
@@ -1545,26 +1441,18 @@ impl Startup {
     #[doc = "Startup Delay 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn stdly0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+    pub const fn stdly(&self, n: usize) -> u16 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 12usize;
+        let val = (self.0 >> offs) & 0x03ff;
         val as u16
     }
     #[doc = "Startup Delay 0."]
     #[inline(always)]
-    pub const fn set_stdly0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
-    }
-    #[doc = "Startup Delay 0."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn stdly1(&self) -> u16 {
-        let val = (self.0 >> 12usize) & 0x03ff;
-        val as u16
-    }
-    #[doc = "Startup Delay 0."]
-    #[inline(always)]
-    pub const fn set_stdly1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 12usize)) | (((val as u32) & 0x03ff) << 12usize);
+    pub const fn set_stdly(&mut self, n: usize, val: u16) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 12usize;
+        self.0 = (self.0 & !(0x03ff << offs)) | (((val as u32) & 0x03ff) << offs);
     }
     #[doc = "Active Startup Wait."]
     #[must_use]
@@ -1624,8 +1512,8 @@ impl Default for Startup {
 impl core::fmt::Debug for Startup {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Startup")
-            .field("stdly0", &self.stdly0())
-            .field("stdly1", &self.stdly1())
+            .field("stdly[0]", &self.stdly(0usize))
+            .field("stdly[1]", &self.stdly(1usize))
             .field("astwait", &self.astwait())
             .field("stwsen", &self.stwsen())
             .field("stwsaen", &self.stwsaen())
@@ -1638,9 +1526,9 @@ impl defmt::Format for Startup {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Startup {{ stdly0: {=u16:?}, stdly1: {=u16:?}, astwait: {=bool:?}, stwsen: {=bool:?}, stwsaen: {=bool:?}, stws: {=u8:?} }}",
-            self.stdly0(),
-            self.stdly1(),
+            "Startup {{ stdly[0]: {=u16:?}, stdly[1]: {=u16:?}, astwait: {=bool:?}, stwsen: {=bool:?}, stwsaen: {=bool:?}, stws: {=u8:?} }}",
+            self.stdly(0usize),
+            self.stdly(1usize),
             self.astwait(),
             self.stwsen(),
             self.stwsaen(),
@@ -1895,26 +1783,18 @@ impl Writecmd {
     #[doc = "Mass Erase Region 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn erasemain0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn erasemain(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Mass Erase Region 0."]
     #[inline(always)]
-    pub const fn set_erasemain0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Mass Erase Region 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn erasemain1(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Mass Erase Region 1."]
-    #[inline(always)]
-    pub const fn set_erasemain1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_erasemain(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 8usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clear WDATA State."]
     #[must_use]
@@ -1944,8 +1824,8 @@ impl core::fmt::Debug for Writecmd {
             .field("writeonce", &self.writeonce())
             .field("writetrig", &self.writetrig())
             .field("eraseabort", &self.eraseabort())
-            .field("erasemain0", &self.erasemain0())
-            .field("erasemain1", &self.erasemain1())
+            .field("erasemain[0]", &self.erasemain(0usize))
+            .field("erasemain[1]", &self.erasemain(1usize))
             .field("clearwdata", &self.clearwdata())
             .finish()
     }
@@ -1955,15 +1835,15 @@ impl defmt::Format for Writecmd {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Writecmd {{ laddrim: {=bool:?}, erasepage: {=bool:?}, writeend: {=bool:?}, writeonce: {=bool:?}, writetrig: {=bool:?}, eraseabort: {=bool:?}, erasemain0: {=bool:?}, erasemain1: {=bool:?}, clearwdata: {=bool:?} }}",
+            "Writecmd {{ laddrim: {=bool:?}, erasepage: {=bool:?}, writeend: {=bool:?}, writeonce: {=bool:?}, writetrig: {=bool:?}, eraseabort: {=bool:?}, erasemain[0]: {=bool:?}, erasemain[1]: {=bool:?}, clearwdata: {=bool:?} }}",
             self.laddrim(),
             self.erasepage(),
             self.writeend(),
             self.writeonce(),
             self.writetrig(),
             self.eraseabort(),
-            self.erasemain0(),
-            self.erasemain1(),
+            self.erasemain(0usize),
+            self.erasemain(1usize),
             self.clearwdata()
         )
     }

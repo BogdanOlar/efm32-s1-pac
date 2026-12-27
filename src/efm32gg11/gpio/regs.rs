@@ -465,98 +465,34 @@ impl Extipinselh {
     #[doc = "External Interrupt 8 Pin Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipinsel8(&self) -> super::vals::Extipinsel8to11 {
-        let val = (self.0 >> 0usize) & 0x03;
+    pub const fn extipinsel8to11(&self, n: usize) -> super::vals::Extipinsel8to11 {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x03;
         super::vals::Extipinsel8to11::from_bits(val as u8)
     }
     #[doc = "External Interrupt 8 Pin Select."]
     #[inline(always)]
-    pub const fn set_extipinsel8(&mut self, val: super::vals::Extipinsel8to11) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "External Interrupt 9 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel9(&self) -> super::vals::Extipinsel8to11 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Extipinsel8to11::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 9 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel9(&mut self, val: super::vals::Extipinsel8to11) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-    }
-    #[doc = "External Interrupt 10 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel10(&self) -> super::vals::Extipinsel8to11 {
-        let val = (self.0 >> 8usize) & 0x03;
-        super::vals::Extipinsel8to11::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 10 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel10(&mut self, val: super::vals::Extipinsel8to11) {
-        self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
-    }
-    #[doc = "External Interrupt 11 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel11(&self) -> super::vals::Extipinsel8to11 {
-        let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Extipinsel8to11::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 11 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel11(&mut self, val: super::vals::Extipinsel8to11) {
-        self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
+    pub const fn set_extipinsel8to11(&mut self, n: usize, val: super::vals::Extipinsel8to11) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 4usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "External Interrupt 12 Pin Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipinsel12(&self) -> super::vals::Extipinsel12to15 {
-        let val = (self.0 >> 16usize) & 0x03;
+    pub const fn extipinsel12to15(&self, n: usize) -> super::vals::Extipinsel12to15 {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x03;
         super::vals::Extipinsel12to15::from_bits(val as u8)
     }
     #[doc = "External Interrupt 12 Pin Select."]
     #[inline(always)]
-    pub const fn set_extipinsel12(&mut self, val: super::vals::Extipinsel12to15) {
-        self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-    }
-    #[doc = "External Interrupt 13 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel13(&self) -> super::vals::Extipinsel12to15 {
-        let val = (self.0 >> 20usize) & 0x03;
-        super::vals::Extipinsel12to15::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 13 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel13(&mut self, val: super::vals::Extipinsel12to15) {
-        self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-    }
-    #[doc = "External Interrupt 14 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel14(&self) -> super::vals::Extipinsel12to15 {
-        let val = (self.0 >> 24usize) & 0x03;
-        super::vals::Extipinsel12to15::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 14 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel14(&mut self, val: super::vals::Extipinsel12to15) {
-        self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
-    }
-    #[doc = "External Interrupt 15 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel15(&self) -> super::vals::Extipinsel12to15 {
-        let val = (self.0 >> 28usize) & 0x03;
-        super::vals::Extipinsel12to15::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 15 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel15(&mut self, val: super::vals::Extipinsel12to15) {
-        self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
+    pub const fn set_extipinsel12to15(&mut self, n: usize, val: super::vals::Extipinsel12to15) {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 4usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
 }
 impl Default for Extipinselh {
@@ -568,14 +504,14 @@ impl Default for Extipinselh {
 impl core::fmt::Debug for Extipinselh {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Extipinselh")
-            .field("extipinsel8", &self.extipinsel8())
-            .field("extipinsel9", &self.extipinsel9())
-            .field("extipinsel10", &self.extipinsel10())
-            .field("extipinsel11", &self.extipinsel11())
-            .field("extipinsel12", &self.extipinsel12())
-            .field("extipinsel13", &self.extipinsel13())
-            .field("extipinsel14", &self.extipinsel14())
-            .field("extipinsel15", &self.extipinsel15())
+            .field("extipinsel8to11[0]", &self.extipinsel8to11(0usize))
+            .field("extipinsel8to11[1]", &self.extipinsel8to11(1usize))
+            .field("extipinsel8to11[2]", &self.extipinsel8to11(2usize))
+            .field("extipinsel8to11[3]", &self.extipinsel8to11(3usize))
+            .field("extipinsel12to15[0]", &self.extipinsel12to15(0usize))
+            .field("extipinsel12to15[1]", &self.extipinsel12to15(1usize))
+            .field("extipinsel12to15[2]", &self.extipinsel12to15(2usize))
+            .field("extipinsel12to15[3]", &self.extipinsel12to15(3usize))
             .finish()
     }
 }
@@ -584,15 +520,15 @@ impl defmt::Format for Extipinselh {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Extipinselh {{ extipinsel8: {:?}, extipinsel9: {:?}, extipinsel10: {:?}, extipinsel11: {:?}, extipinsel12: {:?}, extipinsel13: {:?}, extipinsel14: {:?}, extipinsel15: {:?} }}",
-            self.extipinsel8(),
-            self.extipinsel9(),
-            self.extipinsel10(),
-            self.extipinsel11(),
-            self.extipinsel12(),
-            self.extipinsel13(),
-            self.extipinsel14(),
-            self.extipinsel15()
+            "Extipinselh {{ extipinsel8to11[0]: {:?}, extipinsel8to11[1]: {:?}, extipinsel8to11[2]: {:?}, extipinsel8to11[3]: {:?}, extipinsel12to15[0]: {:?}, extipinsel12to15[1]: {:?}, extipinsel12to15[2]: {:?}, extipinsel12to15[3]: {:?} }}",
+            self.extipinsel8to11(0usize),
+            self.extipinsel8to11(1usize),
+            self.extipinsel8to11(2usize),
+            self.extipinsel8to11(3usize),
+            self.extipinsel12to15(0usize),
+            self.extipinsel12to15(1usize),
+            self.extipinsel12to15(2usize),
+            self.extipinsel12to15(3usize)
         )
     }
 }
@@ -604,98 +540,34 @@ impl Extipinsell {
     #[doc = "External Interrupt 0 Pin Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipinsel0(&self) -> super::vals::Extipinsel0to3 {
-        let val = (self.0 >> 0usize) & 0x03;
+    pub const fn extipinsel0to3(&self, n: usize) -> super::vals::Extipinsel0to3 {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x03;
         super::vals::Extipinsel0to3::from_bits(val as u8)
     }
     #[doc = "External Interrupt 0 Pin Select."]
     #[inline(always)]
-    pub const fn set_extipinsel0(&mut self, val: super::vals::Extipinsel0to3) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-    }
-    #[doc = "External Interrupt 1 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel1(&self) -> super::vals::Extipinsel0to3 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Extipinsel0to3::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 1 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel1(&mut self, val: super::vals::Extipinsel0to3) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-    }
-    #[doc = "External Interrupt 2 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel2(&self) -> super::vals::Extipinsel0to3 {
-        let val = (self.0 >> 8usize) & 0x03;
-        super::vals::Extipinsel0to3::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 2 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel2(&mut self, val: super::vals::Extipinsel0to3) {
-        self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
-    }
-    #[doc = "External Interrupt 3 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel3(&self) -> super::vals::Extipinsel0to3 {
-        let val = (self.0 >> 12usize) & 0x03;
-        super::vals::Extipinsel0to3::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 3 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel3(&mut self, val: super::vals::Extipinsel0to3) {
-        self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
+    pub const fn set_extipinsel0to3(&mut self, n: usize, val: super::vals::Extipinsel0to3) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 4usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "External Interrupt 4 Pin Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipinsel4(&self) -> super::vals::Extipinsel4to7 {
-        let val = (self.0 >> 16usize) & 0x03;
+    pub const fn extipinsel4to7(&self, n: usize) -> super::vals::Extipinsel4to7 {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x03;
         super::vals::Extipinsel4to7::from_bits(val as u8)
     }
     #[doc = "External Interrupt 4 Pin Select."]
     #[inline(always)]
-    pub const fn set_extipinsel4(&mut self, val: super::vals::Extipinsel4to7) {
-        self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-    }
-    #[doc = "External Interrupt 5 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel5(&self) -> super::vals::Extipinsel4to7 {
-        let val = (self.0 >> 20usize) & 0x03;
-        super::vals::Extipinsel4to7::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 5 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel5(&mut self, val: super::vals::Extipinsel4to7) {
-        self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-    }
-    #[doc = "External Interrupt 6 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel6(&self) -> super::vals::Extipinsel4to7 {
-        let val = (self.0 >> 24usize) & 0x03;
-        super::vals::Extipinsel4to7::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 6 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel6(&mut self, val: super::vals::Extipinsel4to7) {
-        self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
-    }
-    #[doc = "External Interrupt 7 Pin Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipinsel7(&self) -> super::vals::Extipinsel4to7 {
-        let val = (self.0 >> 28usize) & 0x03;
-        super::vals::Extipinsel4to7::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 7 Pin Select."]
-    #[inline(always)]
-    pub const fn set_extipinsel7(&mut self, val: super::vals::Extipinsel4to7) {
-        self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
+    pub const fn set_extipinsel4to7(&mut self, n: usize, val: super::vals::Extipinsel4to7) {
+        assert!(n < 4usize);
+        let offs = 16usize + n * 4usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
 }
 impl Default for Extipinsell {
@@ -707,14 +579,14 @@ impl Default for Extipinsell {
 impl core::fmt::Debug for Extipinsell {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Extipinsell")
-            .field("extipinsel0", &self.extipinsel0())
-            .field("extipinsel1", &self.extipinsel1())
-            .field("extipinsel2", &self.extipinsel2())
-            .field("extipinsel3", &self.extipinsel3())
-            .field("extipinsel4", &self.extipinsel4())
-            .field("extipinsel5", &self.extipinsel5())
-            .field("extipinsel6", &self.extipinsel6())
-            .field("extipinsel7", &self.extipinsel7())
+            .field("extipinsel0to3[0]", &self.extipinsel0to3(0usize))
+            .field("extipinsel0to3[1]", &self.extipinsel0to3(1usize))
+            .field("extipinsel0to3[2]", &self.extipinsel0to3(2usize))
+            .field("extipinsel0to3[3]", &self.extipinsel0to3(3usize))
+            .field("extipinsel4to7[0]", &self.extipinsel4to7(0usize))
+            .field("extipinsel4to7[1]", &self.extipinsel4to7(1usize))
+            .field("extipinsel4to7[2]", &self.extipinsel4to7(2usize))
+            .field("extipinsel4to7[3]", &self.extipinsel4to7(3usize))
             .finish()
     }
 }
@@ -723,15 +595,15 @@ impl defmt::Format for Extipinsell {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Extipinsell {{ extipinsel0: {:?}, extipinsel1: {:?}, extipinsel2: {:?}, extipinsel3: {:?}, extipinsel4: {:?}, extipinsel5: {:?}, extipinsel6: {:?}, extipinsel7: {:?} }}",
-            self.extipinsel0(),
-            self.extipinsel1(),
-            self.extipinsel2(),
-            self.extipinsel3(),
-            self.extipinsel4(),
-            self.extipinsel5(),
-            self.extipinsel6(),
-            self.extipinsel7()
+            "Extipinsell {{ extipinsel0to3[0]: {:?}, extipinsel0to3[1]: {:?}, extipinsel0to3[2]: {:?}, extipinsel0to3[3]: {:?}, extipinsel4to7[0]: {:?}, extipinsel4to7[1]: {:?}, extipinsel4to7[2]: {:?}, extipinsel4to7[3]: {:?} }}",
+            self.extipinsel0to3(0usize),
+            self.extipinsel0to3(1usize),
+            self.extipinsel0to3(2usize),
+            self.extipinsel0to3(3usize),
+            self.extipinsel4to7(0usize),
+            self.extipinsel4to7(1usize),
+            self.extipinsel4to7(2usize),
+            self.extipinsel4to7(3usize)
         )
     }
 }
@@ -743,98 +615,18 @@ impl Extipselh {
     #[doc = "External Interrupt 8 Port Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipsel8(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 0usize) & 0x0f;
+    pub const fn extipsel(&self, n: usize) -> super::vals::Extipsel {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x0f;
         super::vals::Extipsel::from_bits(val as u8)
     }
     #[doc = "External Interrupt 8 Port Select."]
     #[inline(always)]
-    pub const fn set_extipsel8(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
-    }
-    #[doc = "External Interrupt 9 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel9(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 4usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 9 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel9(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
-    }
-    #[doc = "External Interrupt 10 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel10(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 8usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 10 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel10(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-    }
-    #[doc = "External Interrupt 11 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel11(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 12usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 11 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel11(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
-    }
-    #[doc = "External Interrupt 12 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel12(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 16usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 12 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel12(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
-    }
-    #[doc = "External Interrupt 13 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel13(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 20usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 13 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel13(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 20usize)) | (((val.to_bits() as u32) & 0x0f) << 20usize);
-    }
-    #[doc = "External Interrupt 14 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel14(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 14 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel14(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
-    }
-    #[doc = "External Interrupt 15 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel15(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 28usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 15 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel15(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 28usize)) | (((val.to_bits() as u32) & 0x0f) << 28usize);
+    pub const fn set_extipsel(&mut self, n: usize, val: super::vals::Extipsel) {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 4usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
 }
 impl Default for Extipselh {
@@ -846,14 +638,14 @@ impl Default for Extipselh {
 impl core::fmt::Debug for Extipselh {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Extipselh")
-            .field("extipsel8", &self.extipsel8())
-            .field("extipsel9", &self.extipsel9())
-            .field("extipsel10", &self.extipsel10())
-            .field("extipsel11", &self.extipsel11())
-            .field("extipsel12", &self.extipsel12())
-            .field("extipsel13", &self.extipsel13())
-            .field("extipsel14", &self.extipsel14())
-            .field("extipsel15", &self.extipsel15())
+            .field("extipsel[0]", &self.extipsel(0usize))
+            .field("extipsel[1]", &self.extipsel(1usize))
+            .field("extipsel[2]", &self.extipsel(2usize))
+            .field("extipsel[3]", &self.extipsel(3usize))
+            .field("extipsel[4]", &self.extipsel(4usize))
+            .field("extipsel[5]", &self.extipsel(5usize))
+            .field("extipsel[6]", &self.extipsel(6usize))
+            .field("extipsel[7]", &self.extipsel(7usize))
             .finish()
     }
 }
@@ -862,15 +654,15 @@ impl defmt::Format for Extipselh {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Extipselh {{ extipsel8: {:?}, extipsel9: {:?}, extipsel10: {:?}, extipsel11: {:?}, extipsel12: {:?}, extipsel13: {:?}, extipsel14: {:?}, extipsel15: {:?} }}",
-            self.extipsel8(),
-            self.extipsel9(),
-            self.extipsel10(),
-            self.extipsel11(),
-            self.extipsel12(),
-            self.extipsel13(),
-            self.extipsel14(),
-            self.extipsel15()
+            "Extipselh {{ extipsel[0]: {:?}, extipsel[1]: {:?}, extipsel[2]: {:?}, extipsel[3]: {:?}, extipsel[4]: {:?}, extipsel[5]: {:?}, extipsel[6]: {:?}, extipsel[7]: {:?} }}",
+            self.extipsel(0usize),
+            self.extipsel(1usize),
+            self.extipsel(2usize),
+            self.extipsel(3usize),
+            self.extipsel(4usize),
+            self.extipsel(5usize),
+            self.extipsel(6usize),
+            self.extipsel(7usize)
         )
     }
 }
@@ -882,98 +674,18 @@ impl Extipsell {
     #[doc = "External Interrupt 0 Port Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn extipsel0(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 0usize) & 0x0f;
+    pub const fn extipsel(&self, n: usize) -> super::vals::Extipsel {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 4usize;
+        let val = (self.0 >> offs) & 0x0f;
         super::vals::Extipsel::from_bits(val as u8)
     }
     #[doc = "External Interrupt 0 Port Select."]
     #[inline(always)]
-    pub const fn set_extipsel0(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
-    }
-    #[doc = "External Interrupt 1 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel1(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 4usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 1 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel1(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
-    }
-    #[doc = "External Interrupt 2 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel2(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 8usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 2 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel2(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-    }
-    #[doc = "External Interrupt 3 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel3(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 12usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 3 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel3(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
-    }
-    #[doc = "External Interrupt 4 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel4(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 16usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 4 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel4(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
-    }
-    #[doc = "External Interrupt 5 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel5(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 20usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 5 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel5(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 20usize)) | (((val.to_bits() as u32) & 0x0f) << 20usize);
-    }
-    #[doc = "External Interrupt 6 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel6(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 24usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 6 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel6(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
-    }
-    #[doc = "External Interrupt 7 Port Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn extipsel7(&self) -> super::vals::Extipsel {
-        let val = (self.0 >> 28usize) & 0x0f;
-        super::vals::Extipsel::from_bits(val as u8)
-    }
-    #[doc = "External Interrupt 7 Port Select."]
-    #[inline(always)]
-    pub const fn set_extipsel7(&mut self, val: super::vals::Extipsel) {
-        self.0 = (self.0 & !(0x0f << 28usize)) | (((val.to_bits() as u32) & 0x0f) << 28usize);
+    pub const fn set_extipsel(&mut self, n: usize, val: super::vals::Extipsel) {
+        assert!(n < 8usize);
+        let offs = 0usize + n * 4usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
 }
 impl Default for Extipsell {
@@ -985,14 +697,14 @@ impl Default for Extipsell {
 impl core::fmt::Debug for Extipsell {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Extipsell")
-            .field("extipsel0", &self.extipsel0())
-            .field("extipsel1", &self.extipsel1())
-            .field("extipsel2", &self.extipsel2())
-            .field("extipsel3", &self.extipsel3())
-            .field("extipsel4", &self.extipsel4())
-            .field("extipsel5", &self.extipsel5())
-            .field("extipsel6", &self.extipsel6())
-            .field("extipsel7", &self.extipsel7())
+            .field("extipsel[0]", &self.extipsel(0usize))
+            .field("extipsel[1]", &self.extipsel(1usize))
+            .field("extipsel[2]", &self.extipsel(2usize))
+            .field("extipsel[3]", &self.extipsel(3usize))
+            .field("extipsel[4]", &self.extipsel(4usize))
+            .field("extipsel[5]", &self.extipsel(5usize))
+            .field("extipsel[6]", &self.extipsel(6usize))
+            .field("extipsel[7]", &self.extipsel(7usize))
             .finish()
     }
 }
@@ -1001,15 +713,15 @@ impl defmt::Format for Extipsell {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Extipsell {{ extipsel0: {:?}, extipsel1: {:?}, extipsel2: {:?}, extipsel3: {:?}, extipsel4: {:?}, extipsel5: {:?}, extipsel6: {:?}, extipsel7: {:?} }}",
-            self.extipsel0(),
-            self.extipsel1(),
-            self.extipsel2(),
-            self.extipsel3(),
-            self.extipsel4(),
-            self.extipsel5(),
-            self.extipsel6(),
-            self.extipsel7()
+            "Extipsell {{ extipsel[0]: {:?}, extipsel[1]: {:?}, extipsel[2]: {:?}, extipsel[3]: {:?}, extipsel[4]: {:?}, extipsel[5]: {:?}, extipsel[6]: {:?}, extipsel[7]: {:?} }}",
+            self.extipsel(0usize),
+            self.extipsel(1usize),
+            self.extipsel(2usize),
+            self.extipsel(3usize),
+            self.extipsel(4usize),
+            self.extipsel(5usize),
+            self.extipsel(6usize),
+            self.extipsel(7usize)
         )
     }
 }
@@ -1634,50 +1346,18 @@ impl Routepen {
     #[doc = "ETM Trace Data Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn etmtd0pen(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn etmtd_pen(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 17usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "ETM Trace Data Pin Enable."]
     #[inline(always)]
-    pub const fn set_etmtd0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn etmtd1pen(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[inline(always)]
-    pub const fn set_etmtd1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn etmtd2pen(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[inline(always)]
-    pub const fn set_etmtd2pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn etmtd3pen(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
-        val != 0
-    }
-    #[doc = "ETM Trace Data Pin Enable."]
-    #[inline(always)]
-    pub const fn set_etmtd3pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+    pub const fn set_etmtd_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 17usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Routepen {
@@ -1695,10 +1375,10 @@ impl core::fmt::Debug for Routepen {
             .field("tdipen", &self.tdipen())
             .field("swvpen", &self.swvpen())
             .field("etmtclkpen", &self.etmtclkpen())
-            .field("etmtd0pen", &self.etmtd0pen())
-            .field("etmtd1pen", &self.etmtd1pen())
-            .field("etmtd2pen", &self.etmtd2pen())
-            .field("etmtd3pen", &self.etmtd3pen())
+            .field("etmtd_pen[0]", &self.etmtd_pen(0usize))
+            .field("etmtd_pen[1]", &self.etmtd_pen(1usize))
+            .field("etmtd_pen[2]", &self.etmtd_pen(2usize))
+            .field("etmtd_pen[3]", &self.etmtd_pen(3usize))
             .finish()
     }
 }
@@ -1707,17 +1387,17 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ swclktckpen: {=bool:?}, swdiotmspen: {=bool:?}, tdopen: {=bool:?}, tdipen: {=bool:?}, swvpen: {=bool:?}, etmtclkpen: {=bool:?}, etmtd0pen: {=bool:?}, etmtd1pen: {=bool:?}, etmtd2pen: {=bool:?}, etmtd3pen: {=bool:?} }}",
+            "Routepen {{ swclktckpen: {=bool:?}, swdiotmspen: {=bool:?}, tdopen: {=bool:?}, tdipen: {=bool:?}, swvpen: {=bool:?}, etmtclkpen: {=bool:?}, etmtd_pen[0]: {=bool:?}, etmtd_pen[1]: {=bool:?}, etmtd_pen[2]: {=bool:?}, etmtd_pen[3]: {=bool:?} }}",
             self.swclktckpen(),
             self.swdiotmspen(),
             self.tdopen(),
             self.tdipen(),
             self.swvpen(),
             self.etmtclkpen(),
-            self.etmtd0pen(),
-            self.etmtd1pen(),
-            self.etmtd2pen(),
-            self.etmtd3pen()
+            self.etmtd_pen(0usize),
+            self.etmtd_pen(1usize),
+            self.etmtd_pen(2usize),
+            self.etmtd_pen(3usize)
         )
     }
 }

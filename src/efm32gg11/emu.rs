@@ -157,13 +157,12 @@ impl Emu {
     }
     #[doc = "VMON IOVDD0 Channel Control."]
     #[inline(always)]
-    pub const fn vmonio0ctrl(self) -> crate::common::Reg<regs::Vmonio0ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize) as _) }
-    }
-    #[doc = "VMON IOVDD1 Channel Control."]
-    #[inline(always)]
-    pub const fn vmonio1ctrl(self) -> crate::common::Reg<regs::Vmonio1ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize) as _) }
+    pub const fn vmonio_ctrl(
+        self,
+        n: usize,
+    ) -> crate::common::Reg<regs::VmonioCtrl, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize + n * 4usize) as _) }
     }
     #[doc = "VMON BUVDD Channel Control."]
     #[inline(always)]

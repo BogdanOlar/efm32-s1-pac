@@ -286,26 +286,18 @@ impl Ien {
     #[doc = "PEM0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn pem0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn pem(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "PEM0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_pem0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "PEM1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pem1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PEM1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_pem1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pem(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ien {
@@ -320,8 +312,8 @@ impl core::fmt::Debug for Ien {
             .field("tout", &self.tout())
             .field("warn", &self.warn())
             .field("win", &self.win())
-            .field("pem0", &self.pem0())
-            .field("pem1", &self.pem1())
+            .field("pem[0]", &self.pem(0usize))
+            .field("pem[1]", &self.pem(1usize))
             .finish()
     }
 }
@@ -330,12 +322,12 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem0: {=bool:?}, pem1: {=bool:?} }}",
+            "Ien {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem[0]: {=bool:?}, pem[1]: {=bool:?} }}",
             self.tout(),
             self.warn(),
             self.win(),
-            self.pem0(),
-            self.pem1()
+            self.pem(0usize),
+            self.pem(1usize)
         )
     }
 }
@@ -383,26 +375,18 @@ impl If {
     #[doc = "PRS Channel Zero Event Missing Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn pem0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn pem(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "PRS Channel Zero Event Missing Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_pem0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "PRS Channel One Event Missing Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pem1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PRS Channel One Event Missing Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_pem1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pem(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for If {
@@ -417,8 +401,8 @@ impl core::fmt::Debug for If {
             .field("tout", &self.tout())
             .field("warn", &self.warn())
             .field("win", &self.win())
-            .field("pem0", &self.pem0())
-            .field("pem1", &self.pem1())
+            .field("pem[0]", &self.pem(0usize))
+            .field("pem[1]", &self.pem(1usize))
             .finish()
     }
 }
@@ -427,12 +411,12 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem0: {=bool:?}, pem1: {=bool:?} }}",
+            "If {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem[0]: {=bool:?}, pem[1]: {=bool:?} }}",
             self.tout(),
             self.warn(),
             self.win(),
-            self.pem0(),
-            self.pem1()
+            self.pem(0usize),
+            self.pem(1usize)
         )
     }
 }
@@ -480,26 +464,18 @@ impl Ifs {
     #[doc = "Set PEM0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn pem0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn pem(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set PEM0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_pem0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Set PEM1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pem1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set PEM1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_pem1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pem(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ifs {
@@ -514,8 +490,8 @@ impl core::fmt::Debug for Ifs {
             .field("tout", &self.tout())
             .field("warn", &self.warn())
             .field("win", &self.win())
-            .field("pem0", &self.pem0())
-            .field("pem1", &self.pem1())
+            .field("pem[0]", &self.pem(0usize))
+            .field("pem[1]", &self.pem(1usize))
             .finish()
     }
 }
@@ -524,30 +500,30 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem0: {=bool:?}, pem1: {=bool:?} }}",
+            "Ifs {{ tout: {=bool:?}, warn: {=bool:?}, win: {=bool:?}, pem[0]: {=bool:?}, pem[1]: {=bool:?} }}",
             self.tout(),
             self.warn(),
             self.win(),
-            self.pem0(),
-            self.pem1()
+            self.pem(0usize),
+            self.pem(1usize)
         )
     }
 }
 #[doc = "PRS Control Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Pch0Prsctrl(pub u32);
-impl Pch0Prsctrl {
+pub struct PchPrsctrl(pub u32);
+impl PchPrsctrl {
     #[doc = "PRS Channel PRS Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Pch0PrsctrlPrssel {
+    pub const fn prssel(&self) -> super::vals::PchPrsctrlPrssel {
         let val = (self.0 >> 0usize) & 0x1f;
-        super::vals::Pch0PrsctrlPrssel::from_bits(val as u8)
+        super::vals::PchPrsctrlPrssel::from_bits(val as u8)
     }
     #[doc = "PRS Channel PRS Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Pch0PrsctrlPrssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::PchPrsctrlPrssel) {
         self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
     }
     #[doc = "PRS Missing Event Will Trigger a Watchdog Reset."]
@@ -563,81 +539,26 @@ impl Pch0Prsctrl {
         self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
 }
-impl Default for Pch0Prsctrl {
+impl Default for PchPrsctrl {
     #[inline(always)]
-    fn default() -> Pch0Prsctrl {
-        Pch0Prsctrl(0)
+    fn default() -> PchPrsctrl {
+        PchPrsctrl(0)
     }
 }
-impl core::fmt::Debug for Pch0Prsctrl {
+impl core::fmt::Debug for PchPrsctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Pch0Prsctrl")
+        f.debug_struct("PchPrsctrl")
             .field("prssel", &self.prssel())
             .field("prsmissrsten", &self.prsmissrsten())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Pch0Prsctrl {
+impl defmt::Format for PchPrsctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pch0Prsctrl {{ prssel: {:?}, prsmissrsten: {=bool:?} }}",
-            self.prssel(),
-            self.prsmissrsten()
-        )
-    }
-}
-#[doc = "PRS Control Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Pch1Prsctrl(pub u32);
-impl Pch1Prsctrl {
-    #[doc = "PRS Channel PRS Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Pch1PrsctrlPrssel {
-        let val = (self.0 >> 0usize) & 0x1f;
-        super::vals::Pch1PrsctrlPrssel::from_bits(val as u8)
-    }
-    #[doc = "PRS Channel PRS Select."]
-    #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Pch1PrsctrlPrssel) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
-    }
-    #[doc = "PRS Missing Event Will Trigger a Watchdog Reset."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn prsmissrsten(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PRS Missing Event Will Trigger a Watchdog Reset."]
-    #[inline(always)]
-    pub const fn set_prsmissrsten(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-}
-impl Default for Pch1Prsctrl {
-    #[inline(always)]
-    fn default() -> Pch1Prsctrl {
-        Pch1Prsctrl(0)
-    }
-}
-impl core::fmt::Debug for Pch1Prsctrl {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Pch1Prsctrl")
-            .field("prssel", &self.prssel())
-            .field("prsmissrsten", &self.prsmissrsten())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Pch1Prsctrl {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Pch1Prsctrl {{ prssel: {:?}, prsmissrsten: {=bool:?} }}",
+            "PchPrsctrl {{ prssel: {:?}, prsmissrsten: {=bool:?} }}",
             self.prssel(),
             self.prsmissrsten()
         )
@@ -675,26 +596,18 @@ impl Syncbusy {
     #[doc = "PCH0_PRSCTRL Register Busy."]
     #[must_use]
     #[inline(always)]
-    pub const fn pch0_prsctrl(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn pch_prsctrl(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "PCH0_PRSCTRL Register Busy."]
     #[inline(always)]
-    pub const fn set_pch0_prsctrl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "PCH1_PRSCTRL Register Busy."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pch1_prsctrl(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PCH1_PRSCTRL Register Busy."]
-    #[inline(always)]
-    pub const fn set_pch1_prsctrl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_pch_prsctrl(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Syncbusy {
@@ -708,8 +621,8 @@ impl core::fmt::Debug for Syncbusy {
         f.debug_struct("Syncbusy")
             .field("ctrl", &self.ctrl())
             .field("cmd", &self.cmd())
-            .field("pch0_prsctrl", &self.pch0_prsctrl())
-            .field("pch1_prsctrl", &self.pch1_prsctrl())
+            .field("pch_prsctrl[0]", &self.pch_prsctrl(0usize))
+            .field("pch_prsctrl[1]", &self.pch_prsctrl(1usize))
             .finish()
     }
 }
@@ -718,11 +631,11 @@ impl defmt::Format for Syncbusy {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Syncbusy {{ ctrl: {=bool:?}, cmd: {=bool:?}, pch0_prsctrl: {=bool:?}, pch1_prsctrl: {=bool:?} }}",
+            "Syncbusy {{ ctrl: {=bool:?}, cmd: {=bool:?}, pch_prsctrl[0]: {=bool:?}, pch_prsctrl[1]: {=bool:?} }}",
             self.ctrl(),
             self.cmd(),
-            self.pch0_prsctrl(),
-            self.pch1_prsctrl()
+            self.pch_prsctrl(0usize),
+            self.pch_prsctrl(1usize)
         )
     }
 }

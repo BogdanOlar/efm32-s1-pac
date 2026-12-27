@@ -6,26 +6,34 @@ impl Adcctrl {
     #[doc = "ADC0 Clock Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0clksel(&self) -> super::vals::Adc0clksel {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Adc0clksel::from_bits(val as u8)
+    pub const fn adc_clksel(&self, n: usize) -> super::vals::AdcClksel {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::AdcClksel::from_bits(val as u8)
     }
     #[doc = "ADC0 Clock Select."]
     #[inline(always)]
-    pub const fn set_adc0clksel(&mut self, val: super::vals::Adc0clksel) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
+    pub const fn set_adc_clksel(&mut self, n: usize, val: super::vals::AdcClksel) {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "Invert Clock Selected By ADC0CLKSEL."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0clkinv(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn adc_clkinv(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Invert Clock Selected By ADC0CLKSEL."]
     #[inline(always)]
-    pub const fn set_adc0clkinv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_adc_clkinv(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Adcctrl {
@@ -37,8 +45,8 @@ impl Default for Adcctrl {
 impl core::fmt::Debug for Adcctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Adcctrl")
-            .field("adc0clksel", &self.adc0clksel())
-            .field("adc0clkinv", &self.adc0clkinv())
+            .field("adc_clksel[0]", &self.adc_clksel(0usize))
+            .field("adc_clkinv[0]", &self.adc_clkinv(0usize))
             .finish()
     }
 }
@@ -47,9 +55,9 @@ impl defmt::Format for Adcctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Adcctrl {{ adc0clksel: {:?}, adc0clkinv: {=bool:?} }}",
-            self.adc0clksel(),
-            self.adc0clkinv()
+            "Adcctrl {{ adc_clksel[0]: {:?}, adc_clkinv[0]: {=bool:?} }}",
+            self.adc_clksel(0usize),
+            self.adc_clkinv(0usize)
         )
     }
 }
@@ -2864,14 +2872,18 @@ impl Lfapresc0 {
     #[doc = "Low Energy Timer 0 Prescaler."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0(&self) -> super::vals::Letimer0 {
-        let val = (self.0 >> 0usize) & 0x0f;
-        super::vals::Letimer0::from_bits(val as u8)
+    pub const fn letimer(&self, n: usize) -> super::vals::Letimer {
+        assert!(n < 1usize);
+        let offs = 0usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x0f;
+        super::vals::Letimer::from_bits(val as u8)
     }
     #[doc = "Low Energy Timer 0 Prescaler."]
     #[inline(always)]
-    pub const fn set_letimer0(&mut self, val: super::vals::Letimer0) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
+    pub const fn set_letimer(&mut self, n: usize, val: super::vals::Letimer) {
+        assert!(n < 1usize);
+        let offs = 0usize + n * 0usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
     #[doc = "Low Energy Sensor Interface Prescaler."]
     #[must_use]
@@ -2895,7 +2907,7 @@ impl Default for Lfapresc0 {
 impl core::fmt::Debug for Lfapresc0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Lfapresc0")
-            .field("letimer0", &self.letimer0())
+            .field("letimer[0]", &self.letimer(0usize))
             .field("lesense", &self.lesense())
             .finish()
     }
@@ -2905,8 +2917,8 @@ impl defmt::Format for Lfapresc0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Lfapresc0 {{ letimer0: {:?}, lesense: {:?} }}",
-            self.letimer0(),
+            "Lfapresc0 {{ letimer[0]: {:?}, lesense: {:?} }}",
+            self.letimer(0usize),
             self.lesense()
         )
     }
@@ -3041,14 +3053,18 @@ impl Lfbpresc0 {
     #[doc = "Low Energy UART 0 Prescaler."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0(&self) -> super::vals::Leuart0 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Leuart0::from_bits(val as u8)
+    pub const fn leuart(&self, n: usize) -> super::vals::Leuart {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::Leuart::from_bits(val as u8)
     }
     #[doc = "Low Energy UART 0 Prescaler."]
     #[inline(always)]
-    pub const fn set_leuart0(&mut self, val: super::vals::Leuart0) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
+    pub const fn set_leuart(&mut self, n: usize, val: super::vals::Leuart) {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "Capacitive touch sense module Prescaler."]
     #[must_use]
@@ -3073,7 +3089,7 @@ impl core::fmt::Debug for Lfbpresc0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Lfbpresc0")
             .field("systick", &self.systick())
-            .field("leuart0", &self.leuart0())
+            .field("leuart[0]", &self.leuart(0usize))
             .field("csen", &self.csen())
             .finish()
     }
@@ -3083,9 +3099,9 @@ impl defmt::Format for Lfbpresc0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Lfbpresc0 {{ systick: {:?}, leuart0: {:?}, csen: {:?} }}",
+            "Lfbpresc0 {{ systick: {:?}, leuart[0]: {:?}, csen: {:?} }}",
             self.systick(),
-            self.leuart0(),
+            self.leuart(0usize),
             self.csen()
         )
     }
@@ -3705,74 +3721,34 @@ impl Pcntctrl {
     #[doc = "PCNT0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0clken(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn pcnt_clken(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 0usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "PCNT0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_pcnt0clken(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+    pub const fn set_pcnt_clken(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 0usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "PCNT0 Clock Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0clksel(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn pcnt_clksel(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "PCNT0 Clock Select."]
     #[inline(always)]
-    pub const fn set_pcnt0clksel(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "PCNT1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1clken(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PCNT1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_pcnt1clken(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "PCNT1 Clock Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1clksel(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PCNT1 Clock Select."]
-    #[inline(always)]
-    pub const fn set_pcnt1clksel(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "PCNT2 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2clken(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PCNT2 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_pcnt2clken(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "PCNT2 Clock Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2clksel(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "PCNT2 Clock Select."]
-    #[inline(always)]
-    pub const fn set_pcnt2clksel(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_pcnt_clksel(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Pcntctrl {
@@ -3784,12 +3760,12 @@ impl Default for Pcntctrl {
 impl core::fmt::Debug for Pcntctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Pcntctrl")
-            .field("pcnt0clken", &self.pcnt0clken())
-            .field("pcnt0clksel", &self.pcnt0clksel())
-            .field("pcnt1clken", &self.pcnt1clken())
-            .field("pcnt1clksel", &self.pcnt1clksel())
-            .field("pcnt2clken", &self.pcnt2clken())
-            .field("pcnt2clksel", &self.pcnt2clksel())
+            .field("pcnt_clken[0]", &self.pcnt_clken(0usize))
+            .field("pcnt_clken[1]", &self.pcnt_clken(1usize))
+            .field("pcnt_clken[2]", &self.pcnt_clken(2usize))
+            .field("pcnt_clksel[0]", &self.pcnt_clksel(0usize))
+            .field("pcnt_clksel[1]", &self.pcnt_clksel(1usize))
+            .field("pcnt_clksel[2]", &self.pcnt_clksel(2usize))
             .finish()
     }
 }
@@ -3798,13 +3774,13 @@ impl defmt::Format for Pcntctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pcntctrl {{ pcnt0clken: {=bool:?}, pcnt0clksel: {=bool:?}, pcnt1clken: {=bool:?}, pcnt1clksel: {=bool:?}, pcnt2clken: {=bool:?}, pcnt2clksel: {=bool:?} }}",
-            self.pcnt0clken(),
-            self.pcnt0clksel(),
-            self.pcnt1clken(),
-            self.pcnt1clksel(),
-            self.pcnt2clken(),
-            self.pcnt2clksel()
+            "Pcntctrl {{ pcnt_clken[0]: {=bool:?}, pcnt_clken[1]: {=bool:?}, pcnt_clken[2]: {=bool:?}, pcnt_clksel[0]: {=bool:?}, pcnt_clksel[1]: {=bool:?}, pcnt_clksel[2]: {=bool:?} }}",
+            self.pcnt_clken(0usize),
+            self.pcnt_clken(1usize),
+            self.pcnt_clken(2usize),
+            self.pcnt_clksel(0usize),
+            self.pcnt_clksel(1usize),
+            self.pcnt_clksel(2usize)
         )
     }
 }
@@ -3816,26 +3792,18 @@ impl Routeloc0 {
     #[doc = "I/O Location."]
     #[must_use]
     #[inline(always)]
-    pub const fn clkout0loc(&self) -> super::vals::Clkout0loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Clkout0loc::from_bits(val as u8)
+    pub const fn clkout_loc(&self, n: usize) -> super::vals::ClkoutLoc {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x3f;
+        super::vals::ClkoutLoc::from_bits(val as u8)
     }
     #[doc = "I/O Location."]
     #[inline(always)]
-    pub const fn set_clkout0loc(&mut self, val: super::vals::Clkout0loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn clkout1loc(&self) -> super::vals::Clkout1loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Clkout1loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_clkout1loc(&mut self, val: super::vals::Clkout1loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
+    pub const fn set_clkout_loc(&mut self, n: usize, val: super::vals::ClkoutLoc) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
     }
 }
 impl Default for Routeloc0 {
@@ -3847,8 +3815,8 @@ impl Default for Routeloc0 {
 impl core::fmt::Debug for Routeloc0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routeloc0")
-            .field("clkout0loc", &self.clkout0loc())
-            .field("clkout1loc", &self.clkout1loc())
+            .field("clkout_loc[0]", &self.clkout_loc(0usize))
+            .field("clkout_loc[1]", &self.clkout_loc(1usize))
             .finish()
     }
 }
@@ -3857,9 +3825,9 @@ impl defmt::Format for Routeloc0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routeloc0 {{ clkout0loc: {:?}, clkout1loc: {:?} }}",
-            self.clkout0loc(),
-            self.clkout1loc()
+            "Routeloc0 {{ clkout_loc[0]: {:?}, clkout_loc[1]: {:?} }}",
+            self.clkout_loc(0usize),
+            self.clkout_loc(1usize)
         )
     }
 }
@@ -3908,26 +3876,18 @@ impl Routepen {
     #[doc = "CLKOUT0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn clkout0pen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn clkout_pen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CLKOUT0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_clkout0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "CLKOUT1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn clkout1pen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CLKOUT1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_clkout1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_clkout_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CLKIN0 Pin Enable."]
     #[must_use]
@@ -3951,8 +3911,8 @@ impl Default for Routepen {
 impl core::fmt::Debug for Routepen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routepen")
-            .field("clkout0pen", &self.clkout0pen())
-            .field("clkout1pen", &self.clkout1pen())
+            .field("clkout_pen[0]", &self.clkout_pen(0usize))
+            .field("clkout_pen[1]", &self.clkout_pen(1usize))
             .field("clkin0pen", &self.clkin0pen())
             .finish()
     }
@@ -3962,9 +3922,9 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ clkout0pen: {=bool:?}, clkout1pen: {=bool:?}, clkin0pen: {=bool:?} }}",
-            self.clkout0pen(),
-            self.clkout1pen(),
+            "Routepen {{ clkout_pen[0]: {=bool:?}, clkout_pen[1]: {=bool:?}, clkin0pen: {=bool:?} }}",
+            self.clkout_pen(0usize),
+            self.clkout_pen(1usize),
             self.clkin0pen()
         )
     }

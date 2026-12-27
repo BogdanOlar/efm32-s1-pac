@@ -200,13 +200,13 @@ impl DmaReq {
     #[doc = "DMA Request 0 PRS Channel Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::vals::Dmareq0Prssel {
+    pub const fn prssel(&self) -> super::vals::DmaReqPrssel {
         let val = (self.0 >> 6usize) & 0x1f;
-        super::vals::Dmareq0Prssel::from_bits(val as u8)
+        super::vals::DmaReqPrssel::from_bits(val as u8)
     }
     #[doc = "DMA Request 0 PRS Channel Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::vals::Dmareq0Prssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::DmaReqPrssel) {
         self.0 = (self.0 & !(0x1f << 6usize)) | (((val.to_bits() as u32) & 0x1f) << 6usize);
     }
 }
@@ -323,498 +323,51 @@ impl defmt::Format for Peek {
 #[doc = "I/O Routing Location Register."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc0(pub u32);
-impl Routeloc0 {
+pub struct Routeloc(pub u32);
+impl Routeloc {
     #[doc = "I/O Location."]
     #[must_use]
     #[inline(always)]
-    pub const fn ch0loc(&self) -> super::vals::Ch0loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch0loc::from_bits(val as u8)
+    pub const fn ch_loc(&self, n: usize) -> super::vals::ChLoc {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x3f;
+        super::vals::ChLoc::from_bits(val as u8)
     }
     #[doc = "I/O Location."]
     #[inline(always)]
-    pub const fn set_ch0loc(&mut self, val: super::vals::Ch0loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch1loc(&self) -> super::vals::Ch1loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch1loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch1loc(&mut self, val: super::vals::Ch1loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch2loc(&self) -> super::vals::Ch2loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch2loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch2loc(&mut self, val: super::vals::Ch2loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch3loc(&self) -> super::vals::Ch3loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch3loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch3loc(&mut self, val: super::vals::Ch3loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
+    pub const fn set_ch_loc(&mut self, n: usize, val: super::vals::ChLoc) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
     }
 }
-impl Default for Routeloc0 {
+impl Default for Routeloc {
     #[inline(always)]
-    fn default() -> Routeloc0 {
-        Routeloc0(0)
+    fn default() -> Routeloc {
+        Routeloc(0)
     }
 }
-impl core::fmt::Debug for Routeloc0 {
+impl core::fmt::Debug for Routeloc {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc0")
-            .field("ch0loc", &self.ch0loc())
-            .field("ch1loc", &self.ch1loc())
-            .field("ch2loc", &self.ch2loc())
-            .field("ch3loc", &self.ch3loc())
+        f.debug_struct("Routeloc")
+            .field("ch_loc[0]", &self.ch_loc(0usize))
+            .field("ch_loc[1]", &self.ch_loc(1usize))
+            .field("ch_loc[2]", &self.ch_loc(2usize))
+            .field("ch_loc[3]", &self.ch_loc(3usize))
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc0 {
+impl defmt::Format for Routeloc {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routeloc0 {{ ch0loc: {:?}, ch1loc: {:?}, ch2loc: {:?}, ch3loc: {:?} }}",
-            self.ch0loc(),
-            self.ch1loc(),
-            self.ch2loc(),
-            self.ch3loc()
-        )
-    }
-}
-#[doc = "I/O Routing Location Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc1(pub u32);
-impl Routeloc1 {
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch4loc(&self) -> super::vals::Ch4loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch4loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch4loc(&mut self, val: super::vals::Ch4loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch5loc(&self) -> super::vals::Ch5loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch5loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch5loc(&mut self, val: super::vals::Ch5loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch6loc(&self) -> super::vals::Ch6loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch6loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch6loc(&mut self, val: super::vals::Ch6loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch7loc(&self) -> super::vals::Ch7loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch7loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch7loc(&mut self, val: super::vals::Ch7loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Routeloc1 {
-    #[inline(always)]
-    fn default() -> Routeloc1 {
-        Routeloc1(0)
-    }
-}
-impl core::fmt::Debug for Routeloc1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc1")
-            .field("ch4loc", &self.ch4loc())
-            .field("ch5loc", &self.ch5loc())
-            .field("ch6loc", &self.ch6loc())
-            .field("ch7loc", &self.ch7loc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Routeloc1 {{ ch4loc: {:?}, ch5loc: {:?}, ch6loc: {:?}, ch7loc: {:?} }}",
-            self.ch4loc(),
-            self.ch5loc(),
-            self.ch6loc(),
-            self.ch7loc()
-        )
-    }
-}
-#[doc = "I/O Routing Location Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc2(pub u32);
-impl Routeloc2 {
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch8loc(&self) -> super::vals::Ch8loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch8loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch8loc(&mut self, val: super::vals::Ch8loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch9loc(&self) -> super::vals::Ch9loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch9loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch9loc(&mut self, val: super::vals::Ch9loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch10loc(&self) -> super::vals::Ch10loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch10loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch10loc(&mut self, val: super::vals::Ch10loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch11loc(&self) -> super::vals::Ch11loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch11loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch11loc(&mut self, val: super::vals::Ch11loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Routeloc2 {
-    #[inline(always)]
-    fn default() -> Routeloc2 {
-        Routeloc2(0)
-    }
-}
-impl core::fmt::Debug for Routeloc2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc2")
-            .field("ch8loc", &self.ch8loc())
-            .field("ch9loc", &self.ch9loc())
-            .field("ch10loc", &self.ch10loc())
-            .field("ch11loc", &self.ch11loc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Routeloc2 {{ ch8loc: {:?}, ch9loc: {:?}, ch10loc: {:?}, ch11loc: {:?} }}",
-            self.ch8loc(),
-            self.ch9loc(),
-            self.ch10loc(),
-            self.ch11loc()
-        )
-    }
-}
-#[doc = "I/O Routing Location Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc3(pub u32);
-impl Routeloc3 {
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch12loc(&self) -> super::vals::Ch12loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch12loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch12loc(&mut self, val: super::vals::Ch12loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch13loc(&self) -> super::vals::Ch13loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch13loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch13loc(&mut self, val: super::vals::Ch13loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch14loc(&self) -> super::vals::Ch14loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch14loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch14loc(&mut self, val: super::vals::Ch14loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch15loc(&self) -> super::vals::Ch15loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch15loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch15loc(&mut self, val: super::vals::Ch15loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Routeloc3 {
-    #[inline(always)]
-    fn default() -> Routeloc3 {
-        Routeloc3(0)
-    }
-}
-impl core::fmt::Debug for Routeloc3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc3")
-            .field("ch12loc", &self.ch12loc())
-            .field("ch13loc", &self.ch13loc())
-            .field("ch14loc", &self.ch14loc())
-            .field("ch15loc", &self.ch15loc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Routeloc3 {{ ch12loc: {:?}, ch13loc: {:?}, ch14loc: {:?}, ch15loc: {:?} }}",
-            self.ch12loc(),
-            self.ch13loc(),
-            self.ch14loc(),
-            self.ch15loc()
-        )
-    }
-}
-#[doc = "I/O Routing Location Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc4(pub u32);
-impl Routeloc4 {
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch16loc(&self) -> super::vals::Ch16loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch16loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch16loc(&mut self, val: super::vals::Ch16loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch17loc(&self) -> super::vals::Ch17loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch17loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch17loc(&mut self, val: super::vals::Ch17loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch18loc(&self) -> super::vals::Ch18loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch18loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch18loc(&mut self, val: super::vals::Ch18loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch19loc(&self) -> super::vals::Ch19loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch19loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch19loc(&mut self, val: super::vals::Ch19loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Routeloc4 {
-    #[inline(always)]
-    fn default() -> Routeloc4 {
-        Routeloc4(0)
-    }
-}
-impl core::fmt::Debug for Routeloc4 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc4")
-            .field("ch16loc", &self.ch16loc())
-            .field("ch17loc", &self.ch17loc())
-            .field("ch18loc", &self.ch18loc())
-            .field("ch19loc", &self.ch19loc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc4 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Routeloc4 {{ ch16loc: {:?}, ch17loc: {:?}, ch18loc: {:?}, ch19loc: {:?} }}",
-            self.ch16loc(),
-            self.ch17loc(),
-            self.ch18loc(),
-            self.ch19loc()
-        )
-    }
-}
-#[doc = "I/O Routing Location Register."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Routeloc5(pub u32);
-impl Routeloc5 {
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch20loc(&self) -> super::vals::Ch20loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Ch20loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch20loc(&mut self, val: super::vals::Ch20loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch21loc(&self) -> super::vals::Ch21loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Ch21loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch21loc(&mut self, val: super::vals::Ch21loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch22loc(&self) -> super::vals::Ch22loc {
-        let val = (self.0 >> 16usize) & 0x3f;
-        super::vals::Ch22loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch22loc(&mut self, val: super::vals::Ch22loc) {
-        self.0 = (self.0 & !(0x3f << 16usize)) | (((val.to_bits() as u32) & 0x3f) << 16usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ch23loc(&self) -> super::vals::Ch23loc {
-        let val = (self.0 >> 24usize) & 0x3f;
-        super::vals::Ch23loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_ch23loc(&mut self, val: super::vals::Ch23loc) {
-        self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
-    }
-}
-impl Default for Routeloc5 {
-    #[inline(always)]
-    fn default() -> Routeloc5 {
-        Routeloc5(0)
-    }
-}
-impl core::fmt::Debug for Routeloc5 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Routeloc5")
-            .field("ch20loc", &self.ch20loc())
-            .field("ch21loc", &self.ch21loc())
-            .field("ch22loc", &self.ch22loc())
-            .field("ch23loc", &self.ch23loc())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Routeloc5 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Routeloc5 {{ ch20loc: {:?}, ch21loc: {:?}, ch22loc: {:?}, ch23loc: {:?} }}",
-            self.ch20loc(),
-            self.ch21loc(),
-            self.ch22loc(),
-            self.ch23loc()
+            "Routeloc {{ ch_loc[0]: {:?}, ch_loc[1]: {:?}, ch_loc[2]: {:?}, ch_loc[3]: {:?} }}",
+            self.ch_loc(0usize),
+            self.ch_loc(1usize),
+            self.ch_loc(2usize),
+            self.ch_loc(3usize)
         )
     }
 }

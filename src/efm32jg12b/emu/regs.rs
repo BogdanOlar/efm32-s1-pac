@@ -973,169 +973,141 @@ impl Em23pernoretaincmd {
     #[doc = "Clears Status Bit of ACMP0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0unlock(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn acmp_unlock(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of ACMP0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_acmp0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Clears Status Bit of ACMP1 and Unlocks Access to It."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1unlock(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clears Status Bit of ACMP1 and Unlocks Access to It."]
-    #[inline(always)]
-    pub const fn set_acmp1unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_acmp_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of PCNT0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0unlock(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn pcnt_unlock(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of PCNT0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_pcnt0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Clears Status Bit of PCNT1 and Unlocks Access to It."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1unlock(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clears Status Bit of PCNT1 and Unlocks Access to It."]
-    #[inline(always)]
-    pub const fn set_pcnt1unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Clears Status Bit of PCNT2 and Unlocks Access to It."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2unlock(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clears Status Bit of PCNT2 and Unlocks Access to It."]
-    #[inline(always)]
-    pub const fn set_pcnt2unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pcnt_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of I2C0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn i2c0unlock(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn i2c_unlock(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of I2C0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_i2c0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Clears Status Bit of I2C1 and Unlocks Access to It."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c1unlock(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clears Status Bit of I2C1 and Unlocks Access to It."]
-    #[inline(always)]
-    pub const fn set_i2c1unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_i2c_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of DAC0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn dac0unlock(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vdac_unlock(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of DAC0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_dac0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vdac_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of IDAC0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn idac0unlock(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn idac_unlock(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of IDAC0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_idac0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_idac_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of ADC0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0unlock(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
+    pub const fn adc_unlock(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of ADC0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_adc0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_adc_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of LETIMER0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0unlock(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
+    pub const fn letimer_unlock(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of LETIMER0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_letimer0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+    pub const fn set_letimer_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of WDOG0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn wdog0unlock(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
+    pub const fn wdog_unlock(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of WDOG0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_wdog0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Clears Status Bit of WDOG1 and Unlocks Access to It."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wdog1unlock(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clears Status Bit of WDOG1 and Unlocks Access to It."]
-    #[inline(always)]
-    pub const fn set_wdog1unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_wdog_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clears Status Bit of LESENSE0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn lesense0unlock(&self) -> bool {
+    pub const fn lesenseunlock(&self) -> bool {
         let val = (self.0 >> 13usize) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of LESENSE0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_lesense0unlock(&mut self, val: bool) {
+    pub const fn set_lesenseunlock(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
     }
     #[doc = "Clears Status Bit of CSEN and Unlocks Access to It."]
@@ -1153,14 +1125,18 @@ impl Em23pernoretaincmd {
     #[doc = "Clears Status Bit of LEUART0 and Unlocks Access to It."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0unlock(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn leuart_unlock(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clears Status Bit of LEUART0 and Unlocks Access to It."]
     #[inline(always)]
-    pub const fn set_leuart0unlock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_leuart_unlock(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Em23pernoretaincmd {
@@ -1172,22 +1148,22 @@ impl Default for Em23pernoretaincmd {
 impl core::fmt::Debug for Em23pernoretaincmd {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Em23pernoretaincmd")
-            .field("acmp0unlock", &self.acmp0unlock())
-            .field("acmp1unlock", &self.acmp1unlock())
-            .field("pcnt0unlock", &self.pcnt0unlock())
-            .field("pcnt1unlock", &self.pcnt1unlock())
-            .field("pcnt2unlock", &self.pcnt2unlock())
-            .field("i2c0unlock", &self.i2c0unlock())
-            .field("i2c1unlock", &self.i2c1unlock())
-            .field("dac0unlock", &self.dac0unlock())
-            .field("idac0unlock", &self.idac0unlock())
-            .field("adc0unlock", &self.adc0unlock())
-            .field("letimer0unlock", &self.letimer0unlock())
-            .field("wdog0unlock", &self.wdog0unlock())
-            .field("wdog1unlock", &self.wdog1unlock())
-            .field("lesense0unlock", &self.lesense0unlock())
+            .field("acmp_unlock[0]", &self.acmp_unlock(0usize))
+            .field("acmp_unlock[1]", &self.acmp_unlock(1usize))
+            .field("pcnt_unlock[0]", &self.pcnt_unlock(0usize))
+            .field("pcnt_unlock[1]", &self.pcnt_unlock(1usize))
+            .field("pcnt_unlock[2]", &self.pcnt_unlock(2usize))
+            .field("i2c_unlock[0]", &self.i2c_unlock(0usize))
+            .field("i2c_unlock[1]", &self.i2c_unlock(1usize))
+            .field("vdac_unlock[0]", &self.vdac_unlock(0usize))
+            .field("idac_unlock[0]", &self.idac_unlock(0usize))
+            .field("adc_unlock[0]", &self.adc_unlock(0usize))
+            .field("letimer_unlock[0]", &self.letimer_unlock(0usize))
+            .field("wdog_unlock[0]", &self.wdog_unlock(0usize))
+            .field("wdog_unlock[1]", &self.wdog_unlock(1usize))
+            .field("lesenseunlock", &self.lesenseunlock())
             .field("csenunlock", &self.csenunlock())
-            .field("leuart0unlock", &self.leuart0unlock())
+            .field("leuart_unlock[0]", &self.leuart_unlock(0usize))
             .finish()
     }
 }
@@ -1196,23 +1172,23 @@ impl defmt::Format for Em23pernoretaincmd {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Em23pernoretaincmd {{ acmp0unlock: {=bool:?}, acmp1unlock: {=bool:?}, pcnt0unlock: {=bool:?}, pcnt1unlock: {=bool:?}, pcnt2unlock: {=bool:?}, i2c0unlock: {=bool:?}, i2c1unlock: {=bool:?}, dac0unlock: {=bool:?}, idac0unlock: {=bool:?}, adc0unlock: {=bool:?}, letimer0unlock: {=bool:?}, wdog0unlock: {=bool:?}, wdog1unlock: {=bool:?}, lesense0unlock: {=bool:?}, csenunlock: {=bool:?}, leuart0unlock: {=bool:?} }}",
-            self.acmp0unlock(),
-            self.acmp1unlock(),
-            self.pcnt0unlock(),
-            self.pcnt1unlock(),
-            self.pcnt2unlock(),
-            self.i2c0unlock(),
-            self.i2c1unlock(),
-            self.dac0unlock(),
-            self.idac0unlock(),
-            self.adc0unlock(),
-            self.letimer0unlock(),
-            self.wdog0unlock(),
-            self.wdog1unlock(),
-            self.lesense0unlock(),
+            "Em23pernoretaincmd {{ acmp_unlock[0]: {=bool:?}, acmp_unlock[1]: {=bool:?}, pcnt_unlock[0]: {=bool:?}, pcnt_unlock[1]: {=bool:?}, pcnt_unlock[2]: {=bool:?}, i2c_unlock[0]: {=bool:?}, i2c_unlock[1]: {=bool:?}, vdac_unlock[0]: {=bool:?}, idac_unlock[0]: {=bool:?}, adc_unlock[0]: {=bool:?}, letimer_unlock[0]: {=bool:?}, wdog_unlock[0]: {=bool:?}, wdog_unlock[1]: {=bool:?}, lesenseunlock: {=bool:?}, csenunlock: {=bool:?}, leuart_unlock[0]: {=bool:?} }}",
+            self.acmp_unlock(0usize),
+            self.acmp_unlock(1usize),
+            self.pcnt_unlock(0usize),
+            self.pcnt_unlock(1usize),
+            self.pcnt_unlock(2usize),
+            self.i2c_unlock(0usize),
+            self.i2c_unlock(1usize),
+            self.vdac_unlock(0usize),
+            self.idac_unlock(0usize),
+            self.adc_unlock(0usize),
+            self.letimer_unlock(0usize),
+            self.wdog_unlock(0usize),
+            self.wdog_unlock(1usize),
+            self.lesenseunlock(),
             self.csenunlock(),
-            self.leuart0unlock()
+            self.leuart_unlock(0usize)
         )
     }
 }
@@ -1224,169 +1200,141 @@ impl Em23pernoretainctrl {
     #[doc = "Allow Power Down of ACMP0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0dis(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn acmp_dis(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of ACMP0 During EM23."]
     #[inline(always)]
-    pub const fn set_acmp0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Allow Power Down of ACMP1 During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1dis(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Allow Power Down of ACMP1 During EM23."]
-    #[inline(always)]
-    pub const fn set_acmp1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_acmp_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of PCNT0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0dis(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn pcnt_dis(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of PCNT0 During EM23."]
     #[inline(always)]
-    pub const fn set_pcnt0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Allow Power Down of PCNT1 During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1dis(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Allow Power Down of PCNT1 During EM23."]
-    #[inline(always)]
-    pub const fn set_pcnt1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Allow Power Down of PCNT2 During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2dis(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Allow Power Down of PCNT2 During EM23."]
-    #[inline(always)]
-    pub const fn set_pcnt2dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pcnt_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of I2C0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn i2c0dis(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn i2c_dis(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of I2C0 During EM23."]
     #[inline(always)]
-    pub const fn set_i2c0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Allow Power Down of I2C1 During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c1dis(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Allow Power Down of I2C1 During EM23."]
-    #[inline(always)]
-    pub const fn set_i2c1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_i2c_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of DAC0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn vdac0dis(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vdac_dis(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of DAC0 During EM23."]
     #[inline(always)]
-    pub const fn set_vdac0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vdac_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of IDAC0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn idac0dis(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn idac_dis(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of IDAC0 During EM23."]
     #[inline(always)]
-    pub const fn set_idac0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_idac_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of ADC0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0dis(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
+    pub const fn adc_dis(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of ADC0 During EM23."]
     #[inline(always)]
-    pub const fn set_adc0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_adc_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of LETIMER0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0dis(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
+    pub const fn letimer_dis(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of LETIMER0 During EM23."]
     #[inline(always)]
-    pub const fn set_letimer0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+    pub const fn set_letimer_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of WDOG0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn wdog0dis(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
+    pub const fn wdog_dis(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of WDOG0 During EM23."]
     #[inline(always)]
-    pub const fn set_wdog0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Allow Power Down of WDOG1 During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wdog1dis(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Allow Power Down of WDOG1 During EM23."]
-    #[inline(always)]
-    pub const fn set_wdog1dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_wdog_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Allow Power Down of LESENSE0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn lesense0dis(&self) -> bool {
+    pub const fn lesensedis(&self) -> bool {
         let val = (self.0 >> 13usize) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of LESENSE0 During EM23."]
     #[inline(always)]
-    pub const fn set_lesense0dis(&mut self, val: bool) {
+    pub const fn set_lesensedis(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
     }
     #[doc = "Allow Power Down of CSEN During EM23."]
@@ -1404,14 +1352,18 @@ impl Em23pernoretainctrl {
     #[doc = "Allow Power Down of LEUART0 During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0dis(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn leuart_dis(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Allow Power Down of LEUART0 During EM23."]
     #[inline(always)]
-    pub const fn set_leuart0dis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_leuart_dis(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Em23pernoretainctrl {
@@ -1423,22 +1375,22 @@ impl Default for Em23pernoretainctrl {
 impl core::fmt::Debug for Em23pernoretainctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Em23pernoretainctrl")
-            .field("acmp0dis", &self.acmp0dis())
-            .field("acmp1dis", &self.acmp1dis())
-            .field("pcnt0dis", &self.pcnt0dis())
-            .field("pcnt1dis", &self.pcnt1dis())
-            .field("pcnt2dis", &self.pcnt2dis())
-            .field("i2c0dis", &self.i2c0dis())
-            .field("i2c1dis", &self.i2c1dis())
-            .field("vdac0dis", &self.vdac0dis())
-            .field("idac0dis", &self.idac0dis())
-            .field("adc0dis", &self.adc0dis())
-            .field("letimer0dis", &self.letimer0dis())
-            .field("wdog0dis", &self.wdog0dis())
-            .field("wdog1dis", &self.wdog1dis())
-            .field("lesense0dis", &self.lesense0dis())
+            .field("acmp_dis[0]", &self.acmp_dis(0usize))
+            .field("acmp_dis[1]", &self.acmp_dis(1usize))
+            .field("pcnt_dis[0]", &self.pcnt_dis(0usize))
+            .field("pcnt_dis[1]", &self.pcnt_dis(1usize))
+            .field("pcnt_dis[2]", &self.pcnt_dis(2usize))
+            .field("i2c_dis[0]", &self.i2c_dis(0usize))
+            .field("i2c_dis[1]", &self.i2c_dis(1usize))
+            .field("vdac_dis[0]", &self.vdac_dis(0usize))
+            .field("idac_dis[0]", &self.idac_dis(0usize))
+            .field("adc_dis[0]", &self.adc_dis(0usize))
+            .field("letimer_dis[0]", &self.letimer_dis(0usize))
+            .field("wdog_dis[0]", &self.wdog_dis(0usize))
+            .field("wdog_dis[1]", &self.wdog_dis(1usize))
+            .field("lesensedis", &self.lesensedis())
             .field("csendis", &self.csendis())
-            .field("leuart0dis", &self.leuart0dis())
+            .field("leuart_dis[0]", &self.leuart_dis(0usize))
             .finish()
     }
 }
@@ -1447,23 +1399,23 @@ impl defmt::Format for Em23pernoretainctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Em23pernoretainctrl {{ acmp0dis: {=bool:?}, acmp1dis: {=bool:?}, pcnt0dis: {=bool:?}, pcnt1dis: {=bool:?}, pcnt2dis: {=bool:?}, i2c0dis: {=bool:?}, i2c1dis: {=bool:?}, vdac0dis: {=bool:?}, idac0dis: {=bool:?}, adc0dis: {=bool:?}, letimer0dis: {=bool:?}, wdog0dis: {=bool:?}, wdog1dis: {=bool:?}, lesense0dis: {=bool:?}, csendis: {=bool:?}, leuart0dis: {=bool:?} }}",
-            self.acmp0dis(),
-            self.acmp1dis(),
-            self.pcnt0dis(),
-            self.pcnt1dis(),
-            self.pcnt2dis(),
-            self.i2c0dis(),
-            self.i2c1dis(),
-            self.vdac0dis(),
-            self.idac0dis(),
-            self.adc0dis(),
-            self.letimer0dis(),
-            self.wdog0dis(),
-            self.wdog1dis(),
-            self.lesense0dis(),
+            "Em23pernoretainctrl {{ acmp_dis[0]: {=bool:?}, acmp_dis[1]: {=bool:?}, pcnt_dis[0]: {=bool:?}, pcnt_dis[1]: {=bool:?}, pcnt_dis[2]: {=bool:?}, i2c_dis[0]: {=bool:?}, i2c_dis[1]: {=bool:?}, vdac_dis[0]: {=bool:?}, idac_dis[0]: {=bool:?}, adc_dis[0]: {=bool:?}, letimer_dis[0]: {=bool:?}, wdog_dis[0]: {=bool:?}, wdog_dis[1]: {=bool:?}, lesensedis: {=bool:?}, csendis: {=bool:?}, leuart_dis[0]: {=bool:?} }}",
+            self.acmp_dis(0usize),
+            self.acmp_dis(1usize),
+            self.pcnt_dis(0usize),
+            self.pcnt_dis(1usize),
+            self.pcnt_dis(2usize),
+            self.i2c_dis(0usize),
+            self.i2c_dis(1usize),
+            self.vdac_dis(0usize),
+            self.idac_dis(0usize),
+            self.adc_dis(0usize),
+            self.letimer_dis(0usize),
+            self.wdog_dis(0usize),
+            self.wdog_dis(1usize),
+            self.lesensedis(),
             self.csendis(),
-            self.leuart0dis()
+            self.leuart_dis(0usize)
         )
     }
 }
@@ -1475,169 +1427,141 @@ impl Em23pernoretainstatus {
     #[doc = "Indicates If ACMP0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0locked(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn acmp_locked(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If ACMP0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_acmp0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Indicates If ACMP1 Powered Down During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1locked(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Indicates If ACMP1 Powered Down During EM23."]
-    #[inline(always)]
-    pub const fn set_acmp1locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_acmp_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If PCNT0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn pcnt0locked(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
+    pub const fn pcnt_locked(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If PCNT0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_pcnt0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Indicates If PCNT1 Powered Down During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt1locked(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Indicates If PCNT1 Powered Down During EM23."]
-    #[inline(always)]
-    pub const fn set_pcnt1locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Indicates If PCNT2 Powered Down During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pcnt2locked(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Indicates If PCNT2 Powered Down During EM23."]
-    #[inline(always)]
-    pub const fn set_pcnt2locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_pcnt_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 2usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If I2C0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn i2c0locked(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn i2c_locked(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If I2C0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_i2c0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Indicates If I2C1 Powered Down During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c1locked(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Indicates If I2C1 Powered Down During EM23."]
-    #[inline(always)]
-    pub const fn set_i2c1locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_i2c_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If DAC0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn dac0locked(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vdac_locked(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If DAC0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_dac0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vdac_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If IDAC0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn idac0locked(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn idac_locked(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If IDAC0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_idac0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_idac_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If ADC0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0locked(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
+    pub const fn adc_locked(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If ADC0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_adc0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_adc_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 9usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If LETIMER0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0locked(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
+    pub const fn letimer_locked(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If LETIMER0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_letimer0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+    pub const fn set_letimer_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 10usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If WDOG0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn wdog0locked(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
+    pub const fn wdog_locked(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If WDOG0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_wdog0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Indicates If WDOG1 Powered Down During EM23."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wdog1locked(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Indicates If WDOG1 Powered Down During EM23."]
-    #[inline(always)]
-    pub const fn set_wdog1locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_wdog_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 11usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Indicates If LESENSE0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn lesense0locked(&self) -> bool {
+    pub const fn lesenselocked(&self) -> bool {
         let val = (self.0 >> 13usize) & 0x01;
         val != 0
     }
     #[doc = "Indicates If LESENSE0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_lesense0locked(&mut self, val: bool) {
+    pub const fn set_lesenselocked(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
     }
     #[doc = "Indicates If CSEN Powered Down During EM23."]
@@ -1655,14 +1579,18 @@ impl Em23pernoretainstatus {
     #[doc = "Indicates If LEUART0 Powered Down During EM23."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0locked(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
+    pub const fn leuart_locked(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Indicates If LEUART0 Powered Down During EM23."]
     #[inline(always)]
-    pub const fn set_leuart0locked(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+    pub const fn set_leuart_locked(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 15usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Em23pernoretainstatus {
@@ -1674,22 +1602,22 @@ impl Default for Em23pernoretainstatus {
 impl core::fmt::Debug for Em23pernoretainstatus {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Em23pernoretainstatus")
-            .field("acmp0locked", &self.acmp0locked())
-            .field("acmp1locked", &self.acmp1locked())
-            .field("pcnt0locked", &self.pcnt0locked())
-            .field("pcnt1locked", &self.pcnt1locked())
-            .field("pcnt2locked", &self.pcnt2locked())
-            .field("i2c0locked", &self.i2c0locked())
-            .field("i2c1locked", &self.i2c1locked())
-            .field("dac0locked", &self.dac0locked())
-            .field("idac0locked", &self.idac0locked())
-            .field("adc0locked", &self.adc0locked())
-            .field("letimer0locked", &self.letimer0locked())
-            .field("wdog0locked", &self.wdog0locked())
-            .field("wdog1locked", &self.wdog1locked())
-            .field("lesense0locked", &self.lesense0locked())
+            .field("acmp_locked[0]", &self.acmp_locked(0usize))
+            .field("acmp_locked[1]", &self.acmp_locked(1usize))
+            .field("pcnt_locked[0]", &self.pcnt_locked(0usize))
+            .field("pcnt_locked[1]", &self.pcnt_locked(1usize))
+            .field("pcnt_locked[2]", &self.pcnt_locked(2usize))
+            .field("i2c_locked[0]", &self.i2c_locked(0usize))
+            .field("i2c_locked[1]", &self.i2c_locked(1usize))
+            .field("vdac_locked[0]", &self.vdac_locked(0usize))
+            .field("idac_locked[0]", &self.idac_locked(0usize))
+            .field("adc_locked[0]", &self.adc_locked(0usize))
+            .field("letimer_locked[0]", &self.letimer_locked(0usize))
+            .field("wdog_locked[0]", &self.wdog_locked(0usize))
+            .field("wdog_locked[1]", &self.wdog_locked(1usize))
+            .field("lesenselocked", &self.lesenselocked())
             .field("csenlocked", &self.csenlocked())
-            .field("leuart0locked", &self.leuart0locked())
+            .field("leuart_locked[0]", &self.leuart_locked(0usize))
             .finish()
     }
 }
@@ -1698,23 +1626,23 @@ impl defmt::Format for Em23pernoretainstatus {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Em23pernoretainstatus {{ acmp0locked: {=bool:?}, acmp1locked: {=bool:?}, pcnt0locked: {=bool:?}, pcnt1locked: {=bool:?}, pcnt2locked: {=bool:?}, i2c0locked: {=bool:?}, i2c1locked: {=bool:?}, dac0locked: {=bool:?}, idac0locked: {=bool:?}, adc0locked: {=bool:?}, letimer0locked: {=bool:?}, wdog0locked: {=bool:?}, wdog1locked: {=bool:?}, lesense0locked: {=bool:?}, csenlocked: {=bool:?}, leuart0locked: {=bool:?} }}",
-            self.acmp0locked(),
-            self.acmp1locked(),
-            self.pcnt0locked(),
-            self.pcnt1locked(),
-            self.pcnt2locked(),
-            self.i2c0locked(),
-            self.i2c1locked(),
-            self.dac0locked(),
-            self.idac0locked(),
-            self.adc0locked(),
-            self.letimer0locked(),
-            self.wdog0locked(),
-            self.wdog1locked(),
-            self.lesense0locked(),
+            "Em23pernoretainstatus {{ acmp_locked[0]: {=bool:?}, acmp_locked[1]: {=bool:?}, pcnt_locked[0]: {=bool:?}, pcnt_locked[1]: {=bool:?}, pcnt_locked[2]: {=bool:?}, i2c_locked[0]: {=bool:?}, i2c_locked[1]: {=bool:?}, vdac_locked[0]: {=bool:?}, idac_locked[0]: {=bool:?}, adc_locked[0]: {=bool:?}, letimer_locked[0]: {=bool:?}, wdog_locked[0]: {=bool:?}, wdog_locked[1]: {=bool:?}, lesenselocked: {=bool:?}, csenlocked: {=bool:?}, leuart_locked[0]: {=bool:?} }}",
+            self.acmp_locked(0usize),
+            self.acmp_locked(1usize),
+            self.pcnt_locked(0usize),
+            self.pcnt_locked(1usize),
+            self.pcnt_locked(2usize),
+            self.i2c_locked(0usize),
+            self.i2c_locked(1usize),
+            self.vdac_locked(0usize),
+            self.idac_locked(0usize),
+            self.adc_locked(0usize),
+            self.letimer_locked(0usize),
+            self.wdog_locked(0usize),
+            self.wdog_locked(1usize),
+            self.lesenselocked(),
             self.csenlocked(),
-            self.leuart0locked()
+            self.leuart_locked(0usize)
         )
     }
 }
@@ -1909,26 +1837,34 @@ impl Ien {
     #[doc = "VMONIO0FALL Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMONIO0FALL Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMONIO0RISE Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMONIO0RISE Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMONFVDDFALL Interrupt Enable."]
     #[must_use]
@@ -2090,8 +2026,8 @@ impl core::fmt::Debug for Ien {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -2112,15 +2048,15 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "Ien {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -2216,26 +2152,34 @@ impl If {
     #[doc = "VMON IOVDD0 Channel Fall."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel Fall."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON IOVDD0 Channel Rise."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel Rise."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON VDDFLASH Channel Fall."]
     #[must_use]
@@ -2397,8 +2341,8 @@ impl core::fmt::Debug for If {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -2419,15 +2363,15 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "If {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -2523,26 +2467,34 @@ impl Ifs {
     #[doc = "Set VMONIO0FALL Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0fall(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn vmonio_fall(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set VMONIO0FALL Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_vmonio0fall(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_vmonio_fall(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 6usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set VMONIO0RISE Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0rise(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn vmonio_rise(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set VMONIO0RISE Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_vmonio0rise(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_vmonio_rise(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 7usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set VMONFVDDFALL Interrupt Flag."]
     #[must_use]
@@ -2704,8 +2656,8 @@ impl core::fmt::Debug for Ifs {
             .field("vmonaltavddrise", &self.vmonaltavddrise())
             .field("vmondvddfall", &self.vmondvddfall())
             .field("vmondvddrise", &self.vmondvddrise())
-            .field("vmonio0fall", &self.vmonio0fall())
-            .field("vmonio0rise", &self.vmonio0rise())
+            .field("vmonio_fall[0]", &self.vmonio_fall(0usize))
+            .field("vmonio_rise[0]", &self.vmonio_rise(0usize))
             .field("vmonfvddfall", &self.vmonfvddfall())
             .field("vmonfvddrise", &self.vmonfvddrise())
             .field("pfetovercurrentlimit", &self.pfetovercurrentlimit())
@@ -2726,15 +2678,15 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio0fall: {=bool:?}, vmonio0rise: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
+            "Ifs {{ vmonavddfall: {=bool:?}, vmonavddrise: {=bool:?}, vmonaltavddfall: {=bool:?}, vmonaltavddrise: {=bool:?}, vmondvddfall: {=bool:?}, vmondvddrise: {=bool:?}, vmonio_fall[0]: {=bool:?}, vmonio_rise[0]: {=bool:?}, vmonfvddfall: {=bool:?}, vmonfvddrise: {=bool:?}, pfetovercurrentlimit: {=bool:?}, nfetovercurrentlimit: {=bool:?}, dcdclprunning: {=bool:?}, dcdclnrunning: {=bool:?}, dcdcinbypass: {=bool:?}, em23wakeup: {=bool:?}, vscaledone: {=bool:?}, temp: {=bool:?}, templow: {=bool:?}, temphigh: {=bool:?} }}",
             self.vmonavddfall(),
             self.vmonavddrise(),
             self.vmonaltavddfall(),
             self.vmonaltavddrise(),
             self.vmondvddfall(),
             self.vmondvddrise(),
-            self.vmonio0fall(),
-            self.vmonio0rise(),
+            self.vmonio_fall(0usize),
+            self.vmonio_rise(0usize),
             self.vmonfvddfall(),
             self.vmonfvddrise(),
             self.pfetovercurrentlimit(),
@@ -3097,14 +3049,18 @@ impl Status {
     #[doc = "VMON IOVDD0 Channel."]
     #[must_use]
     #[inline(always)]
-    pub const fn vmonio0(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn vmonio(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "VMON IOVDD0 Channel."]
     #[inline(always)]
-    pub const fn set_vmonio0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_vmonio(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 4usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "VMON VDDFLASH Channel."]
     #[must_use]
@@ -3180,7 +3136,7 @@ impl core::fmt::Debug for Status {
             .field("vmonavdd", &self.vmonavdd())
             .field("vmonaltavdd", &self.vmonaltavdd())
             .field("vmondvdd", &self.vmondvdd())
-            .field("vmonio0", &self.vmonio0())
+            .field("vmonio[0]", &self.vmonio(0usize))
             .field("vmonfvdd", &self.vmonfvdd())
             .field("vscale", &self.vscale())
             .field("vscalebusy", &self.vscalebusy())
@@ -3194,12 +3150,12 @@ impl defmt::Format for Status {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Status {{ vmonrdy: {=bool:?}, vmonavdd: {=bool:?}, vmonaltavdd: {=bool:?}, vmondvdd: {=bool:?}, vmonio0: {=bool:?}, vmonfvdd: {=bool:?}, vscale: {:?}, vscalebusy: {=bool:?}, em4ioret: {=bool:?}, tempactive: {=bool:?} }}",
+            "Status {{ vmonrdy: {=bool:?}, vmonavdd: {=bool:?}, vmonaltavdd: {=bool:?}, vmondvdd: {=bool:?}, vmonio[0]: {=bool:?}, vmonfvdd: {=bool:?}, vscale: {:?}, vscalebusy: {=bool:?}, em4ioret: {=bool:?}, tempactive: {=bool:?} }}",
             self.vmonrdy(),
             self.vmonavdd(),
             self.vmonaltavdd(),
             self.vmondvdd(),
-            self.vmonio0(),
+            self.vmonio(0usize),
             self.vmonfvdd(),
             self.vscale(),
             self.vscalebusy(),
@@ -3634,8 +3590,8 @@ impl defmt::Format for Vmondvddctrl {
 #[doc = "VMON IOVDD0 Channel Control."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Vmonio0ctrl(pub u32);
-impl Vmonio0ctrl {
+pub struct VmonioCtrl(pub u32);
+impl VmonioCtrl {
     #[doc = "Enable."]
     #[must_use]
     #[inline(always)]
@@ -3709,15 +3665,15 @@ impl Vmonio0ctrl {
         self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
     }
 }
-impl Default for Vmonio0ctrl {
+impl Default for VmonioCtrl {
     #[inline(always)]
-    fn default() -> Vmonio0ctrl {
-        Vmonio0ctrl(0)
+    fn default() -> VmonioCtrl {
+        VmonioCtrl(0)
     }
 }
-impl core::fmt::Debug for Vmonio0ctrl {
+impl core::fmt::Debug for VmonioCtrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Vmonio0ctrl")
+        f.debug_struct("VmonioCtrl")
             .field("en", &self.en())
             .field("risewu", &self.risewu())
             .field("fallwu", &self.fallwu())
@@ -3728,11 +3684,11 @@ impl core::fmt::Debug for Vmonio0ctrl {
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Vmonio0ctrl {
+impl defmt::Format for VmonioCtrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Vmonio0ctrl {{ en: {=bool:?}, risewu: {=bool:?}, fallwu: {=bool:?}, retdis: {=bool:?}, thresfine: {=u8:?}, threscoarse: {=u8:?} }}",
+            "VmonioCtrl {{ en: {=bool:?}, risewu: {=bool:?}, fallwu: {=bool:?}, retdis: {=bool:?}, thresfine: {=u8:?}, threscoarse: {=u8:?} }}",
             self.en(),
             self.risewu(),
             self.fallwu(),

@@ -1,1226 +1,6 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch0loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    #[doc = "Location 11."]
-    Loc11 = 0x0b,
-    #[doc = "Location 12."]
-    Loc12 = 0x0c,
-    #[doc = "Location 13."]
-    Loc13 = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch0loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch0loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch0loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch0loc {
-        Ch0loc::from_bits(val)
-    }
-}
-impl From<Ch0loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch0loc) -> u8 {
-        Ch0loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch10loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch10loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch10loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch10loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch10loc {
-        Ch10loc::from_bits(val)
-    }
-}
-impl From<Ch10loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch10loc) -> u8 {
-        Ch10loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch11loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch11loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch11loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch11loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch11loc {
-        Ch11loc::from_bits(val)
-    }
-}
-impl From<Ch11loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch11loc) -> u8 {
-        Ch11loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch1loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch1loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch1loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch1loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch1loc {
-        Ch1loc::from_bits(val)
-    }
-}
-impl From<Ch1loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch1loc) -> u8 {
-        Ch1loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch2loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch2loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch2loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch2loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch2loc {
-        Ch2loc::from_bits(val)
-    }
-}
-impl From<Ch2loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch2loc) -> u8 {
-        Ch2loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch3loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    #[doc = "Location 11."]
-    Loc11 = 0x0b,
-    #[doc = "Location 12."]
-    Loc12 = 0x0c,
-    #[doc = "Location 13."]
-    Loc13 = 0x0d,
-    #[doc = "Location 14."]
-    Loc14 = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch3loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch3loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch3loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch3loc {
-        Ch3loc::from_bits(val)
-    }
-}
-impl From<Ch3loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch3loc) -> u8 {
-        Ch3loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch4loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch4loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch4loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch4loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch4loc {
-        Ch4loc::from_bits(val)
-    }
-}
-impl From<Ch4loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch4loc) -> u8 {
-        Ch4loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch5loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch5loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch5loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch5loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch5loc {
-        Ch5loc::from_bits(val)
-    }
-}
-impl From<Ch5loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch5loc) -> u8 {
-        Ch5loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch6loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    #[doc = "Location 11."]
-    Loc11 = 0x0b,
-    #[doc = "Location 12."]
-    Loc12 = 0x0c,
-    #[doc = "Location 13."]
-    Loc13 = 0x0d,
-    #[doc = "Location 14."]
-    Loc14 = 0x0e,
-    #[doc = "Location 15."]
-    Loc15 = 0x0f,
-    #[doc = "Location 16."]
-    Loc16 = 0x10,
-    #[doc = "Location 17."]
-    Loc17 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch6loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch6loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch6loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch6loc {
-        Ch6loc::from_bits(val)
-    }
-}
-impl From<Ch6loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch6loc) -> u8 {
-        Ch6loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch7loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch7loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch7loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch7loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch7loc {
-        Ch7loc::from_bits(val)
-    }
-}
-impl From<Ch7loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch7loc) -> u8 {
-        Ch7loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch8loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch8loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch8loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch8loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch8loc {
-        Ch8loc::from_bits(val)
-    }
-}
-impl From<Ch8loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch8loc) -> u8 {
-        Ch8loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Ch9loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    #[doc = "Location 8."]
-    Loc8 = 0x08,
-    #[doc = "Location 9."]
-    Loc9 = 0x09,
-    #[doc = "Location 10."]
-    Loc10 = 0x0a,
-    #[doc = "Location 11."]
-    Loc11 = 0x0b,
-    #[doc = "Location 12."]
-    Loc12 = 0x0c,
-    #[doc = "Location 13."]
-    Loc13 = 0x0d,
-    #[doc = "Location 14."]
-    Loc14 = 0x0e,
-    #[doc = "Location 15."]
-    Loc15 = 0x0f,
-    #[doc = "Location 16."]
-    Loc16 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Ch9loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Ch9loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Ch9loc {
-    #[inline(always)]
-    fn from(val: u8) -> Ch9loc {
-        Ch9loc::from_bits(val)
-    }
-}
-impl From<Ch9loc> for u8 {
-    #[inline(always)]
-    fn from(val: Ch9loc) -> u8 {
-        Ch9loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum ChCtrlEdsel {
     #[doc = "Signal is left as it is."]
     Off = 0x0,
@@ -1367,62 +147,116 @@ impl From<ChCtrlSourcesel> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dmareq0Prssel {
-    #[doc = "PRS Channel 0 selected."]
-    Prsch0 = 0x0,
-    #[doc = "PRS Channel 1 selected."]
-    Prsch1 = 0x01,
-    #[doc = "PRS Channel 2 selected."]
-    Prsch2 = 0x02,
-    #[doc = "PRS Channel 3 selected."]
-    Prsch3 = 0x03,
-    #[doc = "PRS Channel 4 selected."]
-    Prsch4 = 0x04,
-    #[doc = "PRS Channel 5 selected."]
-    Prsch5 = 0x05,
-    #[doc = "PRS Channel 6 selected."]
-    Prsch6 = 0x06,
-    #[doc = "PRS Channel 7 selected."]
-    Prsch7 = 0x07,
-    #[doc = "PRS Channel 8 selected."]
-    Prsch8 = 0x08,
-    #[doc = "PRS Channel 9 selected."]
-    Prsch9 = 0x09,
-    #[doc = "PRS Channel 10 selected."]
-    Prsch10 = 0x0a,
-    #[doc = "PRS Channel 11 selected."]
-    Prsch11 = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
+pub enum ChLoc {
+    #[doc = "Location 0."]
+    Loc0 = 0x0,
+    #[doc = "Location 1."]
+    Loc1 = 0x01,
+    #[doc = "Location 2."]
+    Loc2 = 0x02,
+    #[doc = "Location 3."]
+    Loc3 = 0x03,
+    #[doc = "Location 4."]
+    Loc4 = 0x04,
+    #[doc = "Location 5."]
+    Loc5 = 0x05,
+    #[doc = "Location 6."]
+    Loc6 = 0x06,
+    #[doc = "Location 7."]
+    Loc7 = 0x07,
+    #[doc = "Location 8."]
+    Loc8 = 0x08,
+    #[doc = "Location 9."]
+    Loc9 = 0x09,
+    #[doc = "Location 10."]
+    Loc10 = 0x0a,
+    #[doc = "Location 11."]
+    Loc11 = 0x0b,
+    #[doc = "Location 12."]
+    Loc12 = 0x0c,
+    #[doc = "Location 13."]
+    Loc13 = 0x0d,
+    #[doc = "Location 14."]
+    Loc14 = 0x0e,
+    #[doc = "Location 15."]
+    Loc15 = 0x0f,
+    #[doc = "Location 16."]
+    Loc16 = 0x10,
+    #[doc = "Location 17."]
+    Loc17 = 0x11,
+    _RESERVED_12 = 0x12,
+    _RESERVED_13 = 0x13,
+    _RESERVED_14 = 0x14,
+    _RESERVED_15 = 0x15,
+    _RESERVED_16 = 0x16,
+    _RESERVED_17 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+    _RESERVED_20 = 0x20,
+    _RESERVED_21 = 0x21,
+    _RESERVED_22 = 0x22,
+    _RESERVED_23 = 0x23,
+    _RESERVED_24 = 0x24,
+    _RESERVED_25 = 0x25,
+    _RESERVED_26 = 0x26,
+    _RESERVED_27 = 0x27,
+    _RESERVED_28 = 0x28,
+    _RESERVED_29 = 0x29,
+    _RESERVED_2a = 0x2a,
+    _RESERVED_2b = 0x2b,
+    _RESERVED_2c = 0x2c,
+    _RESERVED_2d = 0x2d,
+    _RESERVED_2e = 0x2e,
+    _RESERVED_2f = 0x2f,
+    _RESERVED_30 = 0x30,
+    _RESERVED_31 = 0x31,
+    _RESERVED_32 = 0x32,
+    _RESERVED_33 = 0x33,
+    _RESERVED_34 = 0x34,
+    _RESERVED_35 = 0x35,
+    _RESERVED_36 = 0x36,
+    _RESERVED_37 = 0x37,
+    _RESERVED_38 = 0x38,
+    _RESERVED_39 = 0x39,
+    _RESERVED_3a = 0x3a,
+    _RESERVED_3b = 0x3b,
+    _RESERVED_3c = 0x3c,
+    _RESERVED_3d = 0x3d,
+    _RESERVED_3e = 0x3e,
+    _RESERVED_3f = 0x3f,
 }
-impl Dmareq0Prssel {
+impl ChLoc {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dmareq0Prssel {
-        unsafe { core::mem::transmute(val & 0x0f) }
+    pub const fn from_bits(val: u8) -> ChLoc {
+        unsafe { core::mem::transmute(val & 0x3f) }
     }
     #[inline(always)]
     pub const fn to_bits(self) -> u8 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Dmareq0Prssel {
+impl From<u8> for ChLoc {
     #[inline(always)]
-    fn from(val: u8) -> Dmareq0Prssel {
-        Dmareq0Prssel::from_bits(val)
+    fn from(val: u8) -> ChLoc {
+        ChLoc::from_bits(val)
     }
 }
-impl From<Dmareq0Prssel> for u8 {
+impl From<ChLoc> for u8 {
     #[inline(always)]
-    fn from(val: Dmareq0Prssel) -> u8 {
-        Dmareq0Prssel::to_bits(val)
+    fn from(val: ChLoc) -> u8 {
+        ChLoc::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dmareq1Prssel {
+pub enum DmaReqPrssel {
     #[doc = "PRS Channel 0 selected."]
     Prsch0 = 0x0,
     #[doc = "PRS Channel 1 selected."]
@@ -1452,9 +286,9 @@ pub enum Dmareq1Prssel {
     _RESERVED_e = 0x0e,
     _RESERVED_f = 0x0f,
 }
-impl Dmareq1Prssel {
+impl DmaReqPrssel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dmareq1Prssel {
+    pub const fn from_bits(val: u8) -> DmaReqPrssel {
         unsafe { core::mem::transmute(val & 0x0f) }
     }
     #[inline(always)]
@@ -1462,16 +296,16 @@ impl Dmareq1Prssel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Dmareq1Prssel {
+impl From<u8> for DmaReqPrssel {
     #[inline(always)]
-    fn from(val: u8) -> Dmareq1Prssel {
-        Dmareq1Prssel::from_bits(val)
+    fn from(val: u8) -> DmaReqPrssel {
+        DmaReqPrssel::from_bits(val)
     }
 }
-impl From<Dmareq1Prssel> for u8 {
+impl From<DmaReqPrssel> for u8 {
     #[inline(always)]
-    fn from(val: Dmareq1Prssel) -> u8 {
-        Dmareq1Prssel::to_bits(val)
+    fn from(val: DmaReqPrssel) -> u8 {
+        DmaReqPrssel::to_bits(val)
     }
 }
 #[repr(u8)]

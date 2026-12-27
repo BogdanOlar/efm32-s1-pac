@@ -1107,7 +1107,7 @@ impl From<Stopbits> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp0Tstart {
+pub enum TimecmpTstart {
     #[doc = "Comparator 0 is disabled."]
     Disable = 0x0,
     #[doc = "Comparator 0 and timer are started at TX end of frame."]
@@ -1122,9 +1122,9 @@ pub enum Timecmp0Tstart {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl Timecmp0Tstart {
+impl TimecmpTstart {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp0Tstart {
+    pub const fn from_bits(val: u8) -> TimecmpTstart {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -1132,24 +1132,24 @@ impl Timecmp0Tstart {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Timecmp0Tstart {
+impl From<u8> for TimecmpTstart {
     #[inline(always)]
-    fn from(val: u8) -> Timecmp0Tstart {
-        Timecmp0Tstart::from_bits(val)
+    fn from(val: u8) -> TimecmpTstart {
+        TimecmpTstart::from_bits(val)
     }
 }
-impl From<Timecmp0Tstart> for u8 {
+impl From<TimecmpTstart> for u8 {
     #[inline(always)]
-    fn from(val: Timecmp0Tstart) -> u8 {
-        Timecmp0Tstart::to_bits(val)
+    fn from(val: TimecmpTstart) -> u8 {
+        TimecmpTstart::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp0Tstop {
+pub enum TimecmpTstop {
     #[doc = "Comparator 0 is disabled when the counter equals TCMPVAL and triggers a TCMP0 event."]
-    Tcmp0 = 0x0,
+    Tcmp = 0x0,
     #[doc = "Comparator 0 is disabled at the start of transmission."]
     Txst = 0x01,
     #[doc = "Comparator 0 is disabled on RX going going Active (default: low)."]
@@ -1161,9 +1161,9 @@ pub enum Timecmp0Tstop {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl Timecmp0Tstop {
+impl TimecmpTstop {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp0Tstop {
+    pub const fn from_bits(val: u8) -> TimecmpTstop {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -1171,174 +1171,16 @@ impl Timecmp0Tstop {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Timecmp0Tstop {
+impl From<u8> for TimecmpTstop {
     #[inline(always)]
-    fn from(val: u8) -> Timecmp0Tstop {
-        Timecmp0Tstop::from_bits(val)
+    fn from(val: u8) -> TimecmpTstop {
+        TimecmpTstop::from_bits(val)
     }
 }
-impl From<Timecmp0Tstop> for u8 {
+impl From<TimecmpTstop> for u8 {
     #[inline(always)]
-    fn from(val: Timecmp0Tstop) -> u8 {
-        Timecmp0Tstop::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp1Tstart {
-    #[doc = "Comparator 1 is disabled."]
-    Disable = 0x0,
-    #[doc = "Comparator 1 and timer are started at TX end of frame."]
-    Txeof = 0x01,
-    #[doc = "Comparator 1 and timer are started at TX Complete."]
-    Txc = 0x02,
-    #[doc = "Comparator 1 and timer are started at RX going going Active (default: low)."]
-    Rxact = 0x03,
-    #[doc = "Comparator 1 and timer are started at RX end of frame."]
-    Rxeof = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Timecmp1Tstart {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp1Tstart {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Timecmp1Tstart {
-    #[inline(always)]
-    fn from(val: u8) -> Timecmp1Tstart {
-        Timecmp1Tstart::from_bits(val)
-    }
-}
-impl From<Timecmp1Tstart> for u8 {
-    #[inline(always)]
-    fn from(val: Timecmp1Tstart) -> u8 {
-        Timecmp1Tstart::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp1Tstop {
-    #[doc = "Comparator 1 is disabled when the counter equals TCMPVAL and triggers a TCMP1 event."]
-    Tcmp1 = 0x0,
-    #[doc = "Comparator 1 is disabled at TX start TX Engine."]
-    Txst = 0x01,
-    #[doc = "Comparator 1 is disabled on RX going going Active (default: low)."]
-    Rxact = 0x02,
-    #[doc = "Comparator 1 is disabled on RX going Inactive."]
-    Rxactn = 0x03,
-    _RESERVED_4 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Timecmp1Tstop {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp1Tstop {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Timecmp1Tstop {
-    #[inline(always)]
-    fn from(val: u8) -> Timecmp1Tstop {
-        Timecmp1Tstop::from_bits(val)
-    }
-}
-impl From<Timecmp1Tstop> for u8 {
-    #[inline(always)]
-    fn from(val: Timecmp1Tstop) -> u8 {
-        Timecmp1Tstop::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp2Tstart {
-    #[doc = "Comparator 2 is disabled."]
-    Disable = 0x0,
-    #[doc = "Comparator 2 and timer are started at TX end of frame."]
-    Txeof = 0x01,
-    #[doc = "Comparator 2 and timer are started at TX Complete."]
-    Txc = 0x02,
-    #[doc = "Comparator 2 and timer are started at RX going going Active (default: low)."]
-    Rxact = 0x03,
-    #[doc = "Comparator 2 and timer are started at RX end of frame."]
-    Rxeof = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Timecmp2Tstart {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp2Tstart {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Timecmp2Tstart {
-    #[inline(always)]
-    fn from(val: u8) -> Timecmp2Tstart {
-        Timecmp2Tstart::from_bits(val)
-    }
-}
-impl From<Timecmp2Tstart> for u8 {
-    #[inline(always)]
-    fn from(val: Timecmp2Tstart) -> u8 {
-        Timecmp2Tstart::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Timecmp2Tstop {
-    #[doc = "Comparator 2 is disabled when the counter equals TCMPVAL and triggers a TCMP2 event."]
-    Tcmp2 = 0x0,
-    #[doc = "Comparator 2 is disabled at TX start TX Engine."]
-    Txst = 0x01,
-    #[doc = "Comparator 2 is disabled on RX going going Active (default: low)."]
-    Rxact = 0x02,
-    #[doc = "Comparator 2 is disabled on RX going Inactive."]
-    Rxactn = 0x03,
-    _RESERVED_4 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-}
-impl Timecmp2Tstop {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Timecmp2Tstop {
-        unsafe { core::mem::transmute(val & 0x07) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Timecmp2Tstop {
-    #[inline(always)]
-    fn from(val: u8) -> Timecmp2Tstop {
-        Timecmp2Tstop::from_bits(val)
-    }
-}
-impl From<Timecmp2Tstop> for u8 {
-    #[inline(always)]
-    fn from(val: Timecmp2Tstop) -> u8 {
-        Timecmp2Tstop::to_bits(val)
+    fn from(val: TimecmpTstop) -> u8 {
+        TimecmpTstop::to_bits(val)
     }
 }
 #[repr(u8)]

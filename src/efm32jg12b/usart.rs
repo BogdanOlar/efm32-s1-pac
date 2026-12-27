@@ -141,18 +141,9 @@ impl Usart {
     }
     #[doc = "Used to Generate Interrupts and Various Delays."]
     #[inline(always)]
-    pub const fn timecmp0(self) -> crate::common::Reg<regs::Timecmp0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
-    #[doc = "Used to Generate Interrupts and Various Delays."]
-    #[inline(always)]
-    pub const fn timecmp1(self) -> crate::common::Reg<regs::Timecmp1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
-    }
-    #[doc = "Used to Generate Interrupts and Various Delays."]
-    #[inline(always)]
-    pub const fn timecmp2(self) -> crate::common::Reg<regs::Timecmp2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
+    pub const fn timecmp(self, n: usize) -> crate::common::Reg<regs::Timecmp, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize + n * 4usize) as _) }
     }
     #[doc = "I/O Routing Pin Enable Register."]
     #[inline(always)]

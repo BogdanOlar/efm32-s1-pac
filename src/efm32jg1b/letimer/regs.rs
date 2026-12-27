@@ -42,26 +42,18 @@ impl Cmd {
     #[doc = "Clear Toggle Output 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn cto0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn cto(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Clear Toggle Output 0."]
     #[inline(always)]
-    pub const fn set_cto0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Clear Toggle Output 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cto1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Clear Toggle Output 1."]
-    #[inline(always)]
-    pub const fn set_cto1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_cto(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Cmd {
@@ -76,8 +68,8 @@ impl core::fmt::Debug for Cmd {
             .field("start", &self.start())
             .field("stop", &self.stop())
             .field("clear", &self.clear())
-            .field("cto0", &self.cto0())
-            .field("cto1", &self.cto1())
+            .field("cto[0]", &self.cto(0usize))
+            .field("cto[1]", &self.cto(1usize))
             .finish()
     }
 }
@@ -86,12 +78,12 @@ impl defmt::Format for Cmd {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Cmd {{ start: {=bool:?}, stop: {=bool:?}, clear: {=bool:?}, cto0: {=bool:?}, cto1: {=bool:?} }}",
+            "Cmd {{ start: {=bool:?}, stop: {=bool:?}, clear: {=bool:?}, cto[0]: {=bool:?}, cto[1]: {=bool:?} }}",
             self.start(),
             self.stop(),
             self.clear(),
-            self.cto0(),
-            self.cto1()
+            self.cto(0usize),
+            self.cto(1usize)
         )
     }
 }
@@ -133,75 +125,36 @@ impl defmt::Format for Cnt {
 #[doc = "Compare Value Register 0."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Comp0(pub u32);
-impl Comp0 {
+pub struct Comp(pub u32);
+impl Comp {
     #[doc = "Compare Value 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn comp0(&self) -> u16 {
+    pub const fn comp(&self) -> u16 {
         let val = (self.0 >> 0usize) & 0xffff;
         val as u16
     }
     #[doc = "Compare Value 0."]
     #[inline(always)]
-    pub const fn set_comp0(&mut self, val: u16) {
+    pub const fn set_comp(&mut self, val: u16) {
         self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
     }
 }
-impl Default for Comp0 {
+impl Default for Comp {
     #[inline(always)]
-    fn default() -> Comp0 {
-        Comp0(0)
+    fn default() -> Comp {
+        Comp(0)
     }
 }
-impl core::fmt::Debug for Comp0 {
+impl core::fmt::Debug for Comp {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Comp0")
-            .field("comp0", &self.comp0())
-            .finish()
+        f.debug_struct("Comp").field("comp", &self.comp()).finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Comp0 {
+impl defmt::Format for Comp {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Comp0 {{ comp0: {=u16:?} }}", self.comp0())
-    }
-}
-#[doc = "Compare Value Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Comp1(pub u32);
-impl Comp1 {
-    #[doc = "Compare Value 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp1(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
-        val as u16
-    }
-    #[doc = "Compare Value 1."]
-    #[inline(always)]
-    pub const fn set_comp1(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-    }
-}
-impl Default for Comp1 {
-    #[inline(always)]
-    fn default() -> Comp1 {
-        Comp1(0)
-    }
-}
-impl core::fmt::Debug for Comp1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Comp1")
-            .field("comp1", &self.comp1())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Comp1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Comp1 {{ comp1: {=u16:?} }}", self.comp1())
+        defmt::write!(f, "Comp {{ comp: {=u16:?} }}", self.comp())
     }
 }
 #[doc = "Control Register."]
@@ -224,50 +177,34 @@ impl Ctrl {
     #[doc = "Underflow Output Action 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn ufoa0(&self) -> super::vals::Ufoa0 {
-        let val = (self.0 >> 2usize) & 0x03;
-        super::vals::Ufoa0::from_bits(val as u8)
+    pub const fn ufoa(&self, n: usize) -> super::vals::Ufoa {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::Ufoa::from_bits(val as u8)
     }
     #[doc = "Underflow Output Action 0."]
     #[inline(always)]
-    pub const fn set_ufoa0(&mut self, val: super::vals::Ufoa0) {
-        self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-    }
-    #[doc = "Underflow Output Action 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ufoa1(&self) -> super::vals::Ufoa1 {
-        let val = (self.0 >> 4usize) & 0x03;
-        super::vals::Ufoa1::from_bits(val as u8)
-    }
-    #[doc = "Underflow Output Action 1."]
-    #[inline(always)]
-    pub const fn set_ufoa1(&mut self, val: super::vals::Ufoa1) {
-        self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
+    pub const fn set_ufoa(&mut self, n: usize, val: super::vals::Ufoa) {
+        assert!(n < 2usize);
+        let offs = 2usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "Output 0 Polarity."]
     #[must_use]
     #[inline(always)]
-    pub const fn opol0(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn opol(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Output 0 Polarity."]
     #[inline(always)]
-    pub const fn set_opol0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Output 1 Polarity."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn opol1(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Output 1 Polarity."]
-    #[inline(always)]
-    pub const fn set_opol1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_opol(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Buffered Top."]
     #[must_use]
@@ -316,10 +253,10 @@ impl core::fmt::Debug for Ctrl {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ctrl")
             .field("repmode", &self.repmode())
-            .field("ufoa0", &self.ufoa0())
-            .field("ufoa1", &self.ufoa1())
-            .field("opol0", &self.opol0())
-            .field("opol1", &self.opol1())
+            .field("ufoa[0]", &self.ufoa(0usize))
+            .field("ufoa[1]", &self.ufoa(1usize))
+            .field("opol[0]", &self.opol(0usize))
+            .field("opol[1]", &self.opol(1usize))
             .field("buftop", &self.buftop())
             .field("comp0top", &self.comp0top())
             .field("debugrun", &self.debugrun())
@@ -331,12 +268,12 @@ impl defmt::Format for Ctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ctrl {{ repmode: {:?}, ufoa0: {:?}, ufoa1: {:?}, opol0: {=bool:?}, opol1: {=bool:?}, buftop: {=bool:?}, comp0top: {=bool:?}, debugrun: {=bool:?} }}",
+            "Ctrl {{ repmode: {:?}, ufoa[0]: {:?}, ufoa[1]: {:?}, opol[0]: {=bool:?}, opol[1]: {=bool:?}, buftop: {=bool:?}, comp0top: {=bool:?}, debugrun: {=bool:?} }}",
             self.repmode(),
-            self.ufoa0(),
-            self.ufoa1(),
-            self.opol0(),
-            self.opol1(),
+            self.ufoa(0usize),
+            self.ufoa(1usize),
+            self.opol(0usize),
+            self.opol(1usize),
             self.buftop(),
             self.comp0top(),
             self.debugrun()
@@ -351,26 +288,18 @@ impl Ien {
     #[doc = "COMP0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn comp0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn comp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "COMP0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_comp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "COMP1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "COMP1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_comp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_comp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "UF Interrupt Enable."]
     #[must_use]
@@ -387,26 +316,18 @@ impl Ien {
     #[doc = "REP0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn rep0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn rep(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "REP0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_rep0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "REP1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rep1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "REP1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_rep1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_rep(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ien {
@@ -418,11 +339,11 @@ impl Default for Ien {
 impl core::fmt::Debug for Ien {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ien")
-            .field("comp0", &self.comp0())
-            .field("comp1", &self.comp1())
+            .field("comp[0]", &self.comp(0usize))
+            .field("comp[1]", &self.comp(1usize))
             .field("uf", &self.uf())
-            .field("rep0", &self.rep0())
-            .field("rep1", &self.rep1())
+            .field("rep[0]", &self.rep(0usize))
+            .field("rep[1]", &self.rep(1usize))
             .finish()
     }
 }
@@ -431,12 +352,12 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ comp0: {=bool:?}, comp1: {=bool:?}, uf: {=bool:?}, rep0: {=bool:?}, rep1: {=bool:?} }}",
-            self.comp0(),
-            self.comp1(),
+            "Ien {{ comp[0]: {=bool:?}, comp[1]: {=bool:?}, uf: {=bool:?}, rep[0]: {=bool:?}, rep[1]: {=bool:?} }}",
+            self.comp(0usize),
+            self.comp(1usize),
             self.uf(),
-            self.rep0(),
-            self.rep1()
+            self.rep(0usize),
+            self.rep(1usize)
         )
     }
 }
@@ -448,26 +369,18 @@ impl If {
     #[doc = "Compare Match 0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn comp0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn comp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Compare Match 0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_comp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Compare Match 1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Compare Match 1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_comp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_comp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Underflow Interrupt Flag."]
     #[must_use]
@@ -484,26 +397,18 @@ impl If {
     #[doc = "Repeat Counter 0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn rep0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn rep(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Repeat Counter 0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_rep0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Repeat Counter 1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rep1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Repeat Counter 1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_rep1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_rep(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for If {
@@ -515,11 +420,11 @@ impl Default for If {
 impl core::fmt::Debug for If {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("If")
-            .field("comp0", &self.comp0())
-            .field("comp1", &self.comp1())
+            .field("comp[0]", &self.comp(0usize))
+            .field("comp[1]", &self.comp(1usize))
             .field("uf", &self.uf())
-            .field("rep0", &self.rep0())
-            .field("rep1", &self.rep1())
+            .field("rep[0]", &self.rep(0usize))
+            .field("rep[1]", &self.rep(1usize))
             .finish()
     }
 }
@@ -528,12 +433,12 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ comp0: {=bool:?}, comp1: {=bool:?}, uf: {=bool:?}, rep0: {=bool:?}, rep1: {=bool:?} }}",
-            self.comp0(),
-            self.comp1(),
+            "If {{ comp[0]: {=bool:?}, comp[1]: {=bool:?}, uf: {=bool:?}, rep[0]: {=bool:?}, rep[1]: {=bool:?} }}",
+            self.comp(0usize),
+            self.comp(1usize),
             self.uf(),
-            self.rep0(),
-            self.rep1()
+            self.rep(0usize),
+            self.rep(1usize)
         )
     }
 }
@@ -545,26 +450,18 @@ impl Ifs {
     #[doc = "Set COMP0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn comp0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn comp(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set COMP0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_comp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Set COMP1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn comp1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set COMP1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_comp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_comp(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set UF Interrupt Flag."]
     #[must_use]
@@ -581,26 +478,18 @@ impl Ifs {
     #[doc = "Set REP0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn rep0(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
+    pub const fn rep(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set REP0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_rep0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Set REP1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rep1(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set REP1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_rep1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+    pub const fn set_rep(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 3usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Ifs {
@@ -612,11 +501,11 @@ impl Default for Ifs {
 impl core::fmt::Debug for Ifs {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ifs")
-            .field("comp0", &self.comp0())
-            .field("comp1", &self.comp1())
+            .field("comp[0]", &self.comp(0usize))
+            .field("comp[1]", &self.comp(1usize))
             .field("uf", &self.uf())
-            .field("rep0", &self.rep0())
-            .field("rep1", &self.rep1())
+            .field("rep[0]", &self.rep(0usize))
+            .field("rep[1]", &self.rep(1usize))
             .finish()
     }
 }
@@ -625,12 +514,12 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ comp0: {=bool:?}, comp1: {=bool:?}, uf: {=bool:?}, rep0: {=bool:?}, rep1: {=bool:?} }}",
-            self.comp0(),
-            self.comp1(),
+            "Ifs {{ comp[0]: {=bool:?}, comp[1]: {=bool:?}, uf: {=bool:?}, rep[0]: {=bool:?}, rep[1]: {=bool:?} }}",
+            self.comp(0usize),
+            self.comp(1usize),
             self.uf(),
-            self.rep0(),
-            self.rep1()
+            self.rep(0usize),
+            self.rep(1usize)
         )
     }
 }
@@ -748,71 +637,36 @@ impl defmt::Format for Prssel {
 #[doc = "Repeat Counter Register 0."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Rep0(pub u32);
-impl Rep0 {
+pub struct Rep(pub u32);
+impl Rep {
     #[doc = "Repeat Counter 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn rep0(&self) -> u8 {
+    pub const fn rep(&self) -> u8 {
         let val = (self.0 >> 0usize) & 0xff;
         val as u8
     }
     #[doc = "Repeat Counter 0."]
     #[inline(always)]
-    pub const fn set_rep0(&mut self, val: u8) {
+    pub const fn set_rep(&mut self, val: u8) {
         self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
     }
 }
-impl Default for Rep0 {
+impl Default for Rep {
     #[inline(always)]
-    fn default() -> Rep0 {
-        Rep0(0)
+    fn default() -> Rep {
+        Rep(0)
     }
 }
-impl core::fmt::Debug for Rep0 {
+impl core::fmt::Debug for Rep {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Rep0").field("rep0", &self.rep0()).finish()
+        f.debug_struct("Rep").field("rep", &self.rep()).finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Rep0 {
+impl defmt::Format for Rep {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Rep0 {{ rep0: {=u8:?} }}", self.rep0())
-    }
-}
-#[doc = "Repeat Counter Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Rep1(pub u32);
-impl Rep1 {
-    #[doc = "Repeat Counter 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rep1(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Repeat Counter 1."]
-    #[inline(always)]
-    pub const fn set_rep1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Rep1 {
-    #[inline(always)]
-    fn default() -> Rep1 {
-        Rep1(0)
-    }
-}
-impl core::fmt::Debug for Rep1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Rep1").field("rep1", &self.rep1()).finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Rep1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Rep1 {{ rep1: {=u8:?} }}", self.rep1())
+        defmt::write!(f, "Rep {{ rep: {=u8:?} }}", self.rep())
     }
 }
 #[doc = "I/O Routing Location Register."]
@@ -823,26 +677,18 @@ impl Routeloc0 {
     #[doc = "I/O Location."]
     #[must_use]
     #[inline(always)]
-    pub const fn out0loc(&self) -> super::vals::Out0loc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::Out0loc::from_bits(val as u8)
+    pub const fn out_loc(&self, n: usize) -> super::vals::OutLoc {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x3f;
+        super::vals::OutLoc::from_bits(val as u8)
     }
     #[doc = "I/O Location."]
     #[inline(always)]
-    pub const fn set_out0loc(&mut self, val: super::vals::Out0loc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn out1loc(&self) -> super::vals::Out1loc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::Out1loc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_out1loc(&mut self, val: super::vals::Out1loc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
+    pub const fn set_out_loc(&mut self, n: usize, val: super::vals::OutLoc) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
     }
 }
 impl Default for Routeloc0 {
@@ -854,8 +700,8 @@ impl Default for Routeloc0 {
 impl core::fmt::Debug for Routeloc0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routeloc0")
-            .field("out0loc", &self.out0loc())
-            .field("out1loc", &self.out1loc())
+            .field("out_loc[0]", &self.out_loc(0usize))
+            .field("out_loc[1]", &self.out_loc(1usize))
             .finish()
     }
 }
@@ -864,9 +710,9 @@ impl defmt::Format for Routeloc0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routeloc0 {{ out0loc: {:?}, out1loc: {:?} }}",
-            self.out0loc(),
-            self.out1loc()
+            "Routeloc0 {{ out_loc[0]: {:?}, out_loc[1]: {:?} }}",
+            self.out_loc(0usize),
+            self.out_loc(1usize)
         )
     }
 }
@@ -878,26 +724,18 @@ impl Routepen {
     #[doc = "Output 0 Pin Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn out0pen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn out_pen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Output 0 Pin Enable."]
     #[inline(always)]
-    pub const fn set_out0pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Output 1 Pin Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn out1pen(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Output 1 Pin Enable."]
-    #[inline(always)]
-    pub const fn set_out1pen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_out_pen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Routepen {
@@ -909,8 +747,8 @@ impl Default for Routepen {
 impl core::fmt::Debug for Routepen {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routepen")
-            .field("out0pen", &self.out0pen())
-            .field("out1pen", &self.out1pen())
+            .field("out_pen[0]", &self.out_pen(0usize))
+            .field("out_pen[1]", &self.out_pen(1usize))
             .finish()
     }
 }
@@ -919,9 +757,9 @@ impl defmt::Format for Routepen {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routepen {{ out0pen: {=bool:?}, out1pen: {=bool:?} }}",
-            self.out0pen(),
-            self.out1pen()
+            "Routepen {{ out_pen[0]: {=bool:?}, out_pen[1]: {=bool:?} }}",
+            self.out_pen(0usize),
+            self.out_pen(1usize)
         )
     }
 }

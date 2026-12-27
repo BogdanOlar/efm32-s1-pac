@@ -89,26 +89,18 @@ impl Cstatus {
     #[doc = "Selected ALU Operand 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn v0(&self) -> super::vals::V0 {
-        let val = (self.0 >> 0usize) & 0x07;
-        super::vals::V0::from_bits(val as u8)
+    pub const fn v(&self, n: usize) -> super::vals::CstatusV {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x07;
+        super::vals::CstatusV::from_bits(val as u8)
     }
     #[doc = "Selected ALU Operand 0."]
     #[inline(always)]
-    pub const fn set_v0(&mut self, val: super::vals::V0) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
-    }
-    #[doc = "Selected ALU Operand 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn v1(&self) -> super::vals::V1 {
-        let val = (self.0 >> 8usize) & 0x07;
-        super::vals::V1::from_bits(val as u8)
-    }
-    #[doc = "Selected ALU Operand 1."]
-    #[inline(always)]
-    pub const fn set_v1(&mut self, val: super::vals::V1) {
-        self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
+    pub const fn set_v(&mut self, n: usize, val: super::vals::CstatusV) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
     }
     #[doc = "Sequence Part."]
     #[must_use]
@@ -156,8 +148,8 @@ impl Default for Cstatus {
 impl core::fmt::Debug for Cstatus {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Cstatus")
-            .field("v0", &self.v0())
-            .field("v1", &self.v1())
+            .field("v[0]", &self.v(0usize))
+            .field("v[1]", &self.v(1usize))
             .field("seqpart", &self.seqpart())
             .field("seqskip", &self.seqskip())
             .field("seqip", &self.seqip())
@@ -169,9 +161,9 @@ impl defmt::Format for Cstatus {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Cstatus {{ v0: {:?}, v1: {:?}, seqpart: {=bool:?}, seqskip: {=bool:?}, seqip: {=u8:?} }}",
-            self.v0(),
-            self.v1(),
+            "Cstatus {{ v[0]: {:?}, v[1]: {:?}, seqpart: {=bool:?}, seqskip: {=bool:?}, seqip: {=u8:?} }}",
+            self.v(0usize),
+            self.v(1usize),
             self.seqpart(),
             self.seqskip(),
             self.seqip()
@@ -246,14 +238,18 @@ impl Ctrl {
     #[doc = "DMA0 Read Mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn dma0mode(&self) -> super::vals::Dma0mode {
-        let val = (self.0 >> 16usize) & 0x03;
-        super::vals::Dma0mode::from_bits(val as u8)
+    pub const fn dma_mode(&self, n: usize) -> super::vals::DmaMode {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x03;
+        super::vals::DmaMode::from_bits(val as u8)
     }
     #[doc = "DMA0 Read Mode."]
     #[inline(always)]
-    pub const fn set_dma0mode(&mut self, val: super::vals::Dma0mode) {
-        self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
+    pub const fn set_dma_mode(&mut self, n: usize, val: super::vals::DmaMode) {
+        assert!(n < 2usize);
+        let offs = 16usize + n * 8usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
     }
     #[doc = "DMA0 Read Register Select."]
     #[must_use]
@@ -266,18 +262,6 @@ impl Ctrl {
     #[inline(always)]
     pub const fn set_dma0rsel(&mut self, val: super::vals::Dma0rsel) {
         self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-    }
-    #[doc = "DMA1 Read Mode."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dma1mode(&self) -> super::vals::Dma1mode {
-        let val = (self.0 >> 24usize) & 0x03;
-        super::vals::Dma1mode::from_bits(val as u8)
-    }
-    #[doc = "DMA1 Read Mode."]
-    #[inline(always)]
-    pub const fn set_dma1mode(&mut self, val: super::vals::Dma1mode) {
-        self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
     }
     #[doc = "DATA0 DMA Unaligned Read Register Select."]
     #[must_use]
@@ -318,9 +302,9 @@ impl core::fmt::Debug for Ctrl {
             .field("sha", &self.sha())
             .field("nobusystall", &self.nobusystall())
             .field("incwidth", &self.incwidth())
-            .field("dma0mode", &self.dma0mode())
+            .field("dma_mode[0]", &self.dma_mode(0usize))
+            .field("dma_mode[1]", &self.dma_mode(1usize))
             .field("dma0rsel", &self.dma0rsel())
-            .field("dma1mode", &self.dma1mode())
             .field("dma1rsel", &self.dma1rsel())
             .field("combdma0wereq", &self.combdma0wereq())
             .finish()
@@ -331,55 +315,18 @@ impl defmt::Format for Ctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ctrl {{ aes: {=bool:?}, keybufdis: {=bool:?}, sha: {=bool:?}, nobusystall: {=bool:?}, incwidth: {:?}, dma0mode: {:?}, dma0rsel: {:?}, dma1mode: {:?}, dma1rsel: {:?}, combdma0wereq: {=bool:?} }}",
+            "Ctrl {{ aes: {=bool:?}, keybufdis: {=bool:?}, sha: {=bool:?}, nobusystall: {=bool:?}, incwidth: {:?}, dma_mode[0]: {:?}, dma_mode[1]: {:?}, dma0rsel: {:?}, dma1rsel: {:?}, combdma0wereq: {=bool:?} }}",
             self.aes(),
             self.keybufdis(),
             self.sha(),
             self.nobusystall(),
             self.incwidth(),
-            self.dma0mode(),
+            self.dma_mode(0usize),
+            self.dma_mode(1usize),
             self.dma0rsel(),
-            self.dma1mode(),
             self.dma1rsel(),
             self.combdma0wereq()
         )
-    }
-}
-#[doc = "DATA0 Register Byte Access."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Data0byte(pub u32);
-impl Data0byte {
-    #[doc = "Data 0 Byte Access."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn data0byte(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Data 0 Byte Access."]
-    #[inline(always)]
-    pub const fn set_data0byte(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Data0byte {
-    #[inline(always)]
-    fn default() -> Data0byte {
-        Data0byte(0)
-    }
-}
-impl core::fmt::Debug for Data0byte {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Data0byte")
-            .field("data0byte", &self.data0byte())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Data0byte {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Data0byte {{ data0byte: {=u8:?} }}", self.data0byte())
     }
 }
 #[doc = "DATA0 Register Byte 12 Access."]
@@ -587,78 +534,41 @@ impl defmt::Format for Data0xorbyte {
         )
     }
 }
-#[doc = "DATA1 Register Byte Access."]
+#[doc = "DATA0 Register Byte Access."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Data1byte(pub u32);
-impl Data1byte {
-    #[doc = "Data 1 Byte Access."]
+pub struct DataByte(pub u32);
+impl DataByte {
+    #[doc = "Data 0 Byte Access."]
     #[must_use]
     #[inline(always)]
-    pub const fn data1byte(&self) -> u8 {
+    pub const fn databyte(&self) -> u8 {
         let val = (self.0 >> 0usize) & 0xff;
         val as u8
     }
-    #[doc = "Data 1 Byte Access."]
+    #[doc = "Data 0 Byte Access."]
     #[inline(always)]
-    pub const fn set_data1byte(&mut self, val: u8) {
+    pub const fn set_databyte(&mut self, val: u8) {
         self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
     }
 }
-impl Default for Data1byte {
+impl Default for DataByte {
     #[inline(always)]
-    fn default() -> Data1byte {
-        Data1byte(0)
+    fn default() -> DataByte {
+        DataByte(0)
     }
 }
-impl core::fmt::Debug for Data1byte {
+impl core::fmt::Debug for DataByte {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Data1byte")
-            .field("data1byte", &self.data1byte())
+        f.debug_struct("DataByte")
+            .field("databyte", &self.databyte())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Data1byte {
+impl defmt::Format for DataByte {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Data1byte {{ data1byte: {=u8:?} }}", self.data1byte())
-    }
-}
-#[doc = "DDATA0 Register Byte Access."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ddata0byte(pub u32);
-impl Ddata0byte {
-    #[doc = "Ddata 0 Byte Access."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ddata0byte(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Ddata 0 Byte Access."]
-    #[inline(always)]
-    pub const fn set_ddata0byte(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Ddata0byte {
-    #[inline(always)]
-    fn default() -> Ddata0byte {
-        Ddata0byte(0)
-    }
-}
-impl core::fmt::Debug for Ddata0byte {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ddata0byte")
-            .field("ddata0byte", &self.ddata0byte())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Ddata0byte {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Ddata0byte {{ ddata0byte: {=u8:?} }}", self.ddata0byte())
+        defmt::write!(f, "DataByte {{ databyte: {=u8:?} }}", self.databyte())
     }
 }
 #[doc = "DDATA0 Register Byte 32 Access."]
@@ -702,41 +612,41 @@ impl defmt::Format for Ddata0byte32 {
         )
     }
 }
-#[doc = "DDATA1 Register Byte Access."]
+#[doc = "DDATA0 Register Byte Access."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Ddata1byte(pub u32);
-impl Ddata1byte {
-    #[doc = "Ddata 1 Byte Access."]
+pub struct DdataByte(pub u32);
+impl DdataByte {
+    #[doc = "Ddata 0 Byte Access."]
     #[must_use]
     #[inline(always)]
-    pub const fn ddata1byte(&self) -> u8 {
+    pub const fn ddatabyte(&self) -> u8 {
         let val = (self.0 >> 0usize) & 0xff;
         val as u8
     }
-    #[doc = "Ddata 1 Byte Access."]
+    #[doc = "Ddata 0 Byte Access."]
     #[inline(always)]
-    pub const fn set_ddata1byte(&mut self, val: u8) {
+    pub const fn set_ddatabyte(&mut self, val: u8) {
         self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
     }
 }
-impl Default for Ddata1byte {
+impl Default for DdataByte {
     #[inline(always)]
-    fn default() -> Ddata1byte {
-        Ddata1byte(0)
+    fn default() -> DdataByte {
+        DdataByte(0)
     }
 }
-impl core::fmt::Debug for Ddata1byte {
+impl core::fmt::Debug for DdataByte {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Ddata1byte")
-            .field("ddata1byte", &self.ddata1byte())
+        f.debug_struct("DdataByte")
+            .field("ddatabyte", &self.ddatabyte())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Ddata1byte {
+impl defmt::Format for DdataByte {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Ddata1byte {{ ddata1byte: {=u8:?} }}", self.ddata1byte())
+        defmt::write!(f, "DdataByte {{ ddatabyte: {=u8:?} }}", self.ddatabyte())
     }
 }
 #[doc = "Data Status Register."]
@@ -1004,489 +914,88 @@ impl defmt::Format for Ifs {
 #[doc = "QDATA0 Register Byte Access."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Qdata0byte(pub u32);
-impl Qdata0byte {
+pub struct QdataByte(pub u32);
+impl QdataByte {
     #[doc = "Qdata 0 Byte Access."]
     #[must_use]
     #[inline(always)]
-    pub const fn qdata0byte(&self) -> u8 {
+    pub const fn qdatabyte(&self) -> u8 {
         let val = (self.0 >> 0usize) & 0xff;
         val as u8
     }
     #[doc = "Qdata 0 Byte Access."]
     #[inline(always)]
-    pub const fn set_qdata0byte(&mut self, val: u8) {
+    pub const fn set_qdatabyte(&mut self, val: u8) {
         self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
     }
 }
-impl Default for Qdata0byte {
+impl Default for QdataByte {
     #[inline(always)]
-    fn default() -> Qdata0byte {
-        Qdata0byte(0)
+    fn default() -> QdataByte {
+        QdataByte(0)
     }
 }
-impl core::fmt::Debug for Qdata0byte {
+impl core::fmt::Debug for QdataByte {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Qdata0byte")
-            .field("qdata0byte", &self.qdata0byte())
+        f.debug_struct("QdataByte")
+            .field("qdatabyte", &self.qdatabyte())
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Qdata0byte {
+impl defmt::Format for QdataByte {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Qdata0byte {{ qdata0byte: {=u8:?} }}", self.qdata0byte())
-    }
-}
-#[doc = "QDATA1 Register Byte Access."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Qdata1byte(pub u32);
-impl Qdata1byte {
-    #[doc = "Qdata 1 Byte Access."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn qdata1byte(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Qdata 1 Byte Access."]
-    #[inline(always)]
-    pub const fn set_qdata1byte(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-}
-impl Default for Qdata1byte {
-    #[inline(always)]
-    fn default() -> Qdata1byte {
-        Qdata1byte(0)
-    }
-}
-impl core::fmt::Debug for Qdata1byte {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Qdata1byte")
-            .field("qdata1byte", &self.qdata1byte())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Qdata1byte {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Qdata1byte {{ qdata1byte: {=u8:?} }}", self.qdata1byte())
+        defmt::write!(f, "QdataByte {{ qdatabyte: {=u8:?} }}", self.qdatabyte())
     }
 }
 #[doc = "Sequence Register 0."]
 #[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Seq0(pub u32);
-impl Seq0 {
+pub struct Seq(pub u32);
+impl Seq {
     #[doc = "Sequence Instruction 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn instr0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn instr(&self, n: usize) -> u8 {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "Sequence Instruction 0."]
     #[inline(always)]
-    pub const fn set_instr0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sequence Instruction 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 1."]
-    #[inline(always)]
-    pub const fn set_instr1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Sequence Instruction 2."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr2(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 2."]
-    #[inline(always)]
-    pub const fn set_instr2(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Sequence Instruction 3."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr3(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 3."]
-    #[inline(always)]
-    pub const fn set_instr3(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+    pub const fn set_instr(&mut self, n: usize, val: u8) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
-impl Default for Seq0 {
+impl Default for Seq {
     #[inline(always)]
-    fn default() -> Seq0 {
-        Seq0(0)
+    fn default() -> Seq {
+        Seq(0)
     }
 }
-impl core::fmt::Debug for Seq0 {
+impl core::fmt::Debug for Seq {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Seq0")
-            .field("instr0", &self.instr0())
-            .field("instr1", &self.instr1())
-            .field("instr2", &self.instr2())
-            .field("instr3", &self.instr3())
+        f.debug_struct("Seq")
+            .field("instr[0]", &self.instr(0usize))
+            .field("instr[1]", &self.instr(1usize))
+            .field("instr[2]", &self.instr(2usize))
+            .field("instr[3]", &self.instr(3usize))
             .finish()
     }
 }
 #[cfg(feature = "defmt")]
-impl defmt::Format for Seq0 {
+impl defmt::Format for Seq {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Seq0 {{ instr0: {=u8:?}, instr1: {=u8:?}, instr2: {=u8:?}, instr3: {=u8:?} }}",
-            self.instr0(),
-            self.instr1(),
-            self.instr2(),
-            self.instr3()
-        )
-    }
-}
-#[doc = "Sequence Register 1."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Seq1(pub u32);
-impl Seq1 {
-    #[doc = "Sequence Instruction 4."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr4(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 4."]
-    #[inline(always)]
-    pub const fn set_instr4(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sequence Instruction 5."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr5(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 5."]
-    #[inline(always)]
-    pub const fn set_instr5(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Sequence Instruction 6."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr6(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 6."]
-    #[inline(always)]
-    pub const fn set_instr6(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Sequence Instruction 7."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr7(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 7."]
-    #[inline(always)]
-    pub const fn set_instr7(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
-    }
-}
-impl Default for Seq1 {
-    #[inline(always)]
-    fn default() -> Seq1 {
-        Seq1(0)
-    }
-}
-impl core::fmt::Debug for Seq1 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Seq1")
-            .field("instr4", &self.instr4())
-            .field("instr5", &self.instr5())
-            .field("instr6", &self.instr6())
-            .field("instr7", &self.instr7())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Seq1 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Seq1 {{ instr4: {=u8:?}, instr5: {=u8:?}, instr6: {=u8:?}, instr7: {=u8:?} }}",
-            self.instr4(),
-            self.instr5(),
-            self.instr6(),
-            self.instr7()
-        )
-    }
-}
-#[doc = "Sequence Register 2."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Seq2(pub u32);
-impl Seq2 {
-    #[doc = "Sequence Instruction 8."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr8(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 8."]
-    #[inline(always)]
-    pub const fn set_instr8(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sequence Instruction 9."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr9(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 9."]
-    #[inline(always)]
-    pub const fn set_instr9(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Sequence Instruction 10."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr10(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 10."]
-    #[inline(always)]
-    pub const fn set_instr10(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Sequence Instruction 11."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr11(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 11."]
-    #[inline(always)]
-    pub const fn set_instr11(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
-    }
-}
-impl Default for Seq2 {
-    #[inline(always)]
-    fn default() -> Seq2 {
-        Seq2(0)
-    }
-}
-impl core::fmt::Debug for Seq2 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Seq2")
-            .field("instr8", &self.instr8())
-            .field("instr9", &self.instr9())
-            .field("instr10", &self.instr10())
-            .field("instr11", &self.instr11())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Seq2 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Seq2 {{ instr8: {=u8:?}, instr9: {=u8:?}, instr10: {=u8:?}, instr11: {=u8:?} }}",
-            self.instr8(),
-            self.instr9(),
-            self.instr10(),
-            self.instr11()
-        )
-    }
-}
-#[doc = "Sequence Register 3."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Seq3(pub u32);
-impl Seq3 {
-    #[doc = "Sequence Instruction 12."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr12(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 12."]
-    #[inline(always)]
-    pub const fn set_instr12(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sequence Instruction 13."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr13(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 13."]
-    #[inline(always)]
-    pub const fn set_instr13(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Sequence Instruction 14."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr14(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 14."]
-    #[inline(always)]
-    pub const fn set_instr14(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Sequence Instruction 15."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr15(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 15."]
-    #[inline(always)]
-    pub const fn set_instr15(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
-    }
-}
-impl Default for Seq3 {
-    #[inline(always)]
-    fn default() -> Seq3 {
-        Seq3(0)
-    }
-}
-impl core::fmt::Debug for Seq3 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Seq3")
-            .field("instr12", &self.instr12())
-            .field("instr13", &self.instr13())
-            .field("instr14", &self.instr14())
-            .field("instr15", &self.instr15())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Seq3 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Seq3 {{ instr12: {=u8:?}, instr13: {=u8:?}, instr14: {=u8:?}, instr15: {=u8:?} }}",
-            self.instr12(),
-            self.instr13(),
-            self.instr14(),
-            self.instr15()
-        )
-    }
-}
-#[doc = "Sequence Register 4."]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Seq4(pub u32);
-impl Seq4 {
-    #[doc = "Sequence Instruction 16."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr16(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 16."]
-    #[inline(always)]
-    pub const fn set_instr16(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "Sequence Instruction 17."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr17(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 17."]
-    #[inline(always)]
-    pub const fn set_instr17(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-    }
-    #[doc = "Sequence Instruction 18."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr18(&self) -> u8 {
-        let val = (self.0 >> 16usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 18."]
-    #[inline(always)]
-    pub const fn set_instr18(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-    }
-    #[doc = "Sequence Instruction 19."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn instr19(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0xff;
-        val as u8
-    }
-    #[doc = "Sequence Instruction 19."]
-    #[inline(always)]
-    pub const fn set_instr19(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
-    }
-}
-impl Default for Seq4 {
-    #[inline(always)]
-    fn default() -> Seq4 {
-        Seq4(0)
-    }
-}
-impl core::fmt::Debug for Seq4 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Seq4")
-            .field("instr16", &self.instr16())
-            .field("instr17", &self.instr17())
-            .field("instr18", &self.instr18())
-            .field("instr19", &self.instr19())
-            .finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for Seq4 {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(
-            f,
-            "Seq4 {{ instr16: {=u8:?}, instr17: {=u8:?}, instr18: {=u8:?}, instr19: {=u8:?} }}",
-            self.instr16(),
-            self.instr17(),
-            self.instr18(),
-            self.instr19()
+            "Seq {{ instr[0]: {=u8:?}, instr[1]: {=u8:?}, instr[2]: {=u8:?}, instr[3]: {=u8:?} }}",
+            self.instr(0usize),
+            self.instr(1usize),
+            self.instr(2usize),
+            self.instr(3usize)
         )
     }
 }
@@ -1522,50 +1031,34 @@ impl Seqctrl {
     #[doc = "DMA0 Skip."]
     #[must_use]
     #[inline(always)]
-    pub const fn dma0skip(&self) -> u8 {
-        let val = (self.0 >> 24usize) & 0x03;
+    pub const fn dma_skip(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x03;
         val as u8
     }
     #[doc = "DMA0 Skip."]
     #[inline(always)]
-    pub const fn set_dma0skip(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
-    }
-    #[doc = "DMA1 Skip."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dma1skip(&self) -> u8 {
-        let val = (self.0 >> 26usize) & 0x03;
-        val as u8
-    }
-    #[doc = "DMA1 Skip."]
-    #[inline(always)]
-    pub const fn set_dma1skip(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x03 << 26usize)) | (((val as u32) & 0x03) << 26usize);
+    pub const fn set_dma_skip(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 24usize + n * 2usize;
+        self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
     }
     #[doc = "DMA0 Preserve a."]
     #[must_use]
     #[inline(always)]
-    pub const fn dma0presa(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn dma_presa(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DMA0 Preserve a."]
     #[inline(always)]
-    pub const fn set_dma0presa(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "DMA1 Preserve a."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dma1presa(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DMA1 Preserve a."]
-    #[inline(always)]
-    pub const fn set_dma1presa(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+    pub const fn set_dma_presa(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Halt Sequence."]
     #[must_use]
@@ -1591,10 +1084,10 @@ impl core::fmt::Debug for Seqctrl {
         f.debug_struct("Seqctrl")
             .field("lengtha", &self.lengtha())
             .field("blocksize", &self.blocksize())
-            .field("dma0skip", &self.dma0skip())
-            .field("dma1skip", &self.dma1skip())
-            .field("dma0presa", &self.dma0presa())
-            .field("dma1presa", &self.dma1presa())
+            .field("dma_skip[0]", &self.dma_skip(0usize))
+            .field("dma_skip[1]", &self.dma_skip(1usize))
+            .field("dma_presa[0]", &self.dma_presa(0usize))
+            .field("dma_presa[1]", &self.dma_presa(1usize))
             .field("halt", &self.halt())
             .finish()
     }
@@ -1604,13 +1097,13 @@ impl defmt::Format for Seqctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Seqctrl {{ lengtha: {=u16:?}, blocksize: {:?}, dma0skip: {=u8:?}, dma1skip: {=u8:?}, dma0presa: {=bool:?}, dma1presa: {=bool:?}, halt: {=bool:?} }}",
+            "Seqctrl {{ lengtha: {=u16:?}, blocksize: {:?}, dma_skip[0]: {=u8:?}, dma_skip[1]: {=u8:?}, dma_presa[0]: {=bool:?}, dma_presa[1]: {=bool:?}, halt: {=bool:?} }}",
             self.lengtha(),
             self.blocksize(),
-            self.dma0skip(),
-            self.dma1skip(),
-            self.dma0presa(),
-            self.dma1presa(),
+            self.dma_skip(0usize),
+            self.dma_skip(1usize),
+            self.dma_presa(0usize),
+            self.dma_presa(1usize),
             self.halt()
         )
     }
@@ -1635,26 +1128,18 @@ impl Seqctrlb {
     #[doc = "DMA0 Preserve B."]
     #[must_use]
     #[inline(always)]
-    pub const fn dma0presb(&self) -> bool {
-        let val = (self.0 >> 28usize) & 0x01;
+    pub const fn dma_presb(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 28usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "DMA0 Preserve B."]
     #[inline(always)]
-    pub const fn set_dma0presb(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-    }
-    #[doc = "DMA1 Preserve B."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn dma1presb(&self) -> bool {
-        let val = (self.0 >> 29usize) & 0x01;
-        val != 0
-    }
-    #[doc = "DMA1 Preserve B."]
-    #[inline(always)]
-    pub const fn set_dma1presb(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+    pub const fn set_dma_presb(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 28usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Seqctrlb {
@@ -1667,8 +1152,8 @@ impl core::fmt::Debug for Seqctrlb {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Seqctrlb")
             .field("lengthb", &self.lengthb())
-            .field("dma0presb", &self.dma0presb())
-            .field("dma1presb", &self.dma1presb())
+            .field("dma_presb[0]", &self.dma_presb(0usize))
+            .field("dma_presb[1]", &self.dma_presb(1usize))
             .finish()
     }
 }
@@ -1677,10 +1162,10 @@ impl defmt::Format for Seqctrlb {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Seqctrlb {{ lengthb: {=u16:?}, dma0presb: {=bool:?}, dma1presb: {=bool:?} }}",
+            "Seqctrlb {{ lengthb: {=u16:?}, dma_presb[0]: {=bool:?}, dma_presb[1]: {=bool:?} }}",
             self.lengthb(),
-            self.dma0presb(),
-            self.dma1presb()
+            self.dma_presb(0usize),
+            self.dma_presb(1usize)
         )
     }
 }

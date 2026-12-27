@@ -31,13 +31,12 @@ impl Wdog {
     }
     #[doc = "PRS Control Register."]
     #[inline(always)]
-    pub const fn pch0_prsctrl(self) -> crate::common::Reg<regs::Pch0Prsctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "PRS Control Register."]
-    #[inline(always)]
-    pub const fn pch1_prsctrl(self) -> crate::common::Reg<regs::Pch1Prsctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    pub const fn pch_prsctrl(
+        self,
+        n: usize,
+    ) -> crate::common::Reg<regs::PchPrsctrl, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 4usize) as _) }
     }
     #[doc = "Watchdog Interrupt Flags."]
     #[inline(always)]

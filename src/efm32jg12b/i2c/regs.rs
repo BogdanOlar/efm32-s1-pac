@@ -1410,26 +1410,18 @@ impl Rxdouble {
     #[doc = "RX Data 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdata0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn rxdata(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "RX Data 0."]
     #[inline(always)]
-    pub const fn set_rxdata0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "RX Data 1."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdata1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "RX Data 1."]
-    #[inline(always)]
-    pub const fn set_rxdata1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+    pub const fn set_rxdata(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
 impl Default for Rxdouble {
@@ -1441,8 +1433,8 @@ impl Default for Rxdouble {
 impl core::fmt::Debug for Rxdouble {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Rxdouble")
-            .field("rxdata0", &self.rxdata0())
-            .field("rxdata1", &self.rxdata1())
+            .field("rxdata[0]", &self.rxdata(0usize))
+            .field("rxdata[1]", &self.rxdata(1usize))
             .finish()
     }
 }
@@ -1451,9 +1443,9 @@ impl defmt::Format for Rxdouble {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Rxdouble {{ rxdata0: {=u8:?}, rxdata1: {=u8:?} }}",
-            self.rxdata0(),
-            self.rxdata1()
+            "Rxdouble {{ rxdata[0]: {=u8:?}, rxdata[1]: {=u8:?} }}",
+            self.rxdata(0usize),
+            self.rxdata(1usize)
         )
     }
 }
@@ -1465,26 +1457,18 @@ impl Rxdoublep {
     #[doc = "RX Data 0 Peek."]
     #[must_use]
     #[inline(always)]
-    pub const fn rxdatap0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn rxdatap(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "RX Data 0 Peek."]
     #[inline(always)]
-    pub const fn set_rxdatap0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "RX Data 1 Peek."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn rxdatap1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "RX Data 1 Peek."]
-    #[inline(always)]
-    pub const fn set_rxdatap1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+    pub const fn set_rxdatap(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
 impl Default for Rxdoublep {
@@ -1496,8 +1480,8 @@ impl Default for Rxdoublep {
 impl core::fmt::Debug for Rxdoublep {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Rxdoublep")
-            .field("rxdatap0", &self.rxdatap0())
-            .field("rxdatap1", &self.rxdatap1())
+            .field("rxdatap[0]", &self.rxdatap(0usize))
+            .field("rxdatap[1]", &self.rxdatap(1usize))
             .finish()
     }
 }
@@ -1506,9 +1490,9 @@ impl defmt::Format for Rxdoublep {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Rxdoublep {{ rxdatap0: {=u8:?}, rxdatap1: {=u8:?} }}",
-            self.rxdatap0(),
-            self.rxdatap1()
+            "Rxdoublep {{ rxdatap[0]: {=u8:?}, rxdatap[1]: {=u8:?} }}",
+            self.rxdatap(0usize),
+            self.rxdatap(1usize)
         )
     }
 }
@@ -1907,26 +1891,18 @@ impl Txdouble {
     #[doc = "TX Data."]
     #[must_use]
     #[inline(always)]
-    pub const fn txdata0(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+    pub const fn txdata(&self, n: usize) -> u8 {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0xff;
         val as u8
     }
     #[doc = "TX Data."]
     #[inline(always)]
-    pub const fn set_txdata0(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-    }
-    #[doc = "TX Data."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn txdata1(&self) -> u8 {
-        let val = (self.0 >> 8usize) & 0xff;
-        val as u8
-    }
-    #[doc = "TX Data."]
-    #[inline(always)]
-    pub const fn set_txdata1(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+    pub const fn set_txdata(&mut self, n: usize, val: u8) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
     }
 }
 impl Default for Txdouble {
@@ -1938,8 +1914,8 @@ impl Default for Txdouble {
 impl core::fmt::Debug for Txdouble {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Txdouble")
-            .field("txdata0", &self.txdata0())
-            .field("txdata1", &self.txdata1())
+            .field("txdata[0]", &self.txdata(0usize))
+            .field("txdata[1]", &self.txdata(1usize))
             .finish()
     }
 }
@@ -1948,9 +1924,9 @@ impl defmt::Format for Txdouble {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Txdouble {{ txdata0: {=u8:?}, txdata1: {=u8:?} }}",
-            self.txdata0(),
-            self.txdata1()
+            "Txdouble {{ txdata[0]: {=u8:?}, txdata[1]: {=u8:?} }}",
+            self.txdata(0usize),
+            self.txdata(1usize)
         )
     }
 }

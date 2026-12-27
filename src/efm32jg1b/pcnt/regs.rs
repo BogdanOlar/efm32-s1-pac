@@ -796,50 +796,34 @@ impl Input {
     #[doc = "S0IN PRS Channel Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn s0prssel(&self) -> super::vals::S0prssel {
-        let val = (self.0 >> 0usize) & 0x0f;
-        super::vals::S0prssel::from_bits(val as u8)
+    pub const fn s_prssel(&self, n: usize) -> super::vals::SPrssel {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 6usize;
+        let val = (self.0 >> offs) & 0x0f;
+        super::vals::SPrssel::from_bits(val as u8)
     }
     #[doc = "S0IN PRS Channel Select."]
     #[inline(always)]
-    pub const fn set_s0prssel(&mut self, val: super::vals::S0prssel) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
+    pub const fn set_s_prssel(&mut self, n: usize, val: super::vals::SPrssel) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 6usize;
+        self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
     }
     #[doc = "S0IN PRS Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn s0prsen(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
+    pub const fn s_prsen(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 6usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "S0IN PRS Enable."]
     #[inline(always)]
-    pub const fn set_s0prsen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "S1IN PRS Channel Select."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn s1prssel(&self) -> super::vals::S1prssel {
-        let val = (self.0 >> 6usize) & 0x0f;
-        super::vals::S1prssel::from_bits(val as u8)
-    }
-    #[doc = "S1IN PRS Channel Select."]
-    #[inline(always)]
-    pub const fn set_s1prssel(&mut self, val: super::vals::S1prssel) {
-        self.0 = (self.0 & !(0x0f << 6usize)) | (((val.to_bits() as u32) & 0x0f) << 6usize);
-    }
-    #[doc = "S1IN PRS Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn s1prsen(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "S1IN PRS Enable."]
-    #[inline(always)]
-    pub const fn set_s1prsen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_s_prsen(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 5usize + n * 6usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
 impl Default for Input {
@@ -851,10 +835,10 @@ impl Default for Input {
 impl core::fmt::Debug for Input {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Input")
-            .field("s0prssel", &self.s0prssel())
-            .field("s0prsen", &self.s0prsen())
-            .field("s1prssel", &self.s1prssel())
-            .field("s1prsen", &self.s1prsen())
+            .field("s_prssel[0]", &self.s_prssel(0usize))
+            .field("s_prssel[1]", &self.s_prssel(1usize))
+            .field("s_prsen[0]", &self.s_prsen(0usize))
+            .field("s_prsen[1]", &self.s_prsen(1usize))
             .finish()
     }
 }
@@ -863,11 +847,11 @@ impl defmt::Format for Input {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Input {{ s0prssel: {:?}, s0prsen: {=bool:?}, s1prssel: {:?}, s1prsen: {=bool:?} }}",
-            self.s0prssel(),
-            self.s0prsen(),
-            self.s1prssel(),
-            self.s1prsen()
+            "Input {{ s_prssel[0]: {:?}, s_prssel[1]: {:?}, s_prsen[0]: {=bool:?}, s_prsen[1]: {=bool:?} }}",
+            self.s_prssel(0usize),
+            self.s_prssel(1usize),
+            self.s_prsen(0usize),
+            self.s_prsen(1usize)
         )
     }
 }
@@ -934,26 +918,18 @@ impl Routeloc0 {
     #[doc = "I/O Location."]
     #[must_use]
     #[inline(always)]
-    pub const fn s0inloc(&self) -> super::vals::S0inloc {
-        let val = (self.0 >> 0usize) & 0x3f;
-        super::vals::S0inloc::from_bits(val as u8)
+    pub const fn s_inloc(&self, n: usize) -> super::vals::SInloc {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        let val = (self.0 >> offs) & 0x3f;
+        super::vals::SInloc::from_bits(val as u8)
     }
     #[doc = "I/O Location."]
     #[inline(always)]
-    pub const fn set_s0inloc(&mut self, val: super::vals::S0inloc) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val.to_bits() as u32) & 0x3f) << 0usize);
-    }
-    #[doc = "I/O Location."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn s1inloc(&self) -> super::vals::S1inloc {
-        let val = (self.0 >> 8usize) & 0x3f;
-        super::vals::S1inloc::from_bits(val as u8)
-    }
-    #[doc = "I/O Location."]
-    #[inline(always)]
-    pub const fn set_s1inloc(&mut self, val: super::vals::S1inloc) {
-        self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
+    pub const fn set_s_inloc(&mut self, n: usize, val: super::vals::SInloc) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 8usize;
+        self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
     }
 }
 impl Default for Routeloc0 {
@@ -965,8 +941,8 @@ impl Default for Routeloc0 {
 impl core::fmt::Debug for Routeloc0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Routeloc0")
-            .field("s0inloc", &self.s0inloc())
-            .field("s1inloc", &self.s1inloc())
+            .field("s_inloc[0]", &self.s_inloc(0usize))
+            .field("s_inloc[1]", &self.s_inloc(1usize))
             .finish()
     }
 }
@@ -975,9 +951,9 @@ impl defmt::Format for Routeloc0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Routeloc0 {{ s0inloc: {:?}, s1inloc: {:?} }}",
-            self.s0inloc(),
-            self.s1inloc()
+            "Routeloc0 {{ s_inloc[0]: {:?}, s_inloc[1]: {:?} }}",
+            self.s_inloc(0usize),
+            self.s_inloc(1usize)
         )
     }
 }

@@ -393,7 +393,7 @@ impl From<CcLoc> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cdti0loc {
+pub enum CdtiLoc {
     #[doc = "Location 0."]
     Loc0 = 0x0,
     #[doc = "Location 1."]
@@ -464,9 +464,9 @@ pub enum Cdti0loc {
     _RESERVED_3e = 0x3e,
     _RESERVED_3f = 0x3f,
 }
-impl Cdti0loc {
+impl CdtiLoc {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cdti0loc {
+    pub const fn from_bits(val: u8) -> CdtiLoc {
         unsafe { core::mem::transmute(val & 0x3f) }
     }
     #[inline(always)]
@@ -474,208 +474,16 @@ impl Cdti0loc {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cdti0loc {
+impl From<u8> for CdtiLoc {
     #[inline(always)]
-    fn from(val: u8) -> Cdti0loc {
-        Cdti0loc::from_bits(val)
+    fn from(val: u8) -> CdtiLoc {
+        CdtiLoc::from_bits(val)
     }
 }
-impl From<Cdti0loc> for u8 {
+impl From<CdtiLoc> for u8 {
     #[inline(always)]
-    fn from(val: Cdti0loc) -> u8 {
-        Cdti0loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cdti1loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Cdti1loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cdti1loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cdti1loc {
-    #[inline(always)]
-    fn from(val: u8) -> Cdti1loc {
-        Cdti1loc::from_bits(val)
-    }
-}
-impl From<Cdti1loc> for u8 {
-    #[inline(always)]
-    fn from(val: Cdti1loc) -> u8 {
-        Cdti1loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cdti2loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    _RESERVED_5 = 0x05,
-    _RESERVED_6 = 0x06,
-    _RESERVED_7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Cdti2loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cdti2loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cdti2loc {
-    #[inline(always)]
-    fn from(val: u8) -> Cdti2loc {
-        Cdti2loc::from_bits(val)
-    }
-}
-impl From<Cdti2loc> for u8 {
-    #[inline(always)]
-    fn from(val: Cdti2loc) -> u8 {
-        Cdti2loc::to_bits(val)
+    fn from(val: CdtiLoc) -> u8 {
+        CdtiLoc::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -839,7 +647,7 @@ impl From<Dtpresc> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dtprs0fsel {
+pub enum DtprsFsel {
     #[doc = "PRS Channel 0 selected as fault source 0."]
     Prsch0 = 0x0,
     #[doc = "PRS Channel 1 selected as fault source 1."]
@@ -897,9 +705,9 @@ pub enum Dtprs0fsel {
     _RESERVED_1e = 0x1e,
     _RESERVED_1f = 0x1f,
 }
-impl Dtprs0fsel {
+impl DtprsFsel {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dtprs0fsel {
+    pub const fn from_bits(val: u8) -> DtprsFsel {
         unsafe { core::mem::transmute(val & 0x1f) }
     }
     #[inline(always)]
@@ -907,99 +715,16 @@ impl Dtprs0fsel {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Dtprs0fsel {
+impl From<u8> for DtprsFsel {
     #[inline(always)]
-    fn from(val: u8) -> Dtprs0fsel {
-        Dtprs0fsel::from_bits(val)
+    fn from(val: u8) -> DtprsFsel {
+        DtprsFsel::from_bits(val)
     }
 }
-impl From<Dtprs0fsel> for u8 {
+impl From<DtprsFsel> for u8 {
     #[inline(always)]
-    fn from(val: Dtprs0fsel) -> u8 {
-        Dtprs0fsel::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Dtprs1fsel {
-    #[doc = "PRS Channel 0 selected as fault source 1."]
-    Prsch0 = 0x0,
-    #[doc = "PRS Channel 1 selected as fault source 1."]
-    Prsch1 = 0x01,
-    #[doc = "PRS Channel 2 selected as fault source 1."]
-    Prsch2 = 0x02,
-    #[doc = "PRS Channel 3 selected as fault source 1."]
-    Prsch3 = 0x03,
-    #[doc = "PRS Channel 4 selected as fault source 1."]
-    Prsch4 = 0x04,
-    #[doc = "PRS Channel 5 selected as fault source 1."]
-    Prsch5 = 0x05,
-    #[doc = "PRS Channel 6 selected as fault source 1."]
-    Prsch6 = 0x06,
-    #[doc = "PRS Channel 7 selected as fault source 1."]
-    Prsch7 = 0x07,
-    #[doc = "PRS Channel 8 selected as fault source 1."]
-    Prsch8 = 0x08,
-    #[doc = "PRS Channel 9 selected as fault source 1."]
-    Prsch9 = 0x09,
-    #[doc = "PRS Channel 10 selected as fault source 1."]
-    Prsch10 = 0x0a,
-    #[doc = "PRS Channel 11 selected as fault source 1."]
-    Prsch11 = 0x0b,
-    #[doc = "PRS Channel 12 selected as fault source 1."]
-    Prsch12 = 0x0c,
-    #[doc = "PRS Channel 13 selected as fault source 1."]
-    Prsch13 = 0x0d,
-    #[doc = "PRS Channel 14 selected as fault source 1."]
-    Prsch14 = 0x0e,
-    #[doc = "PRS Channel 15 selected as fault source 1."]
-    Prsch15 = 0x0f,
-    #[doc = "PRS Channel 16 selected as fault source 1."]
-    Prsch16 = 0x10,
-    #[doc = "PRS Channel 17 selected as fault source 1."]
-    Prsch17 = 0x11,
-    #[doc = "PRS Channel 18 selected as fault source 1."]
-    Prsch18 = 0x12,
-    #[doc = "PRS Channel 19 selected as fault source 1."]
-    Prsch19 = 0x13,
-    #[doc = "PRS Channel 20 selected as fault source 1."]
-    Prsch20 = 0x14,
-    #[doc = "PRS Channel 21 selected as fault source 1."]
-    Prsch21 = 0x15,
-    #[doc = "PRS Channel 22 selected as fault source 1."]
-    Prsch22 = 0x16,
-    #[doc = "PRS Channel 23 selected as fault source 1."]
-    Prsch23 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-}
-impl Dtprs1fsel {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Dtprs1fsel {
-        unsafe { core::mem::transmute(val & 0x1f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Dtprs1fsel {
-    #[inline(always)]
-    fn from(val: u8) -> Dtprs1fsel {
-        Dtprs1fsel::from_bits(val)
-    }
-}
-impl From<Dtprs1fsel> for u8 {
-    #[inline(always)]
-    fn from(val: Dtprs1fsel) -> u8 {
-        Dtprs1fsel::to_bits(val)
+    fn from(val: DtprsFsel) -> u8 {
+        DtprsFsel::to_bits(val)
     }
 }
 #[repr(u8)]

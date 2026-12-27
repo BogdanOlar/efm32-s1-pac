@@ -162,8 +162,12 @@ impl Emu {
     }
     #[doc = "VMON IOVDD0 Channel Control."]
     #[inline(always)]
-    pub const fn vmonio0ctrl(self) -> crate::common::Reg<regs::Vmonio0ctrl, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize) as _) }
+    pub const fn vmonio_ctrl(
+        self,
+        n: usize,
+    ) -> crate::common::Reg<regs::VmonioCtrl, crate::common::RW> {
+        assert!(n < 1usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize + n * 0usize) as _) }
     }
     #[doc = "Memory Control Register."]
     #[inline(always)]

@@ -65,7 +65,7 @@ cmu::regs::Hfperclken0.i2c(): bit 7 -> 8
 cmu::regs::Hfperclken0.idac(): bit 9 -> 14
 cmu::regs::Hfperclken0.usart(): bit 2 -> 4
 cmu::regs::Lfbclken0.leuart(): bit 0 -> 1
-cmu::regs::Lfbpresc0.leuart0(): bit 0 -> 4
+cmu::regs::Lfbpresc0.leuart(): bit 0 -> 4
 cryotimer::vals::Oscsel: Lfrco 0 -> 1, Lfxo 1 -> 2, Ulfrco 2 -> 3
 prs::vals::ChCtrlSourcesel: Acmp0 6 -> 3, Acmp1 7 -> 4, Adc0 8 -> 5, Cmu 61 -> 18, Cryotimer 60 -> 26, Gpioh 49 -> 13, Gpiol 48 -> 12, Letimer0 52 -> 14, Pcnt0 54 -> 15, Rtcc 41 -> 11, Timer0 28 -> 60, Timer1 29 -> 61, Usart0 16 -> 48, Usart1 17 -> 49
 
@@ -119,8 +119,7 @@ cmu::regs::Status.hfxoregilow(): missing
 cmu::regs::Status.hfxoreq(): missing
 cmu::regs::Status.hfxoshuntoptrdy(): missing
 cmu::regs::Ulfrcoctrl: missing
-cmu::vals::Clkout0loc: missing Loc6..Loc7
-cmu::vals::Clkout1loc: missing Loc6..Loc7
+cmu::vals::ClkoutLoc: missing Loc6..Loc7
 cmu::vals::Clkoutsel0: also has Ushfrcoq
 cmu::vals::Clkoutsel1: also has Ushfrcoq
 cmu::vals::Dbg: also has Hfrcodiv2
@@ -180,8 +179,7 @@ ldma::regs::Reqdis.reqdis(): u8 -> u32
 ldma::regs::Reqpend.reqpend(): u8 -> u32
 ldma::regs::Swreq.swreq(): u8 -> u32
 ldma::vals::ChReqselSourcesel: also has Adc1, Csen, Ebi, I2c1..I2c2, Lesense, Leuart1, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Vdac0, Wtimer0..Wtimer3
-letimer::vals::Out0loc: missing Loc8..Loc31
-letimer::vals::Out1loc: missing Loc8..Loc31
+letimer::vals::OutLoc: missing Loc8..Loc31
 letimer::vals::Prsclearsel: also has Prsch12..Prsch23
 letimer::vals::Prsstartsel: also has Prsch12..Prsch23
 letimer::vals::Prsstopsel: also has Prsch12..Prsch23
@@ -189,36 +187,19 @@ leuart::vals::Rxloc: missing Loc6..Loc31
 leuart::vals::Rxprssel: also has Prsch12..Prsch23
 leuart::vals::Txloc: missing Loc6..Loc31
 msc::vals::Mode: also has Ws2..Ws3
-pcnt::vals::S0inloc: missing Loc8..Loc31
-pcnt::vals::S0prssel: also has Prsch12..Prsch23
-pcnt::vals::S1inloc: missing Loc8..Loc31
-pcnt::vals::S1prssel: also has Prsch12..Prsch23
+pcnt::vals::SInloc: missing Loc8..Loc31
+pcnt::vals::SPrssel: also has Prsch12..Prsch23
 pcnt::vals::Tccprssel: also has Prsch12..Prsch23
-prs::vals::Ch0loc: missing Loc4..Loc13
-prs::vals::Ch10loc: missing Loc3..Loc5
-prs::vals::Ch11loc: missing Loc3..Loc5
-prs::vals::Ch1loc: missing Loc4..Loc7
-prs::vals::Ch2loc: missing Loc4..Loc7
-prs::vals::Ch3loc: missing Loc4..Loc14
-prs::vals::Ch4loc: missing Loc3..Loc6
-prs::vals::Ch5loc: missing Loc3..Loc6
-prs::vals::Ch6loc: missing Loc3..Loc17
-prs::vals::Ch7loc: missing Loc3..Loc10
-prs::vals::Ch8loc: missing Loc3..Loc10
-prs::vals::Ch9loc: missing Loc3..Loc16
 prs::vals::ChCtrlSourcesel: also has Acmp2..Acmp3, Adc1, Lesense, Lesensed, Lesenseh, Lesensel, Letimer1, Pcnt1..Pcnt2, Prsch16to23, Rtc, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Usb, Vdac0, Wtimer0..Wtimer3
-prs::vals::Dmareq0Prssel: also has Prsch12..Prsch23
-prs::vals::Dmareq1Prssel: also has Prsch12..Prsch23
+prs::vals::ChLoc: missing Loc4..Loc17
+prs::vals::DmaReqPrssel: also has Prsch12..Prsch23
 prs::vals::Sevonprssel: also has Prsch12..Prsch23
 rtcc::Rtcc.status(): fieldset None -> rtcc::regs::Status
 rtcc::vals::CcCtrlPrsSel: also has Prsch12..Prsch23
 timer::vals::CcCtrlPrsSel: also has Prsch12..Prsch23
 timer::vals::CcLoc: missing Loc8..Loc31
-timer::vals::Cdti0loc: missing Loc5..Loc31
-timer::vals::Cdti1loc: missing Loc5..Loc31
-timer::vals::Cdti2loc: missing Loc5..Loc31
-timer::vals::Dtprs0fsel: also has Prsch12..Prsch23
-timer::vals::Dtprs1fsel: also has Prsch12..Prsch23
+timer::vals::CdtiLoc: missing Loc5..Loc31
+timer::vals::DtprsFsel: also has Prsch12..Prsch23
 timer::vals::Dtprssel: also has Prsch12..Prsch23
 usart::vals::Clkloc: missing Loc7..Loc31
 usart::vals::Clkprssel: also has Prsch12..Prsch23
@@ -231,8 +212,7 @@ usart::vals::Rxprssel: also has Prsch12..Prsch23
 usart::vals::Tsel: also has Prsch12..Prsch23
 usart::vals::Txloc: missing Loc7..Loc31
 wdog::vals::Clksel: also has Hfcoreclk
-wdog::vals::Pch0PrsctrlPrssel: also has Prsch12..Prsch23
-wdog::vals::Pch1PrsctrlPrssel: also has Prsch12..Prsch23
+wdog::vals::PchPrsctrlPrssel: also has Prsch12..Prsch23
 
 # efm32pg1b -> efm32gg11: compiles, but the positions, values or sizes are different
 
@@ -274,10 +254,7 @@ emu::vals::Ram2ctrlRampowerdown: missing Blk
 gpio::Gpio.routeloc1(): missing
 gpio::regs::Routeloc1: missing
 gpio::vals::Etmtclkloc: missing
-gpio::vals::Etmtd0loc: missing
-gpio::vals::Etmtd1loc: missing
-gpio::vals::Etmtd2loc: missing
-gpio::vals::Etmtd3loc: missing
+gpio::vals::EtmtdLoc: missing
 lesense::vals::DecctrlPrssel: also has Prsch12..Prsch23
 lesense::vals::Prssel: also has Prsch12..Prsch23
 msc::regs::Ramctrl.ram1cacheen(): missing

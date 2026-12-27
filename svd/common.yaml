@@ -61,6 +61,10 @@ transforms:
       from: "acmp::vals::Hysteresis(\\d+)Hyst"
       to: "acmp::vals::HysteresisHyst"
       check: Names
+  - !MakeRegisterArray
+      blocks: acmp::Acmp
+      from: hysteresis\d
+      to: hysteresis
 
   # ===========================================================================
   # ADC
@@ -76,6 +80,30 @@ transforms:
       to: "adc::$1"
   - !Delete
       from: "adc[0-9].*"
+  # The single and the scan mode have the same values. Not VREFSEL: only the single mode has VENTROPY
+  - !MergeEnums
+      from: "adc::vals::(?:Single|Scan)ctrlx?(Res|Ref|At|Repdelay)"
+      to: "adc::vals::$1"
+      check: Names
+  # Each field selects the pins of 8 inputs, in the same way: input0to7sel..input24to31sel -> inputsel array
+  - !MergeEnums
+      from: "adc::vals::Input\\d+to\\d+sel"
+      to: "adc::vals::Inputsel"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: adc::regs::Scaninputsel
+      from: input\d+to\d+sel
+      to: inputsel
+  # The negative input of a differential scan is another pin in each group of 8. No arrays, since the numbers are the ones of
+  # the inputs: 0, 2, 4, 6 and 9, 11, 13, 15
+  - !MergeEnums
+      from: "adc::vals::Input[0246]negsel"
+      to: "adc::vals::Input0to7negsel"
+      check: Names
+  - !MergeEnums
+      from: "adc::vals::Input(9|1[135])negsel"
+      to: "adc::vals::Input8to15negsel"
+      check: Names
 
   # ===========================================================================
   # CAN
@@ -178,6 +206,54 @@ transforms:
   - !Rename
       from: "cmu::vals::Mode"
       to: "cmu::vals::LfxoctrlMode"
+  # The other clock settings for each number of a peripheral
+  - !MergeEnums
+      from: "cmu::vals::Adc\\dclkdiv"
+      to: "cmu::vals::AdcClkdiv"
+      check: Names
+  - !MergeEnums
+      from: "cmu::vals::Adc\\dclksel"
+      to: "cmu::vals::AdcClksel"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: cmu::regs::Adcctrl
+      from: adc\d(clk.+)
+      to: adc_$1
+  - !MakeFieldArray
+      fieldsets: cmu::regs::Pcntctrl
+      from: pcnt\d(clk.+)
+      to: pcnt_$1
+  - !MergeEnums
+      from: "cmu::vals::(Letimer|Leuart)\\d"
+      to: "cmu::vals::$1"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: cmu::regs::(Lfapresc0|Lfbpresc0)
+      from: (letimer|leuart)\d
+      to: $1
+  # The clock outputs. Their CLKOUTSEL fields are no array: on the EFM32GG11, only the third one can select HFXODIV2Q and
+  # HFXOX2Q
+  - !MergeEnums
+      from: "cmu::vals::Clkout\\dloc"
+      to: "cmu::vals::ClkoutLoc"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: cmu::regs::Routeloc0
+      from: clkout\dloc
+      to: clkout_loc
+  - !MakeFieldArray
+      fieldsets: cmu::regs::Routepen
+      from: clkout\dpen
+      to: clkout_pen
+  # The EFM32GG11 has three groups of high frequency peripherals, each with its own prescaler
+  - !MergeEnums
+      from: "cmu::vals::Hfperpresc[bc]?Presc"
+      to: "cmu::vals::HfperprescPresc"
+      check: Names
+  - !MergeFieldsets
+      from: "cmu::regs::Hfperpresc[bc]?"
+      to: "cmu::regs::Hfperpresc"
+      check: Names
 
   # ===========================================================================
   # CRYPTO
@@ -201,6 +277,54 @@ transforms:
       to: "crypto::$1"
   - !Delete
       from: "crypto[0-9].*"
+  # data0..data3, ddata0..ddata4, qdata0, qdata1 -> arrays. The registers for another way to access only one of them stay,
+  # for example data0xor, ddata0big, and data0byte12, which is byte 12 of DATA0
+  - !MakeRegisterArray
+      blocks: crypto::Crypto
+      from: ((?:d|q)?data)\d
+      to: $1
+  - !RenameFields
+      fieldset: crypto::regs::(Data|Ddata|Qdata)\dbyte
+      from: ((?:d|q)?data)\dbyte
+      to: ${1}byte
+  - !MergeFieldsets
+      from: "crypto::regs::(Data|Ddata|Qdata)\\dbyte"
+      to: "crypto::regs::${1}Byte"
+      check: Names
+  - !MakeRegisterArray
+      blocks: crypto::Crypto
+      from: ((?:d|q)?data)\dbyte
+      to: ${1}_byte
+  # seq0..seq4 -> seq array, with an array for the 4 instructions in each of them
+  - !MakeFieldArray
+      fieldsets: crypto::regs::Seq\d
+      from: instr\d+
+      to: instr
+  - !MergeFieldsets
+      from: "crypto::regs::Seq\\d"
+      to: "crypto::regs::Seq"
+      check: Names
+  - !MakeRegisterArray
+      blocks: crypto::Crypto
+      from: seq\d
+      to: seq
+  # The two operands, and the two DMA channels. DMA0RSEL and DMA1RSEL have other values
+  - !MergeEnums
+      from: "crypto::vals::V\\d"
+      to: "crypto::vals::CstatusV"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: crypto::regs::Cstatus
+      from: v\d
+      to: v
+  - !MergeEnums
+      from: "crypto::vals::Dma\\dmode"
+      to: "crypto::vals::DmaMode"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: crypto::regs::(Ctrl|Seqctrl|Seqctrlb)
+      from: dma\d(mode|skip|presa|presb)
+      to: dma_$1
 
   # ===========================================================================
   # CSEN
@@ -304,6 +428,38 @@ transforms:
   - !Rename
       from: "emu::vals::Rampowerdown"
       to: "emu::vals::Ram0ctrlRampowerdown"
+  # The two voltage monitors for the I/O supply
+  - !MergeFieldsets
+      from: "emu::regs::Vmonio\\dctrl"
+      to: "emu::regs::VmonioCtrl"
+      check: Names
+  - !MakeRegisterArray
+      blocks: emu::Emu
+      from: vmonio\dctrl
+      to: vmonio_ctrl
+  - !MakeFieldArray
+      fieldsets: emu::regs::Status
+      from: vmonio\d
+      to: vmonio
+  - !MakeFieldArray
+      fieldsets: emu::regs::(If|Ifs|Ien)
+      from: vmonio\d(fall|rise)
+      to: vmonio_$1
+  # The peripherals which lose their registers in EM2 and EM3: the same arrays as for the clock enables in the CMU. The VDAC
+  # has its name only in one of the registers, and there is only one LESENSE
+  - !RenameFields
+      fieldset: emu::regs::Em23pernoretain(cmd|status)
+      from: dac0(.+)
+      to: vdac0$1
+  - !RenameFields
+      fieldset: emu::regs::Em23pernoretain(cmd|ctrl|status)
+      from: lesense0(.+)
+      to: lesense$1
+  - !MakeFieldArray
+      fieldsets: emu::regs::Em23pernoretain(cmd|ctrl|status)
+      from: (acmp|adc|i2c|idac|letimer|leuart|pcnt|vdac|wdog)\d(.+)
+      to: ${1}_$2
+      mode: Cursed
 
   # ===========================================================================
   # ETH
@@ -410,11 +566,42 @@ transforms:
       from: "gpio::vals::Extipinsel1[2-5]"
       to: "gpio::vals::Extipinsel12to15"
       check: Names
+  # extipsel0..extipsel7 -> extipsel array (EXTIPSELL), extipsel8..extipsel15 -> extipsel array (EXTIPSELH)
+  - !MakeFieldArray
+      fieldsets: gpio::regs::Extipsel[lh]
+      from: extipsel\d+
+      to: extipsel
+  # extipinsel0..extipinsel3 -> extipinsel0to3 array, and so on, same as the enums
+  - !MakeFieldArray
+      fieldsets: gpio::regs::Extipinsell
+      from: extipinsel[0-3]
+      to: extipinsel0to3
+  - !MakeFieldArray
+      fieldsets: gpio::regs::Extipinsell
+      from: extipinsel[4-7]
+      to: extipinsel4to7
+  - !MakeFieldArray
+      fieldsets: gpio::regs::Extipinselh
+      from: extipinsel([89]|1[01])
+      to: extipinsel8to11
+  - !MakeFieldArray
+      fieldsets: gpio::regs::Extipinselh
+      from: extipinsel1[2-5]
+      to: extipinsel12to15
   # mode0..mode7 -> mode array (MODEL), mode8..mode15 -> mode array (MODEH)
   - !MakeFieldArray
     fieldsets: gpio::regs::Mode[lh]
     from: mode\d+
     to: mode
+  # The data pins of the ETM
+  - !MergeEnums
+      from: "gpio::vals::Etmtd\\dloc"
+      to: "gpio::vals::EtmtdLoc"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: gpio::regs::(Routepen|Routeloc1)
+      from: etmtd\d(pen|loc)
+      to: etmtd_$1
 
   # ===========================================================================
   # I2C
@@ -430,6 +617,11 @@ transforms:
       to: "i2c::$1"
   - !Delete
       from: "i2c[0-9].*"
+  # The two bytes in the double registers
+  - !MakeFieldArray
+      fieldsets: i2c::regs::(Rx|Tx)double(p)?
+      from: ([rt]xdatap?)\d
+      to: $1
 
   # ===========================================================================
   # IDAC
@@ -609,6 +801,43 @@ transforms:
       to: "letimer::$1"
   - !Delete
       from: "letimer[0-9].*"
+  # The two compare registers, repeat counters and outputs
+  - !RenameFields
+      fieldset: letimer::regs::(Comp|Rep)\d
+      from: (comp|rep)\d
+      to: $1
+  - !MergeFieldsets
+      from: "letimer::regs::(Comp|Rep)\\d"
+      to: "letimer::regs::$1"
+      check: Names
+  - !MakeRegisterArray
+      blocks: letimer::LeTimer
+      from: (comp|rep)\d
+      to: $1
+  - !MakeFieldArray
+      fieldsets: letimer::regs::(If|Ifs|Ien)
+      from: (comp|rep)\d
+      to: $1
+  - !MakeFieldArray
+      fieldsets: letimer::regs::Cmd
+      from: cto\d
+      to: cto
+  - !MergeEnums
+      from: "letimer::vals::Ufoa\\d"
+      to: "letimer::vals::Ufoa"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: letimer::regs::Ctrl
+      from: (ufoa|opol)\d
+      to: $1
+  - !MergeEnums
+      from: "letimer::vals::Out\\dloc"
+      to: "letimer::vals::OutLoc"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: letimer::regs::(Routepen|Routeloc0)
+      from: out\d(pen|loc)
+      to: out_$1
 
   # ===========================================================================
   # LEUART
@@ -626,6 +855,34 @@ transforms:
       from: "leuart[0-9].*"
 
   # ===========================================================================
+  # MSC
+  # ===========================================================================
+
+  # The two regions which can be erased, and the two startup delays
+  - !MakeFieldArray
+      fieldsets: msc::regs::Writecmd
+      from: erasemain\d
+      to: erasemain
+  - !MakeFieldArray
+      fieldsets: msc::regs::Startup
+      from: stdly\d
+      to: stdly
+  # The settings for each RAM. The names of the first one have no number: add it, so that it can be in the arrays. The
+  # enables of the cache are no array, since on the EFM32GG11 only RAM2 has one
+  - !RenameFields
+      fieldset: msc::regs::(Ramctrl|Eccctrl|If|Ifs|Ien)
+      from: ram(wsen|prefetchen|eccewen|eccchken|err[12]b)
+      to: ram0$1
+  - !MakeFieldArray
+      fieldsets: msc::regs::(Ramctrl|Eccctrl|If|Ifs|Ien)
+      from: ram\d(wsen|prefetchen|eccewen|eccchken|err[12]b)
+      to: ram_$1
+  - !MakeRegisterArray
+      blocks: msc::Msc
+      from: ram\d?eccaddr
+      to: ram_eccaddr
+
+  # ===========================================================================
   # PCNT
   # ===========================================================================
 
@@ -639,6 +896,19 @@ transforms:
       to: "pcnt::$1"
   - !Delete
       from: "pcnt[0-9].*"
+  # The two inputs
+  - !MergeEnums
+      from: "pcnt::vals::S\\dprssel"
+      to: "pcnt::vals::SPrssel"
+      check: Names
+  - !MergeEnums
+      from: "pcnt::vals::S\\dinloc"
+      to: "pcnt::vals::SInloc"
+      check: Names
+  - !MakeFieldArray
+      fieldsets: pcnt::regs::(Input|Routeloc0)
+      from: s\d(prssel|prsen|inloc)
+      to: s_$1
 
   # ===========================================================================
   # PRS
@@ -673,6 +943,14 @@ transforms:
       to: "prs::regs::DmaReq"
       main: "prs::regs::DmaReq"
       check: NoCheck
+  - !MergeEnums
+      from: "prs::vals::Dmareq\\dPrssel"
+      to: "prs::vals::DmaReqPrssel"
+      check: Names
+  - !MakeRegisterArray
+      blocks: prs::Prs
+      from: dmareq\d
+      to: dmareq
   # merge CHxCtrl enums (ChCtrlEdsel, ChCtrlSourcesel)
   - !MergeEnums
       from: "prs::vals::Ch(\\d+)Ctrl(.+)"
@@ -693,6 +971,26 @@ transforms:
     blocks: prs::Prs
     from: ch\d+_ctrl
     to: ch_ctrl
+  # The pin locations of the channels: each channel has another number of them, but a location is only a number in a table,
+  # so they all use the enum of the channel with the most of them, see `MORE_VARIANTS` in check.py. On the chips with 12
+  # channels it's channel 6. On the EFM32GG11, efm32gg11.yaml has merged them already
+  - !MergeEnums
+      from: "prs::vals::Ch\\d*loc"
+      to: "prs::vals::ChLoc"
+      main: "prs::vals::Ch6loc"
+      check: NoCheck
+  - !MakeFieldArray
+      fieldsets: prs::regs::Routeloc\d
+      from: ch\d+loc
+      to: ch_loc
+  - !MergeFieldsets
+      from: "prs::regs::Routeloc\\d"
+      to: "prs::regs::Routeloc"
+      check: Names
+  - !MakeRegisterArray
+      blocks: prs::Prs
+      from: routeloc\d
+      to: routeloc
 
   # ===========================================================================
   # QSPI
@@ -780,6 +1078,11 @@ transforms:
       blocks: rtcc::Rtcc
       from: ret\d+_reg
       to: ret
+  # cc0, cc1, cc2 -> cc array
+  - !MakeFieldArray
+      fieldsets: rtcc::regs::(If|Ifs|Ien)
+      from: cc\d
+      to: cc
 
   # ===========================================================================
   # SDIO
@@ -911,6 +1214,20 @@ transforms:
     fieldsets: timer::regs::Routepen
     from: cdti\d+pen
     to: cdti_pen
+  # ccvbv0..ccvbv3, icv0..icv3, ccpol0..ccpol3 -> arrays
+  - !MakeFieldArray
+      fieldsets: timer::regs::Status
+      from: (ccvbv|icv|ccpol)\d
+      to: $1
+  # The two PRS inputs for the faults of the dead time insertion, and its outputs
+  - !MakeFieldArray
+      fieldsets: timer::regs::(Dtfc|Dtfault|Dtfaultc)
+      from: dtprs\d(f.*)
+      to: dtprs_$1
+  - !MakeFieldArray
+      fieldsets: timer::regs::Dtogen
+      from: (dtogcc|dtogcdti)\den
+      to: ${1}_en
   # merge timer channel enums
   - !MergeEnums
       from: "timer::vals::Cc(\\d+)(.+)"
@@ -920,6 +1237,14 @@ transforms:
   - !Rename
       from: "timer::vals::Ccloc"
       to: "timer::vals::CcLoc"
+  - !MergeEnums
+      from: "timer::vals::Cdti\\dloc"
+      to: "timer::vals::CdtiLoc"
+      check: Names
+  - !MergeEnums
+      from: "timer::vals::Dtprs\\dfsel"
+      to: "timer::vals::DtprsFsel"
+      check: Names
   - !Rename
       from: "timer::vals::CcCtrlIcedge"
       to: "timer::vals::CcCtrlIcEdge"
@@ -1029,6 +1354,37 @@ transforms:
       to: "usart::$1"
   - !Delete
       from: "us?art[0-9].*"
+  # The three timer comparators. The first value of TSTOP has the number of the comparator in its name, see `RENAMED` in
+  # check.py
+  - !RenameEnumVariants
+      enum: usart::vals::Timecmp\dTstop
+      from: Tcmp\d
+      to: Tcmp
+  - !MergeEnums
+      from: "usart::vals::Timecmp\\d(.+)"
+      to: "usart::vals::Timecmp$1"
+      check: Names
+  - !MergeFieldsets
+      from: "usart::regs::Timecmp\\d"
+      to: "usart::regs::Timecmp"
+      check: Names
+  - !MakeRegisterArray
+      blocks: usart::Usart
+      from: timecmp\d
+      to: timecmp
+  - !MakeFieldArray
+      fieldsets: usart::regs::(If|Ifs|Ien)
+      from: tcmp\d
+      to: tcmp
+  - !MakeFieldArray
+      fieldsets: usart::regs::Trigctrl
+      from: (txarx|rxatx)\den
+      to: ${1}_en
+  # The two frames in the double registers
+  - !MakeFieldArray
+      fieldsets: usart::regs::(Rx|Tx)double(x|xp)?
+      from: ([a-z]+)\d
+      to: $1
 
   # ===========================================================================
   # USB
@@ -1213,3 +1569,24 @@ transforms:
       to: "wdog::$1"
   - !Delete
       from: "wdog[0-9].*"
+  # The two PRS channels which can be monitored
+  - !MergeEnums
+      from: "wdog::vals::Pch\\dPrsctrl(.+)"
+      to: "wdog::vals::PchPrsctrl$1"
+      check: Names
+  - !MergeFieldsets
+      from: "wdog::regs::Pch\\dPrsctrl"
+      to: "wdog::regs::PchPrsctrl"
+      check: Names
+  - !MakeRegisterArray
+      blocks: wdog::Wdog
+      from: pch\d_prsctrl
+      to: pch_prsctrl
+  - !MakeFieldArray
+      fieldsets: wdog::regs::Syncbusy
+      from: pch\d_prsctrl
+      to: pch_prsctrl
+  - !MakeFieldArray
+      fieldsets: wdog::regs::(If|Ifs|Ien)
+      from: pem\d
+      to: pem

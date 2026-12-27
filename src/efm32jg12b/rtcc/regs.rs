@@ -744,38 +744,18 @@ impl Ien {
     #[doc = "CC0 Interrupt Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn cc0(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn cc(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CC0 Interrupt Enable."]
     #[inline(always)]
-    pub const fn set_cc0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "CC1 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc1(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC1 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_cc1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "CC2 Interrupt Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc2(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CC2 Interrupt Enable."]
-    #[inline(always)]
-    pub const fn set_cc2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_cc(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "OSCFAIL Interrupt Enable."]
     #[must_use]
@@ -872,9 +852,9 @@ impl core::fmt::Debug for Ien {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ien")
             .field("of", &self.of())
-            .field("cc0", &self.cc0())
-            .field("cc1", &self.cc1())
-            .field("cc2", &self.cc2())
+            .field("cc[0]", &self.cc(0usize))
+            .field("cc[1]", &self.cc(1usize))
+            .field("cc[2]", &self.cc(2usize))
             .field("oscfail", &self.oscfail())
             .field("cnttick", &self.cnttick())
             .field("mintick", &self.mintick())
@@ -890,11 +870,11 @@ impl defmt::Format for Ien {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ien {{ of: {=bool:?}, cc0: {=bool:?}, cc1: {=bool:?}, cc2: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
+            "Ien {{ of: {=bool:?}, cc[0]: {=bool:?}, cc[1]: {=bool:?}, cc[2]: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
             self.of(),
-            self.cc0(),
-            self.cc1(),
-            self.cc2(),
+            self.cc(0usize),
+            self.cc(1usize),
+            self.cc(2usize),
             self.oscfail(),
             self.cnttick(),
             self.mintick(),
@@ -925,38 +905,18 @@ impl If {
     #[doc = "Channel 0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn cc0(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn cc(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Channel 0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_cc0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Channel 1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc1(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_cc1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Channel 2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc2(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Channel 2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_cc2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_cc(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Oscillator Failure Interrupt Flag."]
     #[must_use]
@@ -1053,9 +1013,9 @@ impl core::fmt::Debug for If {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("If")
             .field("of", &self.of())
-            .field("cc0", &self.cc0())
-            .field("cc1", &self.cc1())
-            .field("cc2", &self.cc2())
+            .field("cc[0]", &self.cc(0usize))
+            .field("cc[1]", &self.cc(1usize))
+            .field("cc[2]", &self.cc(2usize))
             .field("oscfail", &self.oscfail())
             .field("cnttick", &self.cnttick())
             .field("mintick", &self.mintick())
@@ -1071,11 +1031,11 @@ impl defmt::Format for If {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "If {{ of: {=bool:?}, cc0: {=bool:?}, cc1: {=bool:?}, cc2: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
+            "If {{ of: {=bool:?}, cc[0]: {=bool:?}, cc[1]: {=bool:?}, cc[2]: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
             self.of(),
-            self.cc0(),
-            self.cc1(),
-            self.cc2(),
+            self.cc(0usize),
+            self.cc(1usize),
+            self.cc(2usize),
             self.oscfail(),
             self.cnttick(),
             self.mintick(),
@@ -1106,38 +1066,18 @@ impl Ifs {
     #[doc = "Set CC0 Interrupt Flag."]
     #[must_use]
     #[inline(always)]
-    pub const fn cc0(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn cc(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Set CC0 Interrupt Flag."]
     #[inline(always)]
-    pub const fn set_cc0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Set CC1 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc1(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CC1 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_cc1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Set CC2 Interrupt Flag."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn cc2(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Set CC2 Interrupt Flag."]
-    #[inline(always)]
-    pub const fn set_cc2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_cc(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 1usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Set OSCFAIL Interrupt Flag."]
     #[must_use]
@@ -1234,9 +1174,9 @@ impl core::fmt::Debug for Ifs {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Ifs")
             .field("of", &self.of())
-            .field("cc0", &self.cc0())
-            .field("cc1", &self.cc1())
-            .field("cc2", &self.cc2())
+            .field("cc[0]", &self.cc(0usize))
+            .field("cc[1]", &self.cc(1usize))
+            .field("cc[2]", &self.cc(2usize))
             .field("oscfail", &self.oscfail())
             .field("cnttick", &self.cnttick())
             .field("mintick", &self.mintick())
@@ -1252,11 +1192,11 @@ impl defmt::Format for Ifs {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ifs {{ of: {=bool:?}, cc0: {=bool:?}, cc1: {=bool:?}, cc2: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
+            "Ifs {{ of: {=bool:?}, cc[0]: {=bool:?}, cc[1]: {=bool:?}, cc[2]: {=bool:?}, oscfail: {=bool:?}, cnttick: {=bool:?}, mintick: {=bool:?}, hourtick: {=bool:?}, daytick: {=bool:?}, dayowof: {=bool:?}, monthtick: {=bool:?} }}",
             self.of(),
-            self.cc0(),
-            self.cc1(),
-            self.cc2(),
+            self.cc(0usize),
+            self.cc(1usize),
+            self.cc(2usize),
             self.oscfail(),
             self.cnttick(),
             self.mintick(),

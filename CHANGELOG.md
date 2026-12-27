@@ -28,6 +28,32 @@
   * USB: `diep(n)`, `doep(n)`, `dieptxf(n)`, `hc(n)`, and the fields in `Daint` and `Daintmsk`. The index of `diep` and
     `doep` is the number of the endpoint: before, `diep0ctl()` was endpoint 0, but `diep0_ctl()` endpoint 1
   * VDAC: `ch_ctrl(n)`, `ch_data(n)`, `opa(n)`, and the fields for them, such as `ch_en(n)` and `opa_en(n)`
+* **Breaking:** all of the chips: the same for the other peripherals. The number moves from the name to the first argument, for
+  example `set_out0loc(Out0loc::Loc1)` is now `set_out_loc(0, OutLoc::Loc1)`. In each register, the index starts at 0:
+  * ACMP: `hysteresis(n)`
+  * ADC: `inputsel(n)`, and the enums `Inputsel`, `Input0to7negsel` and `Input8to15negsel`. The single and the scan mode share
+    `At`, `Ref`, `Repdelay` and `Res`
+  * CMU: `adc_clksel(n)`, `adc_clkinv(n)`, `adc_clkdiv(n)`, `pcnt_clken(n)`, `pcnt_clksel(n)`, `clkout_loc(n)`,
+    `clkout_pen(n)`, and `letimer(n)` and `leuart(n)` for the prescalers. The registers `hfperprescb()` and `hfperprescc()`
+    have the types of `hfperpresc()`
+  * CRYPTO: `data(n)`, `ddata(n)`, `qdata(n)`, `data_byte(n)`, `ddata_byte(n)`, `qdata_byte(n)`, `seq(n)` with `instr(n)`, and
+    the fields `v(n)`, `dma_mode(n)`, `dma_skip(n)`, `dma_presa(n)` and `dma_presb(n)`
+  * EMU: `vmonio_ctrl(n)`, `vmonio(n)`, `vmonio_fall(n)`, `vmonio_rise(n)`, and the fields of the `em23pernoretain` registers,
+    such as `acmp_unlock(n)`. There, `dac0` is now `vdac`, and `lesense0` is `lesense`
+  * GPIO: `extipsel(n)`, `extipinsel0to3(n)` to `extipinsel12to15(n)`, `etmtd_pen(n)` and `etmtd_loc(n)`
+  * I2C: `rxdata(n)`, `rxdatap(n)` and `txdata(n)` in the double registers
+  * LETIMER: the registers `comp(n)` and `rep(n)` with the fields `comp` and `rep`, and the fields `ufoa(n)`, `opol(n)`,
+    `cto(n)`, `out_loc(n)` and `out_pen(n)`
+  * MSC: `erasemain(n)`, `stdly(n)`, and the settings for each RAM, such as `ram_wsen(n)`: `ramwsen` is now 0
+  * PCNT: `s_prssel(n)`, `s_prsen(n)`, `s_inloc(n)`
+  * PRS: `dmareq(n)`, and `routeloc(n)` with `ch_loc(n)`: channel 5 is `routeloc(1)` and `ch_loc(1)`. All of the channels use
+    `ChLoc`, which has the locations of the channel with the most of them
+  * RTCC: `cc(n)` for the interrupts
+  * TIMER and WTIMER: `ccvbv(n)`, `icv(n)`, `ccpol(n)`, `dtprs_fsel(n)`, `dtprs_fen(n)`, `dtprs_f(n)`, `dtprs_fc(n)`,
+    `dtogcc_en(n)`, `dtogcdti_en(n)`, and the enum `CdtiLoc`
+  * USART: `timecmp(n)`, `tcmp(n)`, `txarx_en(n)`, `rxatx_en(n)`, and the fields of the double registers, such as
+    `rxdata(n)`. In `TimecmpTstop`, `Tcmp0`, `Tcmp1` and `Tcmp2` are now `Tcmp`
+  * WDOG: `pch_prsctrl(n)`, `pem(n)`
 * **Breaking:** EFM32PG1B: `emu::vals::Rampowerdown` is now `emu::vals::Ram0ctrlRampowerdown`, same as on the EFM32GG11.
 
 ## v0.2.0 - 2026-12-27
