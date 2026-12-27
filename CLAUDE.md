@@ -12,7 +12,7 @@ This file is for people and agents who use the crate or work on it.
 | Chip feature | Device | State |
 |---|---|---|
 | `efm32pg1b` | Pearl Gecko, Cortex-M4F | The reference for how the API should look |
-| `efm32gg11` | Giant Gecko, Cortex-M4F | All peripherals are there, but the API is less refined, and **will change** to match PG1B |
+| `efm32gg11` | Giant Gecko, Cortex-M4F | Same names and shapes as PG1B. The peripherals which PG1B doesn't have are less refined |
 
 ## Using the crate
 
@@ -37,7 +37,7 @@ same reason, never build this crate with `--all-features`. The target is `thumbv
 
 ### Example
 
-For the EFM32PG1B:
+The same code works on both chips:
 
 ```rust
 use efm32_pac::{self as pac, interrupt};
@@ -65,7 +65,7 @@ fn GPIO_EVEN() {
   the modules `regs` (register values, with a getter and a setter for each field) and `vals` (field enums).
 - Instances of the same peripheral share one block type: `TIMER0` and `TIMER1` are both `pac::timer::Timer`.
 - Repeated registers and fields are arrays, where the transforms make them so: `GPIO.port(n)`, `TIMER0.cc(n)`,
-  `set_mode(n, ..)`.
+  `LDMA.ch(n)`, `set_mode(n, ..)`.
 - Names which are Rust keywords get an underscore: `if_()`, `loop_()`.
 - Register access is `read()`, `write(|w| ..)`, `write_value(v)` and `modify(|w| ..)`. The raw value is the public field
   `.0`.
@@ -81,19 +81,29 @@ fn GPIO_EVEN() {
   table 4.1). PG1B: EMU, RMU, CRYOTIMER. GG11: also ETH, SDIO, CAN, QSPI, USB, TRNG.
 - Array indices are checked with `assert!`: an index out of range panics.
 - Enums have `_RESERVED_x` variants for the values which the SVD doesn't define, so a `match` has to handle them.
-- On the EFM32PG1B, `gpio::vals::Extipinsel` has the right values, but its names only fit interrupts 0 to 3. The field
-  selects a pin within a group of 4: for interrupts 4 to 7, `Pin0` means pin 4.
+- The external interrupt pin selection has an enum per group of 4 interrupts (`gpio::vals::Extipinsel4to7`), since the same
+  value selects another pin in each group.
 
 ### Differences between the chips
 
-These come from the hardware or the SVD files, so code for both chips has to handle them:
+These come from the hardware, so code for both chips has to handle them. The first group gives compile errors:
 
-- `TIMERx.CNT` and `TOP` are plain `u32` registers on GG11, but have a register type on PG1B (`regs::Cnt`, `regs::Top`).
 - The CRYPTO interrupt is `CRYPTO` on PG1B, and `CRYPTO0` on GG11.
-- Some enums have more values on GG11, such as `cmu::vals::Hfclklepresc`.
-- The number of instances, channels, GPIO ports and PRS channels.
+- Enums can have other variants: `cmu::vals::Hfclklepresc` has more on GG11, and the pin locations have less (`Loc0` to
+  `Loc7` for the timers, instead of `Loc0` to `Loc31`).
+- The channel masks of the LDMA are `u8` on PG1B (8 channels), and `u32` on GG11 (24 channels).
 
-Most other differences in names are only there because the GG11 transforms are behind (see the table at the top).
+The second group **compiles on both chips, but does something else**:
+
+- The same pin location is another pin.
+- Fields can be at other bit positions, for example in `CMU_HFBUSCLKEN0` and `CMU_HFPERCLKEN0`, so use the setters instead of
+  raw masks.
+- Enum variants can have other values, for example the sources in `prs::vals::ChCtrlSourcesel` and
+  `ldma::vals::ChReqselSourcesel`, so use the names instead of raw numbers.
+- The number of instances, channels, GPIO ports and PRS channels: an index which is too high panics.
+
+GG11 also has 32 bit timers, `WTIMER0` to `WTIMER3`. `wtimer::Wtimer` has the same names as `timer::Timer`, which is 16 bit on
+both chips, but its counter fields are `u32` instead of `u16`.
 
 ## Working on the crate
 
@@ -114,15 +124,19 @@ Most other differences in names are only there because the GG11 transforms are b
 cargo install --git https://github.com/embassy-rs/chiptool --rev bcf538a2e7b8584ae874ee9ab72efb1576fc6152 --locked
 cargo install form
 
-# Generate both chips again, format, and check that they compile
-./update.sh
+# Generate both chips again, format, and check that they compile. It needs the `target` directory, also in a new clone
+mkdir -p target && ./update.sh
 
 # Check without generating
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32pg1b
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32gg11
 
-# Check that the HAL still builds, with both repositories next to each other
-cd ../efm32-hal && cargo check --features efm32-pac/efm32pg1b,defmt,qfn48
+# Check the HAL, with both repositories next to each other. It uses a commit of this crate from GitHub, so without the patch
+# it wouldn't see local changes. The output must have a line with the local path of `efm32-pac`
+cd ../efm32-hal
+P='patch."https://github.com/BogdanOlar/efm32-pac".efm32-pac.path="../efm32-pac"'
+cargo check --config "$P" --features efm32pg1b,defmt,qfn48
+cargo check --config "$P" --features efm32-pac/efm32gg11,defmt    # fails: the HAL doesn't support this chip yet
 ```
 
 There are no tests. Running `./update.sh` without changes to `svd/` must leave `git diff` empty. `rustfmt` warns about
@@ -136,9 +150,13 @@ and some errors (`erasing_op`), about generated code which is correct.
 - Write patterns which don't depend on the number of instances: `timer\d+`, not `timer[01]`. They match the whole path, so
   `timer\d+::Timer\d+` doesn't match `wtimer0::Wtimer0`.
 - The order matters: a transform sees the names which the ones above it produced.
-- `check: NoCheck` merges without comparing. First compare the fields, or the names **and** values of the variants, in the
-  SVD files of both chips. If they only have the values in common, don't merge them.
-- After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`).
+- Merge enums with `check: Names`, which fails if the names or values of the variants are different. If they only have the
+  values in common, don't merge them.
+- Fieldsets and blocks need `check: NoCheck`, because the types inside of them have different names until they are merged too.
+  Compare them in the SVD files first.
+- After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`), and check that
+  `src/<chip>/mod.rs` still has all of the peripherals: `Delete` also removes the ones which use a deleted block, without
+  any error.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.
 - If the interrupts change, update `device-<chip>.x` by hand: `update.sh` throws away the one which chiptool generates.
