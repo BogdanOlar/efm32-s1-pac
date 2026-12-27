@@ -16,11 +16,11 @@ Only the EFM32PG1B part was tested on hardware so far.
 | Feature       | Device family                                         | Core            |
 | ------------- | ----------------------------------------------------- | --------------- |
 | `efm32pg1b`   | [EFM32PG1B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
-| `efm32jg1b`   | EFM32JG1B Jade Gecko                                  | Cortex-M3 |
+| `efm32jg1b`   | [EFM32JG1B Jade Gecko](https://www.silabs.com/mcu/32-bit-microcontrollers/efm32-jade-gecko) | Cortex-M3 |
 | `efm32pg12b`  | [EFM32PG12B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
-| `efm32jg12b`  | EFM32JG12B Jade Gecko                                 | Cortex-M3 |
-| `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko)   | Cortex-M4 |
-| `efm32gg12b`  | [EFM32GG12B Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko) | Cortex-M4 |
+| `efm32jg12b`  | [EFM32JG12B Jade Gecko](https://www.silabs.com/mcu/32-bit-microcontrollers/efm32-jade-gecko) | Cortex-M3 |
+| `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit-microcontrollers/efm32-giant-gecko-gg11) | Cortex-M4 |
+| `efm32gg12b`  | [EFM32GG12B Giant Gecko](https://www.silabs.com/documents/public/data-sheets/efm32gg12-datasheet.pdf) | Cortex-M4 |
 
 The target is `thumbv7em-none-eabihf` for a Cortex-M4, and `thumbv7m-none-eabi` for a Cortex-M3.
 
