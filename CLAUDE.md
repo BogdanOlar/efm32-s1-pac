@@ -24,17 +24,17 @@ The names and shapes are the same on all of them.
 
 ### Setup
 
-Enable exactly one chip feature. `efm32pg1b` is a default feature, so any other chip needs `default-features = false`,
-otherwise the build stops with a `compile_error!`:
+Enable exactly one chip feature. There is no default chip, and without one, or with more than one, the build stops with a
+`compile_error!`:
 
 ```toml
 [dependencies]
-efm32-s1-pac = { version = "0.3", default-features = false, features = ["efm32gg11", "rt"] }
+efm32-s1-pac = { version = "0.3", features = ["efm32gg11"] }
 ```
 
-A library should always use `default-features = false`, and forward its own chip features to the ones of the PAC. For the
-same reason, never build this crate with `--all-features`. The target is `thumbv7em-none-eabihf`, and `thumbv7m-none-eabi` for
-the Cortex-M3 chips.
+A library shouldn't choose the chip, but forward its own chip features to the ones of the PAC. Cargo combines the features of
+everything in a build, so a chip which a library enables can't be turned off again. This is also why there is no default chip,
+and why `--all-features` doesn't work. The target is `thumbv7em-none-eabihf`, and `thumbv7m-none-eabi` for the Cortex-M3 chips.
 
 | Feature | Effect |
 |---|---|
@@ -147,9 +147,10 @@ Some peripherals which PG1B doesn't have share the types of others, so that one 
 | `svd/check.py` | Checks that nothing of the SVD files got lost, and writes `svd/differences.txt`. Part of `update.sh` |
 | `svd/differences.txt` | Generated: what is different between the chips. Useful for code which supports both |
 | `src/<chip>/`, `src/common.rs` | **Generated: never edit by hand**, `update.sh` deletes or overwrites them |
-| `src/lib.rs`, `build.rs` | Hand written: chip selection, and `device.x` for the linker |
+| `src/lib.rs`, `src/no_chip.rs`, `build.rs` | Hand written: chip selection with its errors, and `device.x` for the linker |
 | `device-<chip>.x` | Hand maintained list of default interrupt handlers |
 | `.github/` | The workflow which makes the releases on GitHub, and its script for the text |
+| `.vscode/` | The chip for the Rust extension of VS Code, since there is no default one |
 
 ### Commands
 
@@ -164,7 +165,7 @@ cargo install form
 
 # Check without generating
 for chip in efm32pg1b efm32jg1b efm32pg12b efm32jg12b efm32gg11 efm32gg12b; do
-    cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,$chip
+    cargo check --target thumbv7em-none-eabihf --features defmt,$chip
 done
 
 # Check the HAL, with both repositories next to each other. It uses this crate from crates.io, so without the patch it
@@ -220,12 +221,13 @@ and some errors (`erasing_op`), about generated code which is correct.
 A release is a version on crates.io, and a tag `v<version>` on the same commit. Cargo treats `0.2` and `0.3` as
 incompatible, so a breaking change needs a new minor version. Change the version in `Cargo.toml`, the dependency lines in
 `README.md` and in this file, and the title in `CHANGELOG.md`. A version on crates.io can't be changed or deleted, so check
-`cargo publish --dry-run` first. The files for generating the code aren't part of the package (`exclude` in `Cargo.toml`).
+`cargo publish --dry-run --features efm32pg1b` first: it also compiles the crate, so it needs a chip. The files for generating
+the code aren't part of the package (`exclude` in `Cargo.toml`).
 
 The version change is the last commit before the release. Publish that commit, then push its tag:
 
 ```sh
-cargo publish
+cargo publish --features efm32pg1b
 git tag -a v<version> -m "efm32-s1-pac <version>" -m "See CHANGELOG.md for the changes."
 git push origin main v<version>
 ```
@@ -256,7 +258,7 @@ the HAL needs, 2 interrupt priority bits instead of 3, and one interrupt for eac
 1. Add `svd/<chip>.svd`. The SVD files are in the CMSIS packs of Silicon Labs (`SiliconLabs.GeckoPlatform_EFM32<family>_DFP`,
    listed in <https://www.keil.com/pack/index.pidx>). There is one for each part number: check that the registers are the same
    in all of them, otherwise take the largest part.
-2. Add the chip's name to `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh`
+2. Add the chip's name to `Cargo.toml` (feature), `src/lib.rs` (`cfg`s), `src/no_chip.rs`, `build.rs`, `update.sh`
    (`CHIPS`), `svd/check.py` (`CHIPS`, `COMPARED`, and the lists of exceptions), and the tables in `README.md` and in this
    file.
 3. Run `update.sh`. The first time, it fails without a `device-<chip>.x`: use the `device.x` in `target/generate/<chip>/`.

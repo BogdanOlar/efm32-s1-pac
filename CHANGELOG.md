@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+* **Breaking:** there is no default chip anymore. `efm32pg1b` was a default feature, so code for this chip has to enable it
+  now, with `features = ["efm32pg1b"]`. The other chips don't need `default-features = false` anymore, but nothing changes for
+  code which has it. `rt` is still a default feature.
+
 ## v0.3.1 - 2026-12-27
 
 * Added the EFM32GG12B, with the feature `efm32gg12b`. It has the same names as the other chips, and is checked against the

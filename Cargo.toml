@@ -9,8 +9,8 @@ categories = ["embedded", "hardware-support", "no-std"]
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/BogdanOlar/efm32-s1-pac"
-# Only needed for generating the code, and for the releases on GitHub
-exclude = ["/.github", "/svd/*.svd", "/svd/*.yaml", "/svd/*.py", "/CMSIS-SVD.xsd", "/update.sh"]
+# Only needed for working on the crate, and for the releases on GitHub
+exclude = ["/.github", "/.vscode", "/svd/*.svd", "/svd/*.yaml", "/svd/*.py", "/CMSIS-SVD.xsd", "/update.sh"]
 
 [dependencies]
 cortex-m = "0.7.9"
@@ -23,7 +23,8 @@ default-target = "thumbv7em-none-eabihf"
 targets = []
 
 [features]
-default = ["rt", "efm32pg1b"]
+default = ["rt"]
+# The chips: enable exactly one of them. None is a default feature, because it would also be enabled for the other chips
 efm32pg1b = []
 efm32jg1b = []
 efm32pg12b = []

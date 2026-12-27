@@ -1,0 +1,8 @@
+{
+    // There is no default chip. Change it here to work with another one
+    "rust-analyzer.cargo.features": [
+        "efm32pg1b",
+        "defmt"
+    ],
+    "rust-analyzer.check.allTargets": false
+}

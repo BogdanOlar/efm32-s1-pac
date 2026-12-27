@@ -19,7 +19,8 @@ fn main() {
         } else if env::var_os("CARGO_FEATURE_EFM32GG12B").is_some() {
             include_bytes!("device-efm32gg12b.x").as_slice()
         } else {
-            panic!("No chip feature enabled, see `Cargo.toml`.");
+            // `src/no_chip.rs` has the error for this, and it's easier to read than the output of a build script which failed
+            return;
         };
 
         File::create(out.join("device.x"))

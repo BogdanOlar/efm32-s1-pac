@@ -65,5 +65,5 @@ python3 svd/check.py
 
 cargo fmt
 for chip in $CHIPS; do
-    cargo check --no-default-features --features "rt,$chip"
+    cargo check --features "$chip"
 done

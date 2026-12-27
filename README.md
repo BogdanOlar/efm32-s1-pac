@@ -46,8 +46,7 @@ has a Cortex-M0+ core instead of a Cortex-M3 or M4, and one interrupt for each U
 
 ### Chip features
 
-Enable exactly one chip feature. The default feature set is `rt` and `efm32pg1b`, so use `default-features = false` for any
-other chip. The chips have the same names for the peripherals they share, and
+Enable exactly one chip feature, there is no default. The chips have the same names for the peripherals they share, and
 [svd/differences.txt](svd/differences.txt) lists where they are different.
 
 ## Usage
@@ -55,8 +54,7 @@ other chip. The chips have the same names for the peripherals they share, and
 ```toml
 [dependencies.efm32-s1-pac]
 version = "0.3"
-default-features = false
-features = ["efm32gg11", "rt"]   # pick your chip
+features = ["efm32gg11"]   # pick your chip
 ```
 
 Optional features:
@@ -65,7 +63,7 @@ Optional features:
 - `defmt` — `defmt::Format` impls for all registers and enums
 
 The documentation on docs.rs shows the EFM32PG1B. For another chip, build it with its feature, for example
-`cargo doc --no-default-features --features rt,efm32gg11`.
+`cargo doc --features efm32gg11`.
 
 [CLAUDE.md](CLAUDE.md) has an example, the pitfalls, and more about working on this crate.
 
