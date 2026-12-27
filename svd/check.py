@@ -33,6 +33,9 @@ INTENDED = [
 RENAMED = [
     # Has only one, without a number. The other chips have a CRYPTO0, and some of them also a CRYPTO1
     ("efm32pg1b", r"interrupt|LDMA\.CH\d_REQSEL\.SOURCESEL", {"CRYPTO": "CRYPTO0"}),
+    # PRSH is another group of channels on each chip
+    ("efm32pg1b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRSH": "PRSCH8TO15"}),
+    ("efm32gg11", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRS": "PRSCH8TO15", "PRSH": "PRSCH16TO23"}),
 ]
 
 ACCESS = {"read-only": "Read", "write-only": "Write", "read-write": "ReadWrite"}

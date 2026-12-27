@@ -422,6 +422,20 @@ transforms:
       from: "prs::vals::Ch(\\d+)Ctrl(.+)"
       to: "prs::vals::ChCtrl$2"
       check: Names
+  # The PRS channels as a source, in groups of 8. In the SVD files, PRSH is channels 8 to 15 on the EFM32PG1B, but 16 to 23
+  # on the EFM32GG11, where 8 to 15 are PRS. Use the same name for the same channels on all of the chips
+  - !RenameEnumVariants
+      enum: prs::vals::ChCtrlSourcesel
+      from: Prsl
+      to: Prsch0to7
+  - !RenameEnumVariants
+      enum: prs::vals::ChCtrlSourcesel
+      from: Prs
+      to: Prsch8to15
+  - !RenameEnumVariants
+      enum: prs::vals::ChCtrlSourcesel
+      from: Prsh
+      to: Prsch16to23
   # Group all ChCtrl registers into an array
   - !MakeRegisterArray
     blocks: prs::Prs

@@ -7,6 +7,12 @@
     `Crypto0`
   * EFM32GG11: `CRYPTO` is now `CRYPTO0`. The interrupt and the DMA source already had this name
   * Both: the clock enable in `cmu::regs::Hfbusclken0` is an array, `crypto(n)`
+* **Breaking:** the PRS channels as a source in `prs::vals::ChCtrlSourcesel` are named after their numbers: `Prsch0to7`,
+  `Prsch8to15` and `Prsch16to23`. Before, `Prsh` was channels 8 to 15 on the EFM32PG1B, but 16 to 23 on the EFM32GG11, so
+  the same code selected another channel there. The old names are:
+  * EFM32PG1B: `Prsl` and `Prsh`
+  * EFM32GG11: `Prsl`, `Prs` and `Prsh`
+* **Breaking:** EFM32PG1B: `emu::vals::Rampowerdown` is now `emu::vals::Ram0ctrlRampowerdown`, same as on the EFM32GG11.
 
 ## v0.2.0 - 2026-12-27
 

@@ -160,6 +160,8 @@ and some errors (`erasing_op`), about generated code which is correct.
   (`CRYPTO0`). This is also for its interrupt and its DMA source, and its clock enable is an array.
 - Write patterns which don't depend on the number of instances: `timer\d+`, not `timer[01]`. They match the whole path, so
   `timer\d+::Timer\d+` doesn't match `wtimer0::Wtimer0`.
+- An enum value with the same name must also mean the same on all of the chips. In the SVD files, `PRSH` as a PRS source is
+  channels 8 to 15 on PG1B, but 16 to 23 on GG11, so the PAC has `Prsch8to15` and `Prsch16to23` instead.
 - The order matters: a transform sees the names which the ones above it produced.
 - Merge enums with `check: Names`, which fails if the names or values of the variants are different. If they only have the
   values in common, don't merge them.

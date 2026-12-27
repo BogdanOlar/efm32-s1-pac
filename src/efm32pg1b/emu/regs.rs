@@ -2157,13 +2157,13 @@ impl Ram0ctrl {
     #[doc = "RAM0 Blockset Power-down."]
     #[must_use]
     #[inline(always)]
-    pub const fn rampowerdown(&self) -> super::vals::Rampowerdown {
+    pub const fn rampowerdown(&self) -> super::vals::Ram0ctrlRampowerdown {
         let val = (self.0 >> 0usize) & 0x0f;
-        super::vals::Rampowerdown::from_bits(val as u8)
+        super::vals::Ram0ctrlRampowerdown::from_bits(val as u8)
     }
     #[doc = "RAM0 Blockset Power-down."]
     #[inline(always)]
-    pub const fn set_rampowerdown(&mut self, val: super::vals::Rampowerdown) {
+    pub const fn set_rampowerdown(&mut self, val: super::vals::Ram0ctrlRampowerdown) {
         self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
     }
 }

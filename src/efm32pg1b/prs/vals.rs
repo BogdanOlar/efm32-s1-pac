@@ -1260,9 +1260,9 @@ impl ChCtrlSourcesel {
     #[doc = "No source selected."]
     pub const None: Self = Self(0x0);
     #[doc = "Peripheral Reflex System."]
-    pub const Prsl: Self = Self(0x01);
+    pub const Prsch0to7: Self = Self(0x01);
     #[doc = "Peripheral Reflex System."]
-    pub const Prsh: Self = Self(0x02);
+    pub const Prsch8to15: Self = Self(0x02);
     #[doc = "Analog Comparator 0."]
     pub const Acmp0: Self = Self(0x06);
     #[doc = "Analog Comparator 1."]
@@ -1305,8 +1305,8 @@ impl core::fmt::Debug for ChCtrlSourcesel {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         match self.0 {
             0x0 => f.write_str("None"),
-            0x01 => f.write_str("Prsl"),
-            0x02 => f.write_str("Prsh"),
+            0x01 => f.write_str("Prsch0to7"),
+            0x02 => f.write_str("Prsch8to15"),
             0x06 => f.write_str("Acmp0"),
             0x07 => f.write_str("Acmp1"),
             0x08 => f.write_str("Adc0"),
@@ -1331,8 +1331,8 @@ impl defmt::Format for ChCtrlSourcesel {
     fn format(&self, f: defmt::Formatter) {
         match self.0 {
             0x0 => defmt::write!(f, "None"),
-            0x01 => defmt::write!(f, "Prsl"),
-            0x02 => defmt::write!(f, "Prsh"),
+            0x01 => defmt::write!(f, "Prsch0to7"),
+            0x02 => defmt::write!(f, "Prsch8to15"),
             0x06 => defmt::write!(f, "Acmp0"),
             0x07 => defmt::write!(f, "Acmp1"),
             0x08 => defmt::write!(f, "Adc0"),

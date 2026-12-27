@@ -150,7 +150,7 @@ impl From<Pwrcfg> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Rampowerdown {
+pub enum Ram0ctrlRampowerdown {
     #[doc = "None of the RAM blocks powered down."]
     None = 0x0,
     _RESERVED_1 = 0x01,
@@ -173,9 +173,9 @@ pub enum Rampowerdown {
     #[doc = "Power down RAM blocks 1 and above."]
     Blk1to4 = 0x0f,
 }
-impl Rampowerdown {
+impl Ram0ctrlRampowerdown {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Rampowerdown {
+    pub const fn from_bits(val: u8) -> Ram0ctrlRampowerdown {
         unsafe { core::mem::transmute(val & 0x0f) }
     }
     #[inline(always)]
@@ -183,15 +183,15 @@ impl Rampowerdown {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Rampowerdown {
+impl From<u8> for Ram0ctrlRampowerdown {
     #[inline(always)]
-    fn from(val: u8) -> Rampowerdown {
-        Rampowerdown::from_bits(val)
+    fn from(val: u8) -> Ram0ctrlRampowerdown {
+        Ram0ctrlRampowerdown::from_bits(val)
     }
 }
-impl From<Rampowerdown> for u8 {
+impl From<Ram0ctrlRampowerdown> for u8 {
     #[inline(always)]
-    fn from(val: Rampowerdown) -> u8 {
-        Rampowerdown::to_bits(val)
+    fn from(val: Ram0ctrlRampowerdown) -> u8 {
+        Ram0ctrlRampowerdown::to_bits(val)
     }
 }

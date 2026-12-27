@@ -2300,11 +2300,11 @@ pub enum ChCtrlSourcesel {
     #[doc = "No source selected."]
     None = 0x0,
     #[doc = "Peripheral Reflex System."]
-    Prsl = 0x01,
+    Prsch0to7 = 0x01,
     #[doc = "Peripheral Reflex System."]
-    Prs = 0x02,
+    Prsch8to15 = 0x02,
     #[doc = "Peripheral Reflex System."]
-    Prsh = 0x03,
+    Prsch16to23 = 0x03,
     #[doc = "Analog Comparator 0."]
     Acmp0 = 0x04,
     #[doc = "Analog Comparator 1."]

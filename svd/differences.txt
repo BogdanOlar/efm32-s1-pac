@@ -76,12 +76,12 @@ emu::regs::If.vmonfvddrise(): missing
 emu::regs::Ifs.vmonfvddfall(): missing
 emu::regs::Ifs.vmonfvddrise(): missing
 emu::regs::Pwrcfg: missing
-emu::regs::Ram0ctrl.rampowerdown(): emu::vals::Rampowerdown -> emu::vals::Ram0ctrlRampowerdown
 emu::regs::Status.vmonfvdd(): missing
 emu::regs::Testlock: missing
 emu::vals::Lpcmpbias: missing
 emu::vals::Pwrcfg: missing
-emu::vals::Rampowerdown: missing
+emu::vals::Ram0ctrlRampowerdown: also has Blk1to7, Blk2to7, Blk3to7, Blk4to7, Blk5to7, Blk6to7, Blk7
+emu::vals::Ram0ctrlRampowerdown: missing Blk1to4, Blk2to4, Blk3to4, Blk4
 gpio::regs::Extilevel.em4wu12(): missing
 gpio::vals::Extipsel: also has Porte, Portg, Porth, Porti
 i2c::vals::Sclloc: missing Loc8..Loc31
@@ -126,7 +126,7 @@ prs::vals::Ch6loc: missing Loc3..Loc17
 prs::vals::Ch7loc: missing Loc3..Loc10
 prs::vals::Ch8loc: missing Loc3..Loc10
 prs::vals::Ch9loc: missing Loc3..Loc16
-prs::vals::ChCtrlSourcesel: also has Acmp2..Acmp3, Adc1, Lesense, Lesensed, Lesenseh, Lesensel, Letimer1, Pcnt1..Pcnt2, Prs, Rtc, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Usb, Vdac0, Wtimer0..Wtimer3
+prs::vals::ChCtrlSourcesel: also has Acmp2..Acmp3, Adc1, Lesense, Lesensed, Lesenseh, Lesensel, Letimer1, Pcnt1..Pcnt2, Prsch16to23, Rtc, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Usb, Vdac0, Wtimer0..Wtimer3
 prs::vals::Dmareq0Prssel: also has Prsch12..Prsch23
 prs::vals::Dmareq1Prssel: also has Prsch12..Prsch23
 prs::vals::Sevonprssel: also has Prsch12..Prsch23
@@ -174,4 +174,4 @@ cmu::vals::Startuptimeout: _16kcycles 9 -> 11, _1kcycles 5 -> 7, _256cycles 4 ->
 cmu::vals::Steadytimeout: _16kcycles 9 -> 11, _1kcycles 5 -> 7, _256cycles 4 -> 6, _2kcycles 6 -> 8, _32kcycles 10 -> 12, _4kcycles 7 -> 9, _8kcycles 8 -> 10
 cryotimer::vals::Oscsel: Lfrco 0 -> 1, Lfxo 1 -> 2, Ulfrco 2 -> 3
 ldma::vals::ChReqselSourcesel: I2c0 20 -> 22, Leuart0 16 -> 20, Timer0 24 -> 25, Timer1 25 -> 26
-prs::vals::ChCtrlSourcesel: Acmp0 6 -> 4, Acmp1 7 -> 5, Adc0 8 -> 6, Cmu 61 -> 17, Cryotimer 60 -> 16, Gpioh 49 -> 10, Gpiol 48 -> 9, Letimer0 52 -> 11, Pcnt0 54 -> 13, Prsh 2 -> 3, Rtcc 41 -> 8, Timer0 28 -> 60, Timer1 29 -> 61, Usart0 16 -> 48, Usart1 17 -> 49
+prs::vals::ChCtrlSourcesel: Acmp0 6 -> 4, Acmp1 7 -> 5, Adc0 8 -> 6, Cmu 61 -> 17, Cryotimer 60 -> 16, Gpioh 49 -> 10, Gpiol 48 -> 9, Letimer0 52 -> 11, Pcnt0 54 -> 13, Rtcc 41 -> 8, Timer0 28 -> 60, Timer1 29 -> 61, Usart0 16 -> 48, Usart1 17 -> 49
