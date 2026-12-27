@@ -199,9 +199,10 @@ A change to any of these needs a change in `efm32-s1-hal`:
 
 ### Adding a chip
 
-This crate targets the EFM32 Gecko Series 1: EFM32PG1B, JG1B, PG12B, JG12B, GG11B, GG12B and TG11B. The families of Series 0
-(such as the EFM32GG, without a number) and Series 2 (such as the EFM32PG22) don't fit: they select pins in another way, and
-need other drivers.
+This crate targets the EFM32 Gecko Series 1: EFM32PG1B, JG1B, PG12B, JG12B, GG11B and GG12B. The families of Series 0 (such
+as the EFM32GG, without a number) and Series 2 (such as the EFM32PG22) don't fit: they select pins in another way, and need
+other drivers. The EFM32TG11B is in Series 1, but out of scope too: it has a Cortex-M0+, without the atomic operations which
+the HAL needs, 2 interrupt priority bits instead of 3, and one interrupt for each USART instead of two.
 
 Add `svd/<chip>.svd`, `svd/<chip>.yaml` (start from `efm32pg1b.yaml`) and `device-<chip>.x`, then the chip's name to:
 `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh` (loop and `cargo check`), and

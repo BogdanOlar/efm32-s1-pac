@@ -21,7 +21,7 @@ The EFM32GG11 part wasn't tested on hardware yet.
 ### Series 1
 
 Silicon Labs groups the Gecko microcontrollers into series. The families of one series have mostly the same peripherals, and
-select the pins of their signals in the same way, so one crate and one HAL can support them. This crate targets the EFM32
+select the pins of their signals in the same way, so one crate and one HAL can support them. This crate targets these EFM32
 families of Series 1:
 
 | Family                               | State                         |
@@ -31,10 +31,12 @@ families of Series 1:
 | EFM32JG1B, EFM32JG12B Jade Gecko     | Not yet                       |
 | EFM32PG12B Pearl Gecko               | Not yet                       |
 | EFM32GG12B Giant Gecko               | Not yet                       |
-| EFM32TG11B Tiny Gecko                | Not yet                       |
 
 Watch the names: the same Gecko can be in more than one series. The older Giant Gecko (EFM32GG, without a number) is in
 Series 0, and the EFM32PG22 Pearl Gecko in Series 2. Both series are out of scope, and so are the EFR32 wireless chips.
+
+The EFM32TG11B Tiny Gecko is in Series 1, but out of scope too, because it's too different from the others. For example, it
+has a Cortex-M0+ core instead of a Cortex-M3 or M4, and one interrupt for each USART instead of two.
 
 ### Chip features
 
