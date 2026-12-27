@@ -9,7 +9,6 @@ Rust. The code is generated automatically from vendor-supplied SVD files using [
 
 This crate is under development, and names still change between versions. Its main user is
 [`efm32-s1-hal`](https://github.com/BogdanOlar/efm32-s1-hal), a hardware abstraction layer which supports the EFM32PG1B so far.
-Only the EFM32PG1B part was tested on hardware so far.
 
 ## Supported chips
 
@@ -27,16 +26,8 @@ The target is `thumbv7em-none-eabihf` for a Cortex-M4, and `thumbv7m-none-eabi` 
 ### Series 1
 
 Silicon Labs groups the Gecko microcontrollers into series. The families of one series have mostly the same peripherals, and
-select the pins of their signals in the same way, so one crate and one HAL can support them. This crate targets these EFM32
-families of Series 1:
-
-| Family                               | State                         |
-| ------------------------------------ | ----------------------------- |
-| EFM32PG1B Pearl Gecko                | Supported, tested on hardware |
-| EFM32GG11B Giant Gecko               | Supported, not tested yet     |
-| EFM32JG1B, EFM32JG12B Jade Gecko     | Supported, not tested yet     |
-| EFM32PG12B Pearl Gecko               | Supported, not tested yet     |
-| EFM32GG12B Giant Gecko               | Supported, not tested yet     |
+select the pins of their signals in the same way, so one crate and one HAL can support them. This crate supports the EFM32
+families of Series 1 in the table above.
 
 Watch the names: the same Gecko can be in more than one series. The older Giant Gecko (EFM32GG, without a number) is in
 Series 0, and the EFM32PG22 Pearl Gecko in Series 2. Both series are out of scope, and so are the EFR32 wireless chips.

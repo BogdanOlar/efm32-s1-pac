@@ -9,14 +9,14 @@ This file is for people and agents who use the crate or work on it.
 
 **Status:** under development, and names still change between versions.
 
-| Chip feature | Device | State |
+| Chip feature | Device | Notes |
 |---|---|---|
 | `efm32pg1b` | Pearl Gecko, Cortex-M4F | The reference for how the API should look |
-| `efm32jg1b` | Jade Gecko, Cortex-M3 | The PG1B without the FPU. Not tested on hardware |
-| `efm32pg12b` | Pearl Gecko, Cortex-M4F | Has more peripherals than PG1B. Not tested on hardware |
-| `efm32jg12b` | Jade Gecko, Cortex-M3 | The PG12B without the FPU. Not tested on hardware |
-| `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals. Not tested on hardware |
-| `efm32gg12b` | Giant Gecko, Cortex-M4F | A smaller GG11 without Ethernet, but with a PDM. Not tested on hardware |
+| `efm32jg1b` | Jade Gecko, Cortex-M3 | The PG1B without the FPU |
+| `efm32pg12b` | Pearl Gecko, Cortex-M4F | Has more peripherals than PG1B |
+| `efm32jg12b` | Jade Gecko, Cortex-M3 | The PG12B without the FPU |
+| `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals |
+| `efm32gg12b` | Giant Gecko, Cortex-M4F | A smaller GG11 without Ethernet, but with a PDM |
 
 The names and shapes are the same on all of them.
 
