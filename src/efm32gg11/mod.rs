@@ -175,9 +175,9 @@ pub const USART4: usart::Usart = unsafe { usart::Usart::from_ptr(0x4001_1000usiz
 #[doc = "USART5"]
 pub const USART5: usart::Usart = unsafe { usart::Usart::from_ptr(0x4001_1400usize as _) };
 #[doc = "UART0"]
-pub const UART0: uart::Uart = unsafe { uart::Uart::from_ptr(0x4001_4000usize as _) };
+pub const UART0: usart::Usart = unsafe { usart::Usart::from_ptr(0x4001_4000usize as _) };
 #[doc = "UART1"]
-pub const UART1: uart::Uart = unsafe { uart::Uart::from_ptr(0x4001_4400usize as _) };
+pub const UART1: usart::Usart = unsafe { usart::Usart::from_ptr(0x4001_4400usize as _) };
 #[doc = "TIMER0"]
 pub const TIMER0: timer::Timer = unsafe { timer::Timer::from_ptr(0x4001_8000usize as _) };
 #[doc = "TIMER1"]
@@ -320,7 +320,6 @@ pub mod sdio;
 pub mod smu;
 pub mod timer;
 pub mod trng;
-pub mod uart;
 pub mod usart;
 pub mod usb;
 pub mod vdac;

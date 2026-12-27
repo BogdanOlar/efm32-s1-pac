@@ -63,7 +63,8 @@ fn GPIO_EVEN() {
 
 - Each peripheral has a constant (`pac::TIMER0`), a block type with a method for each register (`pac::timer::Timer`), and
   the modules `regs` (register values, with a getter and a setter for each field) and `vals` (field enums).
-- Instances of the same peripheral share one block type: `TIMER0` and `TIMER1` are both `pac::timer::Timer`.
+- Instances of the same peripheral share one block type: `TIMER0` and `TIMER1` are both `pac::timer::Timer`. The block has
+  what the largest instance has: only `TIMER1` and `WTIMER1` have a fourth channel, `cc(3)`, but the others don't panic.
 - Repeated registers and fields are arrays, where the transforms make them so: `GPIO.port(n)`, `TIMER0.cc(n)`,
   `LDMA.ch(n)`, `set_mode(n, ..)`.
 - Names which are Rust keywords get an underscore: `if_()`, `loop_()`.
@@ -103,8 +104,13 @@ The second group **compiles on both chips, but does something else**:
   `ldma::vals::ChReqselSourcesel`, so use the names instead of raw numbers.
 - The number of instances, channels, GPIO ports and PRS channels: an index which is too high panics.
 
-GG11 also has 32 bit timers, `WTIMER0` to `WTIMER3`. `wtimer::Wtimer` has the same names as `timer::Timer`, which is 16 bit on
-both chips, but its counter fields are `u32` instead of `u16`.
+GG11 also has peripherals which share the types of others, so that one driver can support both:
+
+- The timers `WTIMER0` to `WTIMER3` are 32 bits wide, and the `TIMER`s 16 bits, on both chips. `wtimer::Wtimer` has the same
+  names as `timer::Timer`, and uses its types. Only the registers with counter values have their own types in `wtimer::regs`,
+  with `u32` fields instead of `u16`: `Cnt`, `Top`, `Topb`, `CcCcv`, `CcCcvp` and `CcCcvb`.
+- `UART0` and `UART1` are `pac::usart::Usart`, but they are only asynchronous: the fields for SPI, the chip select, the bit
+  order, SmartCard and IrDA always stay 0 (reference manual, table 20.1).
 
 ## Working on the crate
 

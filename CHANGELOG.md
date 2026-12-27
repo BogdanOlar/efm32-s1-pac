@@ -15,6 +15,8 @@
   `Extipinsel4to7`, `Extipinsel8to11`, `Extipinsel12to15`), instead of one per interrupt.
 * **Breaking:** the EFM32GG11 has the same names as the EFM32PG1B for the peripherals which both of them have. The TIMERs
   have 16 bit counter fields, and IDAC, VDAC, QSPI and TRNG are now `IDAC0`, `VDAC0`, `QSPI0` and `TRNG0`.
+* **Breaking:** the UARTs of the EFM32GG11 have the types of the USARTs, `usart::Usart`, and the `uart` module is gone. The
+  WTIMERs use the types of the TIMERs, except for the registers with counter values, which are 32 bits wide.
 * `update.sh` checks that the transforms don't lose anything of the SVD files, and writes the differences between the chips
   to `svd/differences.txt`.
 

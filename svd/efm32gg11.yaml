@@ -497,7 +497,7 @@ transforms:
       to: ret
 
   # ===========================================================================
-  # TIMER
+  # TIMER and WTIMER
   # ===========================================================================
 
   # TIMER0 + ... + TIMERn -> timer::Timer
@@ -510,6 +510,31 @@ transforms:
       to: "timer::$1"
   - !Delete
       from: "timer[0-9].*"
+  # WTIMER0 + ... + WTIMERn -> wtimer::Wtimer
+  - !MergeBlocks
+      from: wtimer\d+::Wtimer\d+
+      to: "wtimer::Wtimer"
+      check: NoCheck
+  - !Rename
+      from: "wtimer0::(.+)"
+      to: "wtimer::$1"
+  - !Delete
+      from: "wtimer[0-9].*"
+  # The WTIMERs are the same as the TIMERs, but 32 bits wide instead of 16: they share all of the types, except for the ones
+  # with counter values (see below), so that one driver can support both.  The enums have to be first: the types of the
+  # fields must be the same for the fieldsets to pass the check
+  - !MergeEnums
+      from: "w?timer::vals::(.+)"
+      to: "timer::vals::$1"
+      main: "timer::vals::.+"
+      check: Names
+  - !MergeFieldsets
+      from:
+        include: "w?timer::regs::(.+)"
+        exclude: "w?timer::regs::(Cnt|Topb?|Cc\\d+Ccv[pb]?)"
+      to: "timer::regs::$1"
+      main: "timer::regs::.+"
+      check: Names
   # TIMER CC: the CC1/CC2/CC3 fieldsets are identical copies of CC0 (same
   # fields and bit positions; only the per-instance enum names differ).  Merge
   # them into CC so all CC channels share one set of fieldset types.  This
@@ -519,6 +544,11 @@ transforms:
       to: "timer::regs::Cc$2"
       main: "timer::regs::Cc.*"
       check: NoCheck
+  - !MergeFieldsets
+      from: "wtimer::regs::Cc(\\d+)(.+)"
+      to: "wtimer::regs::Cc$2"
+      main: "wtimer::regs::Cc.*"
+      check: NoCheck
   # collapse the 4 flat CC0_*..CC3_* channel registers into a cluster.
   - !MakeBlock
       blocks: "timer::Timer"
@@ -526,9 +556,15 @@ transforms:
       to_outer: "cc$1"
       to_inner: "$2"
       to_block: "timer::Channel"
+  - !MakeBlock
+      blocks: "wtimer::Wtimer"
+      from: "cc(\\d+)_(.+)"
+      to_outer: "cc$1"
+      to_inner: "$2"
+      to_block: "wtimer::Channel"
   # Create a single cc register array with 4 elements
   - !MakeRegisterArray
-      blocks: timer::Timer
+      blocks: (timer::Timer|wtimer::Wtimer)
       from: cc\d+
       to: cc
   # cc0, cc1, cc2, cc3 -> cc array
@@ -658,34 +694,21 @@ transforms:
       from: "trng[0-9].*"
 
   # ===========================================================================
-  # UART
+  # USART and UART
   # ===========================================================================
 
-  # UART0 + ... + UARTn -> uart::Uart
+  # USART0 + ... + USARTn + UART0 + ... + UARTn -> usart::Usart
+  # The UARTs have the same register map as the USARTs (reference manual, 20.4), so that one driver can support both
   - !MergeBlocks
-      from: uart\d+::Uart\d+
-      to: uart::Uart
-      check: NoCheck
-  - !Rename
-      from: "uart0::(.+)"
-      to: "uart::$1"
-  - !Delete
-      from: "uart[0-9].*"
-
-  # ===========================================================================
-  # USART
-  # ===========================================================================
-
-  # USART0 + ... + USARTn -> usart::Usart
-  - !MergeBlocks
-      from: usart\d+::Usart\d+
+      from: us?art\d+::Us?art\d+
       to: "usart::Usart"
+      main: usart0::Usart0
       check: NoCheck
   - !Rename
       from: "usart0::(.+)"
       to: "usart::$1"
   - !Delete
-      from: "usart[0-9].*"
+      from: "us?art[0-9].*"
 
   # ===========================================================================
   # USB
@@ -744,85 +767,4 @@ transforms:
       from: "wdog0::(.+)"
       to: "wdog::$1"
   - !Delete
-      from: "wdog[0-9].*"  # ===========================================================================
-  # WTIMER
-  # ===========================================================================
-
-  # The same as TIMER, but 32 bits wide: keep the names and shapes of the two the same
-
-  # WTIMER0 + ... + WTIMERn -> wtimer::Wtimer
-  - !MergeBlocks
-      from: wtimer\d+::Wtimer\d+
-      to: "wtimer::Wtimer"
-      check: NoCheck
-  - !Rename
-      from: "wtimer0::(.+)"
-      to: "wtimer::$1"
-  - !Delete
-      from: "wtimer[0-9].*"
-  # merge the CC0/CC1/CC2/CC3 fieldsets into CC (identical layout)
-  - !MergeFieldsets
-      from: "wtimer::regs::Cc(\\d+)(.+)"
-      to: "wtimer::regs::Cc$2"
-      main: "wtimer::regs::Cc.*"
-      check: NoCheck
-  # collapse the 4 flat CC0_*..CC3_* channel registers into a cluster.
-  - !MakeBlock
-      blocks: "wtimer::Wtimer"
-      from: "cc(\\d+)_(.+)"
-      to_outer: "cc$1"
-      to_inner: "$2"
-      to_block: "wtimer::Channel"
-  # Create a single cc register array with 4 elements
-  - !MakeRegisterArray
-      blocks: wtimer::Wtimer
-      from: cc\d+
-      to: cc
-  # cc0, cc1, cc2, cc3 -> cc array
-  # icbof0, icbof1, icbof2, icbof3 -> icbof array
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::(If|Ifc|Ifs|Ien)
-    from: cc\d+
-    to: cc
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::(If|Ifc|Ifs|Ien)
-    from: icbof\d+
-    to: icbof
-  # cc0loc, cc1loc, cc2loc, cc3loc -> cc_loc array
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::Routeloc0
-    from: cc\d+loc
-    to: cc_loc
-  # cdti0loc, cdti1loc, cdti2loc -> cdti_loc array
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::Routeloc2
-    from: cdti\d+loc
-    to: cdti_loc
-  # cc0pen, cc1pen, cc2pen, cc3pen -> cc_pen array
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::Routepen
-    from: cc\d+pen
-    to: cc_pen
-  # cdti0pen, cdti1pen, cdti2pen -> cdti_pen array
-  - !MakeFieldArray
-    fieldsets: wtimer::regs::Routepen
-    from: cdti\d+pen
-    to: cdti_pen
-  # merge wtimer channel enums
-  - !MergeEnums
-      from: "wtimer::vals::Cc(\\d+)(.+)"
-      to: "wtimer::vals::Cc$2"
-      check: Names
-  # Fix names
-  - !Rename
-      from: "wtimer::vals::Ccloc"
-      to: "wtimer::vals::CcLoc"
-  - !Rename
-      from: "wtimer::vals::CcCtrlIcedge"
-      to: "wtimer::vals::CcCtrlIcEdge"
-  - !Rename
-      from: "wtimer::vals::CcCtrlIcevctrl"
-      to: "wtimer::vals::CcCtrlIcEvCtrl"
-  - !Rename
-      from: "wtimer::vals::CcCtrlPrssel"
-      to: "wtimer::vals::CcCtrlPrsSel"
+      from: "wdog[0-9].*"
