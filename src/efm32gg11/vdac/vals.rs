@@ -1,6 +1,89 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Ch0ctrlPrssel {
+    #[doc = "PRS ch 0 triggers a conversion."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers a conversion."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers a conversion."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers a conversion."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers a conversion."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers a conversion."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers a conversion."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers a conversion."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers a conversion."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers a conversion."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers a conversion."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers a conversion."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers a conversion."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers a conversion."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers a conversion."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers a conversion."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers a conversion."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers a conversion."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers a conversion."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers a conversion."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers a conversion."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers a conversion."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers a conversion."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers a conversion."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Ch0ctrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Ch0ctrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Ch0ctrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Ch0ctrlPrssel {
+        Ch0ctrlPrssel::from_bits(val)
+    }
+}
+impl From<Ch0ctrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Ch0ctrlPrssel) -> u8 {
+        Ch0ctrlPrssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Ch0ctrlTrigmode {
     #[doc = "Channel 0 is triggered by CH0DATA or COMBDATA write."]
     Sw = 0x0,
@@ -37,6 +120,89 @@ impl From<Ch0ctrlTrigmode> for u8 {
     #[inline(always)]
     fn from(val: Ch0ctrlTrigmode) -> u8 {
         Ch0ctrlTrigmode::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Ch1ctrlPrssel {
+    #[doc = "PRS ch 0 triggers a conversion."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers a conversion."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers a conversion."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers a conversion."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers a conversion."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers a conversion."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers a conversion."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers a conversion."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers a conversion."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers a conversion."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers a conversion."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers a conversion."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers a conversion."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers a conversion."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers a conversion."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers a conversion."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers a conversion."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers a conversion."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers a conversion."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers a conversion."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers a conversion."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers a conversion."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers a conversion."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers a conversion."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Ch1ctrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Ch1ctrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Ch1ctrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Ch1ctrlPrssel {
+        Ch1ctrlPrssel::from_bits(val)
+    }
+}
+impl From<Ch1ctrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Ch1ctrlPrssel) -> u8 {
+        Ch1ctrlPrssel::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -113,6 +279,89 @@ impl From<Opa0CtrlDrivestrength> for u8 {
     #[inline(always)]
     fn from(val: Opa0CtrlDrivestrength) -> u8 {
         Opa0CtrlDrivestrength::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Opa0CtrlPrssel {
+    #[doc = "PRS ch 0 triggers OPA."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers OPA."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers OPA."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers OPA."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers OPA."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers OPA."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers OPA."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers OPA."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers OPA."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers OPA."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers OPA."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers OPA."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers OPA."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers OPA."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers OPA."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers OPA."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers OPA."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers OPA."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers OPA."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers OPA."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers OPA."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers OPA."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers OPA."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers OPA."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Opa0CtrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Opa0CtrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Opa0CtrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Opa0CtrlPrssel {
+        Opa0CtrlPrssel::from_bits(val)
+    }
+}
+impl From<Opa0CtrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Opa0CtrlPrssel) -> u8 {
+        Opa0CtrlPrssel::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -302,6 +551,89 @@ impl From<Opa1CtrlDrivestrength> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Opa1CtrlPrssel {
+    #[doc = "PRS ch 0 triggers OPA."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers OPA."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers OPA."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers OPA."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers OPA."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers OPA."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers OPA."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers OPA."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers OPA."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers OPA."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers OPA."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers OPA."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers OPA."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers OPA."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers OPA."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers OPA."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers OPA."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers OPA."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers OPA."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers OPA."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers OPA."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers OPA."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers OPA."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers OPA."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Opa1CtrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Opa1CtrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Opa1CtrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Opa1CtrlPrssel {
+        Opa1CtrlPrssel::from_bits(val)
+    }
+}
+impl From<Opa1CtrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Opa1CtrlPrssel) -> u8 {
+        Opa1CtrlPrssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Opa1MuxResinmux {
     #[doc = "Set for Unity Gain."]
     Disable = 0x0,
@@ -486,6 +818,89 @@ impl From<Opa2CtrlDrivestrength> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Opa2CtrlPrssel {
+    #[doc = "PRS ch 0 triggers OPA."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers OPA."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers OPA."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers OPA."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers OPA."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers OPA."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers OPA."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers OPA."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers OPA."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers OPA."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers OPA."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers OPA."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers OPA."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers OPA."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers OPA."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers OPA."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers OPA."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers OPA."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers OPA."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers OPA."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers OPA."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers OPA."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers OPA."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers OPA."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Opa2CtrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Opa2CtrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Opa2CtrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Opa2CtrlPrssel {
+        Opa2CtrlPrssel::from_bits(val)
+    }
+}
+impl From<Opa2CtrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Opa2CtrlPrssel) -> u8 {
+        Opa2CtrlPrssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Opa2MuxResinmux {
     #[doc = "Set for Unity Gain."]
     Disable = 0x0,
@@ -665,6 +1080,89 @@ impl From<Opa3CtrlDrivestrength> for u8 {
     #[inline(always)]
     fn from(val: Opa3CtrlDrivestrength) -> u8 {
         Opa3CtrlDrivestrength::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Opa3CtrlPrssel {
+    #[doc = "PRS ch 0 triggers OPA."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers OPA."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers OPA."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers OPA."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers OPA."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers OPA."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers OPA."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers OPA."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers OPA."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers OPA."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers OPA."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers OPA."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers OPA."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers OPA."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers OPA."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers OPA."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers OPA."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers OPA."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers OPA."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers OPA."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers OPA."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers OPA."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers OPA."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers OPA."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Opa3CtrlPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Opa3CtrlPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Opa3CtrlPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> Opa3CtrlPrssel {
+        Opa3CtrlPrssel::from_bits(val)
+    }
+}
+impl From<Opa3CtrlPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: Opa3CtrlPrssel) -> u8 {
+        Opa3CtrlPrssel::to_bits(val)
     }
 }
 #[repr(u8)]

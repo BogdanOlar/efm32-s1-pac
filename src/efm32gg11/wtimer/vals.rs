@@ -1,7 +1,7 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlCmoa {
+pub enum CcCtrlCmoa {
     #[doc = "No action on compare match."]
     None = 0x0,
     #[doc = "Toggle output on compare match."]
@@ -11,9 +11,9 @@ pub enum Cc0CtrlCmoa {
     #[doc = "Set output on compare match."]
     Set = 0x03,
 }
-impl Cc0CtrlCmoa {
+impl CcCtrlCmoa {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlCmoa {
+    pub const fn from_bits(val: u8) -> CcCtrlCmoa {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -21,22 +21,22 @@ impl Cc0CtrlCmoa {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlCmoa {
+impl From<u8> for CcCtrlCmoa {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlCmoa {
-        Cc0CtrlCmoa::from_bits(val)
+    fn from(val: u8) -> CcCtrlCmoa {
+        CcCtrlCmoa::from_bits(val)
     }
 }
-impl From<Cc0CtrlCmoa> for u8 {
+impl From<CcCtrlCmoa> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlCmoa) -> u8 {
-        Cc0CtrlCmoa::to_bits(val)
+    fn from(val: CcCtrlCmoa) -> u8 {
+        CcCtrlCmoa::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlCofoa {
+pub enum CcCtrlCofoa {
     #[doc = "No action on counter overflow."]
     None = 0x0,
     #[doc = "Toggle output on counter overflow."]
@@ -46,9 +46,9 @@ pub enum Cc0CtrlCofoa {
     #[doc = "Set output on counter overflow."]
     Set = 0x03,
 }
-impl Cc0CtrlCofoa {
+impl CcCtrlCofoa {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlCofoa {
+    pub const fn from_bits(val: u8) -> CcCtrlCofoa {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -56,22 +56,22 @@ impl Cc0CtrlCofoa {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlCofoa {
+impl From<u8> for CcCtrlCofoa {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlCofoa {
-        Cc0CtrlCofoa::from_bits(val)
+    fn from(val: u8) -> CcCtrlCofoa {
+        CcCtrlCofoa::from_bits(val)
     }
 }
-impl From<Cc0CtrlCofoa> for u8 {
+impl From<CcCtrlCofoa> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlCofoa) -> u8 {
-        Cc0CtrlCofoa::to_bits(val)
+    fn from(val: CcCtrlCofoa) -> u8 {
+        CcCtrlCofoa::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlCufoa {
+pub enum CcCtrlCufoa {
     #[doc = "No action on counter underflow."]
     None = 0x0,
     #[doc = "Toggle output on counter underflow."]
@@ -81,9 +81,9 @@ pub enum Cc0CtrlCufoa {
     #[doc = "Set output on counter underflow."]
     Set = 0x03,
 }
-impl Cc0CtrlCufoa {
+impl CcCtrlCufoa {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlCufoa {
+    pub const fn from_bits(val: u8) -> CcCtrlCufoa {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -91,22 +91,22 @@ impl Cc0CtrlCufoa {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlCufoa {
+impl From<u8> for CcCtrlCufoa {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlCufoa {
-        Cc0CtrlCufoa::from_bits(val)
+    fn from(val: u8) -> CcCtrlCufoa {
+        CcCtrlCufoa::from_bits(val)
     }
 }
-impl From<Cc0CtrlCufoa> for u8 {
+impl From<CcCtrlCufoa> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlCufoa) -> u8 {
-        Cc0CtrlCufoa::to_bits(val)
+    fn from(val: CcCtrlCufoa) -> u8 {
+        CcCtrlCufoa::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlIcedge {
+pub enum CcCtrlIcEdge {
     #[doc = "Rising edges detected."]
     Rising = 0x0,
     #[doc = "Falling edges detected."]
@@ -116,9 +116,9 @@ pub enum Cc0CtrlIcedge {
     #[doc = "No edge detection, signal is left as it is."]
     None = 0x03,
 }
-impl Cc0CtrlIcedge {
+impl CcCtrlIcEdge {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlIcedge {
+    pub const fn from_bits(val: u8) -> CcCtrlIcEdge {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -126,22 +126,22 @@ impl Cc0CtrlIcedge {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlIcedge {
+impl From<u8> for CcCtrlIcEdge {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlIcedge {
-        Cc0CtrlIcedge::from_bits(val)
+    fn from(val: u8) -> CcCtrlIcEdge {
+        CcCtrlIcEdge::from_bits(val)
     }
 }
-impl From<Cc0CtrlIcedge> for u8 {
+impl From<CcCtrlIcEdge> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlIcedge) -> u8 {
-        Cc0CtrlIcedge::to_bits(val)
+    fn from(val: CcCtrlIcEdge) -> u8 {
+        CcCtrlIcEdge::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlIcevctrl {
+pub enum CcCtrlIcEvCtrl {
     #[doc = "PRS output pulse and interrupt flag set on every capture."]
     Everyedge = 0x0,
     #[doc = "PRS output pulse and interrupt flag set on every second capture."]
@@ -151,9 +151,9 @@ pub enum Cc0CtrlIcevctrl {
     #[doc = "PRS output pulse and interrupt flag set on falling edge only (if ICEDGE = BOTH)."]
     Falling = 0x03,
 }
-impl Cc0CtrlIcevctrl {
+impl CcCtrlIcEvCtrl {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlIcevctrl {
+    pub const fn from_bits(val: u8) -> CcCtrlIcEvCtrl {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -161,22 +161,22 @@ impl Cc0CtrlIcevctrl {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlIcevctrl {
+impl From<u8> for CcCtrlIcEvCtrl {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlIcevctrl {
-        Cc0CtrlIcevctrl::from_bits(val)
+    fn from(val: u8) -> CcCtrlIcEvCtrl {
+        CcCtrlIcEvCtrl::from_bits(val)
     }
 }
-impl From<Cc0CtrlIcevctrl> for u8 {
+impl From<CcCtrlIcEvCtrl> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlIcevctrl) -> u8 {
-        Cc0CtrlIcevctrl::to_bits(val)
+    fn from(val: CcCtrlIcEvCtrl) -> u8 {
+        CcCtrlIcEvCtrl::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0CtrlMode {
+pub enum CcCtrlMode {
     #[doc = "Compare/Capture channel turned off."]
     Off = 0x0,
     #[doc = "Input capture."]
@@ -186,9 +186,9 @@ pub enum Cc0CtrlMode {
     #[doc = "Pulse-Width Modulation."]
     Pwm = 0x03,
 }
-impl Cc0CtrlMode {
+impl CcCtrlMode {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0CtrlMode {
+    pub const fn from_bits(val: u8) -> CcCtrlMode {
         unsafe { core::mem::transmute(val & 0x03) }
     }
     #[inline(always)]
@@ -196,22 +196,105 @@ impl Cc0CtrlMode {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0CtrlMode {
+impl From<u8> for CcCtrlMode {
     #[inline(always)]
-    fn from(val: u8) -> Cc0CtrlMode {
-        Cc0CtrlMode::from_bits(val)
+    fn from(val: u8) -> CcCtrlMode {
+        CcCtrlMode::from_bits(val)
     }
 }
-impl From<Cc0CtrlMode> for u8 {
+impl From<CcCtrlMode> for u8 {
     #[inline(always)]
-    fn from(val: Cc0CtrlMode) -> u8 {
-        Cc0CtrlMode::to_bits(val)
+    fn from(val: CcCtrlMode) -> u8 {
+        CcCtrlMode::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc0loc {
+pub enum CcCtrlPrsSel {
+    #[doc = "PRS Channel 0 selected as input."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected as input."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected as input."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected as input."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected as input."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected as input."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected as input."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected as input."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected as input."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected as input."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected as input."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected as input."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected as input."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected as input."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected as input."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected as input."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected as input."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected as input."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected as input."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected as input."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected as input."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected as input."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected as input."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected as input."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl CcCtrlPrsSel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> CcCtrlPrsSel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for CcCtrlPrsSel {
+    #[inline(always)]
+    fn from(val: u8) -> CcCtrlPrsSel {
+        CcCtrlPrsSel::from_bits(val)
+    }
+}
+impl From<CcCtrlPrsSel> for u8 {
+    #[inline(always)]
+    fn from(val: CcCtrlPrsSel) -> u8 {
+        CcCtrlPrsSel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum CcLoc {
     #[doc = "Location 0."]
     Loc0 = 0x0,
     #[doc = "Location 1."]
@@ -285,9 +368,9 @@ pub enum Cc0loc {
     _RESERVED_3e = 0x3e,
     _RESERVED_3f = 0x3f,
 }
-impl Cc0loc {
+impl CcLoc {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc0loc {
+    pub const fn from_bits(val: u8) -> CcLoc {
         unsafe { core::mem::transmute(val & 0x3f) }
     }
     #[inline(always)]
@@ -295,943 +378,16 @@ impl Cc0loc {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Cc0loc {
+impl From<u8> for CcLoc {
     #[inline(always)]
-    fn from(val: u8) -> Cc0loc {
-        Cc0loc::from_bits(val)
+    fn from(val: u8) -> CcLoc {
+        CcLoc::from_bits(val)
     }
 }
-impl From<Cc0loc> for u8 {
+impl From<CcLoc> for u8 {
     #[inline(always)]
-    fn from(val: Cc0loc) -> u8 {
-        Cc0loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlCmoa {
-    #[doc = "No action on compare match."]
-    None = 0x0,
-    #[doc = "Toggle output on compare match."]
-    Toggle = 0x01,
-    #[doc = "Clear output on compare match."]
-    Clear = 0x02,
-    #[doc = "Set output on compare match."]
-    Set = 0x03,
-}
-impl Cc1CtrlCmoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlCmoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlCmoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlCmoa {
-        Cc1CtrlCmoa::from_bits(val)
-    }
-}
-impl From<Cc1CtrlCmoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlCmoa) -> u8 {
-        Cc1CtrlCmoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlCofoa {
-    #[doc = "No action on counter overflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter overflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter overflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter overflow."]
-    Set = 0x03,
-}
-impl Cc1CtrlCofoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlCofoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlCofoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlCofoa {
-        Cc1CtrlCofoa::from_bits(val)
-    }
-}
-impl From<Cc1CtrlCofoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlCofoa) -> u8 {
-        Cc1CtrlCofoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlCufoa {
-    #[doc = "No action on counter underflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter underflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter underflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter underflow."]
-    Set = 0x03,
-}
-impl Cc1CtrlCufoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlCufoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlCufoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlCufoa {
-        Cc1CtrlCufoa::from_bits(val)
-    }
-}
-impl From<Cc1CtrlCufoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlCufoa) -> u8 {
-        Cc1CtrlCufoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlIcedge {
-    #[doc = "Rising edges detected."]
-    Rising = 0x0,
-    #[doc = "Falling edges detected."]
-    Falling = 0x01,
-    #[doc = "Both edges detected."]
-    Both = 0x02,
-    #[doc = "No edge detection, signal is left as it is."]
-    None = 0x03,
-}
-impl Cc1CtrlIcedge {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlIcedge {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlIcedge {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlIcedge {
-        Cc1CtrlIcedge::from_bits(val)
-    }
-}
-impl From<Cc1CtrlIcedge> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlIcedge) -> u8 {
-        Cc1CtrlIcedge::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlIcevctrl {
-    #[doc = "PRS output pulse and interrupt flag set on every capture."]
-    Everyedge = 0x0,
-    #[doc = "PRS output pulse and interrupt flag set on every second capture."]
-    Everysecondedge = 0x01,
-    #[doc = "PRS output pulse and interrupt flag set on rising edge only (if ICEDGE = BOTH)."]
-    Rising = 0x02,
-    #[doc = "PRS output pulse and interrupt flag set on falling edge only (if ICEDGE = BOTH)."]
-    Falling = 0x03,
-}
-impl Cc1CtrlIcevctrl {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlIcevctrl {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlIcevctrl {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlIcevctrl {
-        Cc1CtrlIcevctrl::from_bits(val)
-    }
-}
-impl From<Cc1CtrlIcevctrl> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlIcevctrl) -> u8 {
-        Cc1CtrlIcevctrl::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1CtrlMode {
-    #[doc = "Compare/Capture channel turned off."]
-    Off = 0x0,
-    #[doc = "Input capture."]
-    Inputcapture = 0x01,
-    #[doc = "Output compare."]
-    Outputcompare = 0x02,
-    #[doc = "Pulse-Width Modulation."]
-    Pwm = 0x03,
-}
-impl Cc1CtrlMode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1CtrlMode {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1CtrlMode {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1CtrlMode {
-        Cc1CtrlMode::from_bits(val)
-    }
-}
-impl From<Cc1CtrlMode> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1CtrlMode) -> u8 {
-        Cc1CtrlMode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc1loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Cc1loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc1loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc1loc {
-    #[inline(always)]
-    fn from(val: u8) -> Cc1loc {
-        Cc1loc::from_bits(val)
-    }
-}
-impl From<Cc1loc> for u8 {
-    #[inline(always)]
-    fn from(val: Cc1loc) -> u8 {
-        Cc1loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlCmoa {
-    #[doc = "No action on compare match."]
-    None = 0x0,
-    #[doc = "Toggle output on compare match."]
-    Toggle = 0x01,
-    #[doc = "Clear output on compare match."]
-    Clear = 0x02,
-    #[doc = "Set output on compare match."]
-    Set = 0x03,
-}
-impl Cc2CtrlCmoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlCmoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlCmoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlCmoa {
-        Cc2CtrlCmoa::from_bits(val)
-    }
-}
-impl From<Cc2CtrlCmoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlCmoa) -> u8 {
-        Cc2CtrlCmoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlCofoa {
-    #[doc = "No action on counter overflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter overflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter overflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter overflow."]
-    Set = 0x03,
-}
-impl Cc2CtrlCofoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlCofoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlCofoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlCofoa {
-        Cc2CtrlCofoa::from_bits(val)
-    }
-}
-impl From<Cc2CtrlCofoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlCofoa) -> u8 {
-        Cc2CtrlCofoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlCufoa {
-    #[doc = "No action on counter underflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter underflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter underflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter underflow."]
-    Set = 0x03,
-}
-impl Cc2CtrlCufoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlCufoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlCufoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlCufoa {
-        Cc2CtrlCufoa::from_bits(val)
-    }
-}
-impl From<Cc2CtrlCufoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlCufoa) -> u8 {
-        Cc2CtrlCufoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlIcedge {
-    #[doc = "Rising edges detected."]
-    Rising = 0x0,
-    #[doc = "Falling edges detected."]
-    Falling = 0x01,
-    #[doc = "Both edges detected."]
-    Both = 0x02,
-    #[doc = "No edge detection, signal is left as it is."]
-    None = 0x03,
-}
-impl Cc2CtrlIcedge {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlIcedge {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlIcedge {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlIcedge {
-        Cc2CtrlIcedge::from_bits(val)
-    }
-}
-impl From<Cc2CtrlIcedge> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlIcedge) -> u8 {
-        Cc2CtrlIcedge::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlIcevctrl {
-    #[doc = "PRS output pulse and interrupt flag set on every capture."]
-    Everyedge = 0x0,
-    #[doc = "PRS output pulse and interrupt flag set on every second capture."]
-    Everysecondedge = 0x01,
-    #[doc = "PRS output pulse and interrupt flag set on rising edge only (if ICEDGE = BOTH)."]
-    Rising = 0x02,
-    #[doc = "PRS output pulse and interrupt flag set on falling edge only (if ICEDGE = BOTH)."]
-    Falling = 0x03,
-}
-impl Cc2CtrlIcevctrl {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlIcevctrl {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlIcevctrl {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlIcevctrl {
-        Cc2CtrlIcevctrl::from_bits(val)
-    }
-}
-impl From<Cc2CtrlIcevctrl> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlIcevctrl) -> u8 {
-        Cc2CtrlIcevctrl::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2CtrlMode {
-    #[doc = "Compare/Capture channel turned off."]
-    Off = 0x0,
-    #[doc = "Input capture."]
-    Inputcapture = 0x01,
-    #[doc = "Output compare."]
-    Outputcompare = 0x02,
-    #[doc = "Pulse-Width Modulation."]
-    Pwm = 0x03,
-}
-impl Cc2CtrlMode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2CtrlMode {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2CtrlMode {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2CtrlMode {
-        Cc2CtrlMode::from_bits(val)
-    }
-}
-impl From<Cc2CtrlMode> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2CtrlMode) -> u8 {
-        Cc2CtrlMode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc2loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Cc2loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc2loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc2loc {
-    #[inline(always)]
-    fn from(val: u8) -> Cc2loc {
-        Cc2loc::from_bits(val)
-    }
-}
-impl From<Cc2loc> for u8 {
-    #[inline(always)]
-    fn from(val: Cc2loc) -> u8 {
-        Cc2loc::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlCmoa {
-    #[doc = "No action on compare match."]
-    None = 0x0,
-    #[doc = "Toggle output on compare match."]
-    Toggle = 0x01,
-    #[doc = "Clear output on compare match."]
-    Clear = 0x02,
-    #[doc = "Set output on compare match."]
-    Set = 0x03,
-}
-impl Cc3CtrlCmoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlCmoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlCmoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlCmoa {
-        Cc3CtrlCmoa::from_bits(val)
-    }
-}
-impl From<Cc3CtrlCmoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlCmoa) -> u8 {
-        Cc3CtrlCmoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlCofoa {
-    #[doc = "No action on counter overflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter overflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter overflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter overflow."]
-    Set = 0x03,
-}
-impl Cc3CtrlCofoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlCofoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlCofoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlCofoa {
-        Cc3CtrlCofoa::from_bits(val)
-    }
-}
-impl From<Cc3CtrlCofoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlCofoa) -> u8 {
-        Cc3CtrlCofoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlCufoa {
-    #[doc = "No action on counter underflow."]
-    None = 0x0,
-    #[doc = "Toggle output on counter underflow."]
-    Toggle = 0x01,
-    #[doc = "Clear output on counter underflow."]
-    Clear = 0x02,
-    #[doc = "Set output on counter underflow."]
-    Set = 0x03,
-}
-impl Cc3CtrlCufoa {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlCufoa {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlCufoa {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlCufoa {
-        Cc3CtrlCufoa::from_bits(val)
-    }
-}
-impl From<Cc3CtrlCufoa> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlCufoa) -> u8 {
-        Cc3CtrlCufoa::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlIcedge {
-    #[doc = "Rising edges detected."]
-    Rising = 0x0,
-    #[doc = "Falling edges detected."]
-    Falling = 0x01,
-    #[doc = "Both edges detected."]
-    Both = 0x02,
-    #[doc = "No edge detection, signal is left as it is."]
-    None = 0x03,
-}
-impl Cc3CtrlIcedge {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlIcedge {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlIcedge {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlIcedge {
-        Cc3CtrlIcedge::from_bits(val)
-    }
-}
-impl From<Cc3CtrlIcedge> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlIcedge) -> u8 {
-        Cc3CtrlIcedge::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlIcevctrl {
-    #[doc = "PRS output pulse and interrupt flag set on every capture."]
-    Everyedge = 0x0,
-    #[doc = "PRS output pulse and interrupt flag set on every second capture."]
-    Everysecondedge = 0x01,
-    #[doc = "PRS output pulse and interrupt flag set on rising edge only (if ICEDGE = BOTH)."]
-    Rising = 0x02,
-    #[doc = "PRS output pulse and interrupt flag set on falling edge only (if ICEDGE = BOTH)."]
-    Falling = 0x03,
-}
-impl Cc3CtrlIcevctrl {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlIcevctrl {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlIcevctrl {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlIcevctrl {
-        Cc3CtrlIcevctrl::from_bits(val)
-    }
-}
-impl From<Cc3CtrlIcevctrl> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlIcevctrl) -> u8 {
-        Cc3CtrlIcevctrl::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3CtrlMode {
-    #[doc = "Compare/Capture channel turned off."]
-    Off = 0x0,
-    #[doc = "Input capture."]
-    Inputcapture = 0x01,
-    #[doc = "Output compare."]
-    Outputcompare = 0x02,
-    #[doc = "Pulse-Width Modulation."]
-    Pwm = 0x03,
-}
-impl Cc3CtrlMode {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3CtrlMode {
-        unsafe { core::mem::transmute(val & 0x03) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3CtrlMode {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3CtrlMode {
-        Cc3CtrlMode::from_bits(val)
-    }
-}
-impl From<Cc3CtrlMode> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3CtrlMode) -> u8 {
-        Cc3CtrlMode::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Cc3loc {
-    #[doc = "Location 0."]
-    Loc0 = 0x0,
-    #[doc = "Location 1."]
-    Loc1 = 0x01,
-    #[doc = "Location 2."]
-    Loc2 = 0x02,
-    #[doc = "Location 3."]
-    Loc3 = 0x03,
-    #[doc = "Location 4."]
-    Loc4 = 0x04,
-    #[doc = "Location 5."]
-    Loc5 = 0x05,
-    #[doc = "Location 6."]
-    Loc6 = 0x06,
-    #[doc = "Location 7."]
-    Loc7 = 0x07,
-    _RESERVED_8 = 0x08,
-    _RESERVED_9 = 0x09,
-    _RESERVED_a = 0x0a,
-    _RESERVED_b = 0x0b,
-    _RESERVED_c = 0x0c,
-    _RESERVED_d = 0x0d,
-    _RESERVED_e = 0x0e,
-    _RESERVED_f = 0x0f,
-    _RESERVED_10 = 0x10,
-    _RESERVED_11 = 0x11,
-    _RESERVED_12 = 0x12,
-    _RESERVED_13 = 0x13,
-    _RESERVED_14 = 0x14,
-    _RESERVED_15 = 0x15,
-    _RESERVED_16 = 0x16,
-    _RESERVED_17 = 0x17,
-    _RESERVED_18 = 0x18,
-    _RESERVED_19 = 0x19,
-    _RESERVED_1a = 0x1a,
-    _RESERVED_1b = 0x1b,
-    _RESERVED_1c = 0x1c,
-    _RESERVED_1d = 0x1d,
-    _RESERVED_1e = 0x1e,
-    _RESERVED_1f = 0x1f,
-    _RESERVED_20 = 0x20,
-    _RESERVED_21 = 0x21,
-    _RESERVED_22 = 0x22,
-    _RESERVED_23 = 0x23,
-    _RESERVED_24 = 0x24,
-    _RESERVED_25 = 0x25,
-    _RESERVED_26 = 0x26,
-    _RESERVED_27 = 0x27,
-    _RESERVED_28 = 0x28,
-    _RESERVED_29 = 0x29,
-    _RESERVED_2a = 0x2a,
-    _RESERVED_2b = 0x2b,
-    _RESERVED_2c = 0x2c,
-    _RESERVED_2d = 0x2d,
-    _RESERVED_2e = 0x2e,
-    _RESERVED_2f = 0x2f,
-    _RESERVED_30 = 0x30,
-    _RESERVED_31 = 0x31,
-    _RESERVED_32 = 0x32,
-    _RESERVED_33 = 0x33,
-    _RESERVED_34 = 0x34,
-    _RESERVED_35 = 0x35,
-    _RESERVED_36 = 0x36,
-    _RESERVED_37 = 0x37,
-    _RESERVED_38 = 0x38,
-    _RESERVED_39 = 0x39,
-    _RESERVED_3a = 0x3a,
-    _RESERVED_3b = 0x3b,
-    _RESERVED_3c = 0x3c,
-    _RESERVED_3d = 0x3d,
-    _RESERVED_3e = 0x3e,
-    _RESERVED_3f = 0x3f,
-}
-impl Cc3loc {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Cc3loc {
-        unsafe { core::mem::transmute(val & 0x3f) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Cc3loc {
-    #[inline(always)]
-    fn from(val: u8) -> Cc3loc {
-        Cc3loc::from_bits(val)
-    }
-}
-impl From<Cc3loc> for u8 {
-    #[inline(always)]
-    fn from(val: Cc3loc) -> u8 {
-        Cc3loc::to_bits(val)
+    fn from(val: CcLoc) -> u8 {
+        CcLoc::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -1678,6 +834,255 @@ impl From<Dtpresc> for u8 {
     #[inline(always)]
     fn from(val: Dtpresc) -> u8 {
         Dtpresc::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Dtprs0fsel {
+    #[doc = "PRS Channel 0 selected as fault source 0."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected as fault source 1."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected as fault source 2."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected as fault source 3."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected as fault source 4."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected as fault source 5."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected as fault source 6."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected as fault source 7."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected as fault source 8."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected as fault source 9."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected as fault source 10."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected as fault source 11."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected as fault source 12."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected as fault source 13."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected as fault source 14."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected as fault source 15."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected as fault source 16."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected as fault source 17."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected as fault source 18."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected as fault source 19."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected as fault source 20."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected as fault source 21."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected as fault source 22."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected as fault source 23."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Dtprs0fsel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Dtprs0fsel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Dtprs0fsel {
+    #[inline(always)]
+    fn from(val: u8) -> Dtprs0fsel {
+        Dtprs0fsel::from_bits(val)
+    }
+}
+impl From<Dtprs0fsel> for u8 {
+    #[inline(always)]
+    fn from(val: Dtprs0fsel) -> u8 {
+        Dtprs0fsel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Dtprs1fsel {
+    #[doc = "PRS Channel 0 selected as fault source 1."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected as fault source 1."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected as fault source 1."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected as fault source 1."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected as fault source 1."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected as fault source 1."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected as fault source 1."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected as fault source 1."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected as fault source 1."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected as fault source 1."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected as fault source 1."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected as fault source 1."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected as fault source 1."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected as fault source 1."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected as fault source 1."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected as fault source 1."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected as fault source 1."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected as fault source 1."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected as fault source 1."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected as fault source 1."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected as fault source 1."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected as fault source 1."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected as fault source 1."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected as fault source 1."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Dtprs1fsel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Dtprs1fsel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Dtprs1fsel {
+    #[inline(always)]
+    fn from(val: u8) -> Dtprs1fsel {
+        Dtprs1fsel::from_bits(val)
+    }
+}
+impl From<Dtprs1fsel> for u8 {
+    #[inline(always)]
+    fn from(val: Dtprs1fsel) -> u8 {
+        Dtprs1fsel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Dtprssel {
+    #[doc = "PRS Channel 0 selected as input."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected as input."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected as input."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected as input."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected as input."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected as input."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected as input."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected as input."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected as input."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected as input."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected as input."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected as input."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected as input."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected as input."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected as input."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected as input."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected as input."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected as input."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected as input."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected as input."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected as input."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected as input."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected as input."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected as input."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Dtprssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Dtprssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Dtprssel {
+    #[inline(always)]
+    fn from(val: u8) -> Dtprssel {
+        Dtprssel::from_bits(val)
+    }
+}
+impl From<Dtprssel> for u8 {
+    #[inline(always)]
+    fn from(val: Dtprssel) -> u8 {
+        Dtprssel::to_bits(val)
     }
 }
 #[repr(u8)]

@@ -1664,13 +1664,13 @@ impl Ctrl {
     #[doc = "Scan Start PRS Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prssel(&self) -> super::vals::Prssel {
         let val = (self.0 >> 2usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Prssel::from_bits(val as u8)
     }
     #[doc = "Scan Start PRS Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::Prssel) {
         self.0 = (self.0 & !(0x1f << 2usize)) | (((val.to_bits() as u32) & 0x1f) << 2usize);
     }
     #[doc = "Select Scan Configuration."]

@@ -48,7 +48,7 @@ transforms:
   # ACMP
   # ===========================================================================
 
-  # ACMP0 + ACMP1 -> acmp::Acmp
+  # ACMP0 + ... + ACMPn -> acmp::Acmp
   - !MergeBlocks
       from: acmp\d+::Acmp\d+
       to: acmp::Acmp
@@ -57,7 +57,7 @@ transforms:
       from: "acmp0::(.+)"
       to: "acmp::$1"
   - !Delete
-      from: "acmp1.*"
+      from: "acmp[0-9].*"
   # Hysteresis0 + Hysteresis1 -> Hysteresis  
   - !MergeFieldsets
       from: "acmp::regs::Hysteresis(\\d+)"
@@ -112,7 +112,7 @@ transforms:
   # GPIO
   # ===========================================================================
 
-  # collapse the 6 flat PA_*..PF_* port register groups into a shared
+  # collapse the flat PA_*, PB_*, ... port register groups into a shared
   # Port block.  MakeBlock extracts them; MergeFieldsets collapses the
   # per-port fieldset copies (PaCtrl, PbCtrl, ... -> Ctrl).
   - !MakeBlock
@@ -151,10 +151,10 @@ transforms:
       fieldset: "gpio::regs::Ctrl"
       from: "dindisalt"
       to: "din_dis_alt"
-  # port_a..port_f (0x30 stride) -> port array
+  # port_a, port_b, ... (0x30 stride) -> port array
   - !MakeRegisterArray
       blocks: gpio::Gpio
-      from: port_[a-f]
+      from: port_[a-z]
       to: port
   # merge the per-port, per-pin mode enums (PaModelMode0, ..., PfModehMode15)
   - !MergeEnums
@@ -366,7 +366,7 @@ transforms:
   # TIMER
   # ===========================================================================
 
-  # TIMER0 + TIMER1 -> timer::Timer
+  # TIMER0 + ... + TIMERn -> timer::Timer
   - !MergeBlocks
       from: timer\d+::Timer\d+
       to: "timer::Timer"
@@ -375,7 +375,7 @@ transforms:
       from: "timer0::(.+)"
       to: "timer::$1"
   - !Delete
-      from: "timer1.*"
+      from: "timer[0-9].*"
   # TIMER CC: the CC1/CC2/CC3 fieldsets are identical copies of CC0 (same
   # fields and bit positions; only the per-instance enum names differ).  Merge
   # them into CC so all CC channels share one set of fieldset types.  This
@@ -448,9 +448,10 @@ transforms:
       to: "timer::vals::CcCtrlPrsSel"
 
   # ===========================================================================
-  # USART0 + USART1 -> usart::Usart
+  # USART
   # ===========================================================================
-  
+
+  # USART0 + ... + USARTn -> usart::Usart
   - !MergeBlocks
       from: usart\d+::Usart\d+
       to: "usart::Usart"
@@ -459,7 +460,7 @@ transforms:
       from: "usart0::(.+)"
       to: "usart::$1"
   - !Delete
-      from: "usart1.*"
+      from: "usart[0-9].*"
 
   # ===========================================================================
   # WDOG

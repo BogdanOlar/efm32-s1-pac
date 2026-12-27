@@ -542,6 +542,89 @@ impl From<Pcpresc> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Prssel {
+    #[doc = "PRS Channel 0 selected as the start trigger."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected as the start trigger."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected as the start trigger."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected as the start trigger."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected as the start trigger."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected as the start trigger."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected as the start trigger."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected as the start trigger."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected as the start trigger."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected as the start trigger."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected as the start trigger."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected as the start trigger."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected as the start trigger."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected as the start trigger."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected as the start trigger."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected as the start trigger."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected as the start trigger."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected as the start trigger."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected as the start trigger."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected as the start trigger."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected as the start trigger."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected as the start trigger."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected as the start trigger."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected as the start trigger."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Prssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Prssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Prssel {
+    #[inline(always)]
+    fn from(val: u8) -> Prssel {
+        Prssel::from_bits(val)
+    }
+}
+impl From<Prssel> for u8 {
+    #[inline(always)]
+    fn from(val: Prssel) -> u8 {
+        Prssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Sarcr {
     #[doc = "Conversions last 10 internal CSEN clocks and are 10-bits in length."]
     Clk10 = 0x0,

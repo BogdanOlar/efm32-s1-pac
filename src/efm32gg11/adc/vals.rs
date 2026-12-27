@@ -860,6 +860,89 @@ impl From<ScanctrlRes> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum ScanctrlxPrssel {
+    #[doc = "PRS ch 0 triggers scan sequence."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers scan sequence."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers scan sequence."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers scan sequence."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers scan sequence."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers scan sequence."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers scan sequence."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers scan sequence."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers scan sequence."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers scan sequence."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers scan sequence."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers scan sequence."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers scan sequence."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers scan sequence."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers scan sequence."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers scan sequence."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers scan sequence."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers scan sequence."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers scan sequence."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers scan sequence."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers scan sequence."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers scan sequence."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers scan sequence."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers scan sequence."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl ScanctrlxPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> ScanctrlxPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for ScanctrlxPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> ScanctrlxPrssel {
+        ScanctrlxPrssel::from_bits(val)
+    }
+}
+impl From<ScanctrlxPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: ScanctrlxPrssel) -> u8 {
+        ScanctrlxPrssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum ScanctrlxRepdelay {
     #[doc = "No delay."]
     Nodelay = 0x0,
@@ -1071,6 +1154,89 @@ impl From<SinglectrlRes> for u8 {
     #[inline(always)]
     fn from(val: SinglectrlRes) -> u8 {
         SinglectrlRes::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum SinglectrlxPrssel {
+    #[doc = "PRS ch 0 triggers single channel."]
+    Prsch0 = 0x0,
+    #[doc = "PRS ch 1 triggers single channel."]
+    Prsch1 = 0x01,
+    #[doc = "PRS ch 2 triggers single channel."]
+    Prsch2 = 0x02,
+    #[doc = "PRS ch 3 triggers single channel."]
+    Prsch3 = 0x03,
+    #[doc = "PRS ch 4 triggers single channel."]
+    Prsch4 = 0x04,
+    #[doc = "PRS ch 5 triggers single channel."]
+    Prsch5 = 0x05,
+    #[doc = "PRS ch 6 triggers single channel."]
+    Prsch6 = 0x06,
+    #[doc = "PRS ch 7 triggers single channel."]
+    Prsch7 = 0x07,
+    #[doc = "PRS ch 8 triggers single channel."]
+    Prsch8 = 0x08,
+    #[doc = "PRS ch 9 triggers single channel."]
+    Prsch9 = 0x09,
+    #[doc = "PRS ch 10 triggers single channel."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS ch 11 triggers single channel."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS ch 12 triggers single channel."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS ch 13 triggers single channel."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS ch 14 triggers single channel."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS ch 15 triggers single channel."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS ch 16 triggers single channel."]
+    Prsch16 = 0x10,
+    #[doc = "PRS ch 17 triggers single channel."]
+    Prsch17 = 0x11,
+    #[doc = "PRS ch 18 triggers single channel."]
+    Prsch18 = 0x12,
+    #[doc = "PRS ch 19 triggers single channel."]
+    Prsch19 = 0x13,
+    #[doc = "PRS ch 20 triggers single channel."]
+    Prsch20 = 0x14,
+    #[doc = "PRS ch 21 triggers single channel."]
+    Prsch21 = 0x15,
+    #[doc = "PRS ch 22 triggers single channel."]
+    Prsch22 = 0x16,
+    #[doc = "PRS ch 23 triggers single channel."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl SinglectrlxPrssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> SinglectrlxPrssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for SinglectrlxPrssel {
+    #[inline(always)]
+    fn from(val: u8) -> SinglectrlxPrssel {
+        SinglectrlxPrssel::from_bits(val)
+    }
+}
+impl From<SinglectrlxPrssel> for u8 {
+    #[inline(always)]
+    fn from(val: SinglectrlxPrssel) -> u8 {
+        SinglectrlxPrssel::to_bits(val)
     }
 }
 #[repr(u8)]

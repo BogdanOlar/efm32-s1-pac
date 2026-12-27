@@ -329,25 +329,25 @@ impl Calctrl {
     #[doc = "PRS Select for PRS Input When Selected in UPSEL."]
     #[must_use]
     #[inline(always)]
-    pub const fn prsupsel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prsupsel(&self) -> super::vals::Prsupsel {
         let val = (self.0 >> 16usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Prsupsel::from_bits(val as u8)
     }
     #[doc = "PRS Select for PRS Input When Selected in UPSEL."]
     #[inline(always)]
-    pub const fn set_prsupsel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prsupsel(&mut self, val: super::vals::Prsupsel) {
         self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
     }
     #[doc = "PRS Select for PRS Input When Selected in DOWNSEL."]
     #[must_use]
     #[inline(always)]
-    pub const fn prsdownsel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prsdownsel(&self) -> super::vals::Prsdownsel {
         let val = (self.0 >> 24usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Prsdownsel::from_bits(val as u8)
     }
     #[doc = "PRS Select for PRS Input When Selected in DOWNSEL."]
     #[inline(always)]
-    pub const fn set_prsdownsel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prsdownsel(&mut self, val: super::vals::Prsdownsel) {
         self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
     }
 }
@@ -794,13 +794,13 @@ impl Hfbusclken0 {
     #[doc = "Advanced Encryption Standard Accelerator Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn crypto0(&self) -> bool {
+    pub const fn crypto(&self) -> bool {
         let val = (self.0 >> 1usize) & 0x01;
         val != 0
     }
     #[doc = "Advanced Encryption Standard Accelerator Clock Enable."]
     #[inline(always)]
-    pub const fn set_crypto0(&mut self, val: bool) {
+    pub const fn set_crypto(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
     }
     #[doc = "External Bus Interface Clock Enable."]
@@ -922,7 +922,7 @@ impl core::fmt::Debug for Hfbusclken0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Hfbusclken0")
             .field("le", &self.le())
-            .field("crypto0", &self.crypto0())
+            .field("crypto", &self.crypto())
             .field("ebi", &self.ebi())
             .field("eth", &self.eth())
             .field("sdio", &self.sdio())
@@ -940,9 +940,9 @@ impl defmt::Format for Hfbusclken0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hfbusclken0 {{ le: {=bool:?}, crypto0: {=bool:?}, ebi: {=bool:?}, eth: {=bool:?}, sdio: {=bool:?}, gpio: {=bool:?}, prs: {=bool:?}, ldma: {=bool:?}, gpcrc: {=bool:?}, qspi0: {=bool:?}, usb: {=bool:?} }}",
+            "Hfbusclken0 {{ le: {=bool:?}, crypto: {=bool:?}, ebi: {=bool:?}, eth: {=bool:?}, sdio: {=bool:?}, gpio: {=bool:?}, prs: {=bool:?}, ldma: {=bool:?}, gpcrc: {=bool:?}, qspi0: {=bool:?}, usb: {=bool:?} }}",
             self.le(),
-            self.crypto0(),
+            self.crypto(),
             self.ebi(),
             self.eth(),
             self.sdio(),
@@ -1146,266 +1146,82 @@ impl Hfperclken0 {
     #[doc = "Timer 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn timer0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn timer(&self, n: usize) -> bool {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Timer 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_timer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Timer 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Timer 2 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 2 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Timer 3 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 3 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Timer 4 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer4(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 4 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Timer 5 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer5(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 5 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Timer 6 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn timer6(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Timer 6 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_timer6(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_timer(&mut self, n: usize, val: bool) {
+        assert!(n < 7usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn usart0(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
+    pub const fn usart(&self, n: usize) -> bool {
+        assert!(n < 6usize);
+        let offs = 7usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_usart0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart1(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_usart1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 2 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart2(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 2 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_usart2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 3 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart3(&self) -> bool {
-        let val = (self.0 >> 10usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 3 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_usart3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 4 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart4(&self) -> bool {
-        let val = (self.0 >> 11usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 4 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_usart4(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 5 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn usart5(&self) -> bool {
-        let val = (self.0 >> 12usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Synchronous/Asynchronous Receiver/Transmitter 5 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_usart5(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+    pub const fn set_usart(&mut self, n: usize, val: bool) {
+        assert!(n < 6usize);
+        let offs = 7usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Analog Comparator 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn acmp0(&self) -> bool {
-        let val = (self.0 >> 13usize) & 0x01;
+    pub const fn acmp(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 13usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Analog Comparator 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_acmp0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-    }
-    #[doc = "Analog Comparator 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp1(&self) -> bool {
-        let val = (self.0 >> 14usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Analog Comparator 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_acmp1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-    }
-    #[doc = "Analog Comparator 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp2(&self) -> bool {
-        let val = (self.0 >> 15usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Analog Comparator 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_acmp2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-    }
-    #[doc = "Analog Comparator 3 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn acmp3(&self) -> bool {
-        let val = (self.0 >> 16usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Analog Comparator 3 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_acmp3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+    pub const fn set_acmp(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 13usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "I2C 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn i2c0(&self) -> bool {
-        let val = (self.0 >> 17usize) & 0x01;
+    pub const fn i2c(&self, n: usize) -> bool {
+        assert!(n < 3usize);
+        let offs = 17usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "I2C 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_i2c0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-    }
-    #[doc = "I2C 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c1(&self) -> bool {
-        let val = (self.0 >> 18usize) & 0x01;
-        val != 0
-    }
-    #[doc = "I2C 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_i2c1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-    }
-    #[doc = "I2C 2 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn i2c2(&self) -> bool {
-        let val = (self.0 >> 19usize) & 0x01;
-        val != 0
-    }
-    #[doc = "I2C 2 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_i2c2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+    pub const fn set_i2c(&mut self, n: usize, val: bool) {
+        assert!(n < 3usize);
+        let offs = 17usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Analog to Digital Converter 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn adc0(&self) -> bool {
-        let val = (self.0 >> 20usize) & 0x01;
+    pub const fn adc(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 20usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Analog to Digital Converter 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_adc0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-    }
-    #[doc = "Analog to Digital Converter 0 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn adc1(&self) -> bool {
-        let val = (self.0 >> 21usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Analog to Digital Converter 0 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_adc1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+    pub const fn set_adc(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 20usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CRYOTIMER Clock Enable."]
     #[must_use]
@@ -1422,14 +1238,18 @@ impl Hfperclken0 {
     #[doc = "Current Digital to Analog Converter 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn idac0(&self) -> bool {
-        let val = (self.0 >> 23usize) & 0x01;
+    pub const fn idac(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 23usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Current Digital to Analog Converter 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_idac0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+    pub const fn set_idac(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 23usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "True Random Number Generator 0 Clock Enable."]
     #[must_use]
@@ -1453,30 +1273,30 @@ impl Default for Hfperclken0 {
 impl core::fmt::Debug for Hfperclken0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Hfperclken0")
-            .field("timer0", &self.timer0())
-            .field("timer1", &self.timer1())
-            .field("timer2", &self.timer2())
-            .field("timer3", &self.timer3())
-            .field("timer4", &self.timer4())
-            .field("timer5", &self.timer5())
-            .field("timer6", &self.timer6())
-            .field("usart0", &self.usart0())
-            .field("usart1", &self.usart1())
-            .field("usart2", &self.usart2())
-            .field("usart3", &self.usart3())
-            .field("usart4", &self.usart4())
-            .field("usart5", &self.usart5())
-            .field("acmp0", &self.acmp0())
-            .field("acmp1", &self.acmp1())
-            .field("acmp2", &self.acmp2())
-            .field("acmp3", &self.acmp3())
-            .field("i2c0", &self.i2c0())
-            .field("i2c1", &self.i2c1())
-            .field("i2c2", &self.i2c2())
-            .field("adc0", &self.adc0())
-            .field("adc1", &self.adc1())
+            .field("timer[0]", &self.timer(0usize))
+            .field("timer[1]", &self.timer(1usize))
+            .field("timer[2]", &self.timer(2usize))
+            .field("timer[3]", &self.timer(3usize))
+            .field("timer[4]", &self.timer(4usize))
+            .field("timer[5]", &self.timer(5usize))
+            .field("timer[6]", &self.timer(6usize))
+            .field("usart[0]", &self.usart(0usize))
+            .field("usart[1]", &self.usart(1usize))
+            .field("usart[2]", &self.usart(2usize))
+            .field("usart[3]", &self.usart(3usize))
+            .field("usart[4]", &self.usart(4usize))
+            .field("usart[5]", &self.usart(5usize))
+            .field("acmp[0]", &self.acmp(0usize))
+            .field("acmp[1]", &self.acmp(1usize))
+            .field("acmp[2]", &self.acmp(2usize))
+            .field("acmp[3]", &self.acmp(3usize))
+            .field("i2c[0]", &self.i2c(0usize))
+            .field("i2c[1]", &self.i2c(1usize))
+            .field("i2c[2]", &self.i2c(2usize))
+            .field("adc[0]", &self.adc(0usize))
+            .field("adc[1]", &self.adc(1usize))
             .field("cryotimer", &self.cryotimer())
-            .field("idac0", &self.idac0())
+            .field("idac[0]", &self.idac(0usize))
             .field("trng0", &self.trng0())
             .finish()
     }
@@ -1486,31 +1306,31 @@ impl defmt::Format for Hfperclken0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hfperclken0 {{ timer0: {=bool:?}, timer1: {=bool:?}, timer2: {=bool:?}, timer3: {=bool:?}, timer4: {=bool:?}, timer5: {=bool:?}, timer6: {=bool:?}, usart0: {=bool:?}, usart1: {=bool:?}, usart2: {=bool:?}, usart3: {=bool:?}, usart4: {=bool:?}, usart5: {=bool:?}, acmp0: {=bool:?}, acmp1: {=bool:?}, acmp2: {=bool:?}, acmp3: {=bool:?}, i2c0: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, adc0: {=bool:?}, adc1: {=bool:?}, cryotimer: {=bool:?}, idac0: {=bool:?}, trng0: {=bool:?} }}",
-            self.timer0(),
-            self.timer1(),
-            self.timer2(),
-            self.timer3(),
-            self.timer4(),
-            self.timer5(),
-            self.timer6(),
-            self.usart0(),
-            self.usart1(),
-            self.usart2(),
-            self.usart3(),
-            self.usart4(),
-            self.usart5(),
-            self.acmp0(),
-            self.acmp1(),
-            self.acmp2(),
-            self.acmp3(),
-            self.i2c0(),
-            self.i2c1(),
-            self.i2c2(),
-            self.adc0(),
-            self.adc1(),
+            "Hfperclken0 {{ timer[0]: {=bool:?}, timer[1]: {=bool:?}, timer[2]: {=bool:?}, timer[3]: {=bool:?}, timer[4]: {=bool:?}, timer[5]: {=bool:?}, timer[6]: {=bool:?}, usart[0]: {=bool:?}, usart[1]: {=bool:?}, usart[2]: {=bool:?}, usart[3]: {=bool:?}, usart[4]: {=bool:?}, usart[5]: {=bool:?}, acmp[0]: {=bool:?}, acmp[1]: {=bool:?}, acmp[2]: {=bool:?}, acmp[3]: {=bool:?}, i2c[0]: {=bool:?}, i2c[1]: {=bool:?}, i2c[2]: {=bool:?}, adc[0]: {=bool:?}, adc[1]: {=bool:?}, cryotimer: {=bool:?}, idac[0]: {=bool:?}, trng0: {=bool:?} }}",
+            self.timer(0usize),
+            self.timer(1usize),
+            self.timer(2usize),
+            self.timer(3usize),
+            self.timer(4usize),
+            self.timer(5usize),
+            self.timer(6usize),
+            self.usart(0usize),
+            self.usart(1usize),
+            self.usart(2usize),
+            self.usart(3usize),
+            self.usart(4usize),
+            self.usart(5usize),
+            self.acmp(0usize),
+            self.acmp(1usize),
+            self.acmp(2usize),
+            self.acmp(3usize),
+            self.i2c(0usize),
+            self.i2c(1usize),
+            self.i2c(2usize),
+            self.adc(0usize),
+            self.adc(1usize),
             self.cryotimer(),
-            self.idac0(),
+            self.idac(0usize),
             self.trng0()
         )
     }
@@ -1523,110 +1343,66 @@ impl Hfperclken1 {
     #[doc = "Wide Timer 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn wtimer0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn wtimer(&self, n: usize) -> bool {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Wide Timer 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_wtimer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Wide Timer 0 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wtimer1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Wide Timer 0 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_wtimer1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Wide Timer 2 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wtimer2(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Wide Timer 2 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_wtimer2(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Wide Timer 3 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn wtimer3(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Wide Timer 3 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_wtimer3(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_wtimer(&mut self, n: usize, val: bool) {
+        assert!(n < 4usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Universal Asynchronous Receiver/Transmitter 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn uart0(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
+    pub const fn uart(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Universal Asynchronous Receiver/Transmitter 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_uart0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Universal Asynchronous Receiver/Transmitter 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn uart1(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Universal Asynchronous Receiver/Transmitter 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_uart1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+    pub const fn set_uart(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 4usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "CAN 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn can0(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
+    pub const fn can(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "CAN 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_can0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "CAN 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn can1(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "CAN 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_can1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+    pub const fn set_can(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 6usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Digital to Analog Converter 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn vdac0(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
+    pub const fn vdac(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Digital to Analog Converter 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_vdac0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_vdac(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 8usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Capacitive touch sense module Clock Enable."]
     #[must_use]
@@ -1650,15 +1426,15 @@ impl Default for Hfperclken1 {
 impl core::fmt::Debug for Hfperclken1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Hfperclken1")
-            .field("wtimer0", &self.wtimer0())
-            .field("wtimer1", &self.wtimer1())
-            .field("wtimer2", &self.wtimer2())
-            .field("wtimer3", &self.wtimer3())
-            .field("uart0", &self.uart0())
-            .field("uart1", &self.uart1())
-            .field("can0", &self.can0())
-            .field("can1", &self.can1())
-            .field("vdac0", &self.vdac0())
+            .field("wtimer[0]", &self.wtimer(0usize))
+            .field("wtimer[1]", &self.wtimer(1usize))
+            .field("wtimer[2]", &self.wtimer(2usize))
+            .field("wtimer[3]", &self.wtimer(3usize))
+            .field("uart[0]", &self.uart(0usize))
+            .field("uart[1]", &self.uart(1usize))
+            .field("can[0]", &self.can(0usize))
+            .field("can[1]", &self.can(1usize))
+            .field("vdac[0]", &self.vdac(0usize))
             .field("csen", &self.csen())
             .finish()
     }
@@ -1668,16 +1444,16 @@ impl defmt::Format for Hfperclken1 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hfperclken1 {{ wtimer0: {=bool:?}, wtimer1: {=bool:?}, wtimer2: {=bool:?}, wtimer3: {=bool:?}, uart0: {=bool:?}, uart1: {=bool:?}, can0: {=bool:?}, can1: {=bool:?}, vdac0: {=bool:?}, csen: {=bool:?} }}",
-            self.wtimer0(),
-            self.wtimer1(),
-            self.wtimer2(),
-            self.wtimer3(),
-            self.uart0(),
-            self.uart1(),
-            self.can0(),
-            self.can1(),
-            self.vdac0(),
+            "Hfperclken1 {{ wtimer[0]: {=bool:?}, wtimer[1]: {=bool:?}, wtimer[2]: {=bool:?}, wtimer[3]: {=bool:?}, uart[0]: {=bool:?}, uart[1]: {=bool:?}, can[0]: {=bool:?}, can[1]: {=bool:?}, vdac[0]: {=bool:?}, csen: {=bool:?} }}",
+            self.wtimer(0usize),
+            self.wtimer(1usize),
+            self.wtimer(2usize),
+            self.wtimer(3usize),
+            self.uart(0usize),
+            self.uart(1usize),
+            self.can(0usize),
+            self.can(1usize),
+            self.vdac(0usize),
             self.csen()
         )
     }
@@ -3409,26 +3185,18 @@ impl Lfaclken0 {
     #[doc = "Low Energy Timer 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn letimer0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn letimer(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Low Energy Timer 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_letimer0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Low Energy Timer 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn letimer1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Low Energy Timer 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_letimer1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_letimer(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Low Energy Sensor Interface Clock Enable."]
     #[must_use]
@@ -3476,8 +3244,8 @@ impl Default for Lfaclken0 {
 impl core::fmt::Debug for Lfaclken0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Lfaclken0")
-            .field("letimer0", &self.letimer0())
-            .field("letimer1", &self.letimer1())
+            .field("letimer[0]", &self.letimer(0usize))
+            .field("letimer[1]", &self.letimer(1usize))
             .field("lesense", &self.lesense())
             .field("lcd", &self.lcd())
             .field("rtc", &self.rtc())
@@ -3489,9 +3257,9 @@ impl defmt::Format for Lfaclken0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Lfaclken0 {{ letimer0: {=bool:?}, letimer1: {=bool:?}, lesense: {=bool:?}, lcd: {=bool:?}, rtc: {=bool:?} }}",
-            self.letimer0(),
-            self.letimer1(),
+            "Lfaclken0 {{ letimer[0]: {=bool:?}, letimer[1]: {=bool:?}, lesense: {=bool:?}, lcd: {=bool:?}, rtc: {=bool:?} }}",
+            self.letimer(0usize),
+            self.letimer(1usize),
             self.lesense(),
             self.lcd(),
             self.rtc()
@@ -3640,26 +3408,18 @@ impl Lfbclken0 {
     #[doc = "Low Energy UART 0 Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn leuart0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+    pub const fn leuart(&self, n: usize) -> bool {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Low Energy UART 0 Clock Enable."]
     #[inline(always)]
-    pub const fn set_leuart0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-    }
-    #[doc = "Low Energy UART 1 Clock Enable."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn leuart1(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Low Energy UART 1 Clock Enable."]
-    #[inline(always)]
-    pub const fn set_leuart1(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_leuart(&mut self, n: usize, val: bool) {
+        assert!(n < 2usize);
+        let offs = 0usize + n * 1usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Clock Enable."]
     #[must_use]
@@ -3695,8 +3455,8 @@ impl Default for Lfbclken0 {
 impl core::fmt::Debug for Lfbclken0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Lfbclken0")
-            .field("leuart0", &self.leuart0())
-            .field("leuart1", &self.leuart1())
+            .field("leuart[0]", &self.leuart(0usize))
+            .field("leuart[1]", &self.leuart(1usize))
             .field("systick", &self.systick())
             .field("csen", &self.csen())
             .finish()
@@ -3707,9 +3467,9 @@ impl defmt::Format for Lfbclken0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Lfbclken0 {{ leuart0: {=bool:?}, leuart1: {=bool:?}, systick: {=bool:?}, csen: {=bool:?} }}",
-            self.leuart0(),
-            self.leuart1(),
+            "Lfbclken0 {{ leuart[0]: {=bool:?}, leuart[1]: {=bool:?}, systick: {=bool:?}, csen: {=bool:?} }}",
+            self.leuart(0usize),
+            self.leuart(1usize),
             self.systick(),
             self.csen()
         )

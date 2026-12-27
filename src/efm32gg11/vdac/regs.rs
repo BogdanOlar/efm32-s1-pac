@@ -111,13 +111,13 @@ impl Ch0ctrl {
     #[doc = "Channel 0 PRS Trigger Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prssel(&self) -> super::vals::Ch0ctrlPrssel {
         let val = (self.0 >> 12usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Ch0ctrlPrssel::from_bits(val as u8)
     }
     #[doc = "Channel 0 PRS Trigger Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::Ch0ctrlPrssel) {
         self.0 = (self.0 & !(0x1f << 12usize)) | (((val.to_bits() as u32) & 0x1f) << 12usize);
     }
 }
@@ -231,13 +231,13 @@ impl Ch1ctrl {
     #[doc = "Channel 1 PRS Trigger Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prssel(&self) -> super::vals::Ch1ctrlPrssel {
         let val = (self.0 >> 12usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Ch1ctrlPrssel::from_bits(val as u8)
     }
     #[doc = "Channel 1 PRS Trigger Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::Ch1ctrlPrssel) {
         self.0 = (self.0 & !(0x1f << 12usize)) | (((val.to_bits() as u32) & 0x1f) << 12usize);
     }
 }
@@ -2128,13 +2128,13 @@ impl Opa0Ctrl {
     #[doc = "OPAx PRS Trigger Select."]
     #[must_use]
     #[inline(always)]
-    pub const fn prssel(&self) -> super::super::prs::vals::Prssel {
+    pub const fn prssel(&self) -> super::vals::Opa0CtrlPrssel {
         let val = (self.0 >> 10usize) & 0x1f;
-        super::super::prs::vals::Prssel::from_bits(val as u8)
+        super::vals::Opa0CtrlPrssel::from_bits(val as u8)
     }
     #[doc = "OPAx PRS Trigger Select."]
     #[inline(always)]
-    pub const fn set_prssel(&mut self, val: super::super::prs::vals::Prssel) {
+    pub const fn set_prssel(&mut self, val: super::vals::Opa0CtrlPrssel) {
         self.0 = (self.0 & !(0x1f << 10usize)) | (((val.to_bits() as u32) & 0x1f) << 10usize);
     }
     #[doc = "OPAx PRS Output Select."]

@@ -212,6 +212,89 @@ impl From<S0inloc> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum S0prssel {
+    #[doc = "PRS Channel 0 selected."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl S0prssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> S0prssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for S0prssel {
+    #[inline(always)]
+    fn from(val: u8) -> S0prssel {
+        S0prssel::from_bits(val)
+    }
+}
+impl From<S0prssel> for u8 {
+    #[inline(always)]
+    fn from(val: S0prssel) -> u8 {
+        S0prssel::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum S1inloc {
     #[doc = "Location 0."]
     Loc0 = 0x0,
@@ -306,6 +389,89 @@ impl From<S1inloc> for u8 {
     #[inline(always)]
     fn from(val: S1inloc) -> u8 {
         S1inloc::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum S1prssel {
+    #[doc = "PRS Channel 0 selected."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl S1prssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> S1prssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for S1prssel {
+    #[inline(always)]
+    fn from(val: u8) -> S1prssel {
+        S1prssel::from_bits(val)
+    }
+}
+impl From<S1prssel> for u8 {
+    #[inline(always)]
+    fn from(val: S1prssel) -> u8 {
+        S1prssel::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -409,5 +575,88 @@ impl From<Tccpresc> for u8 {
     #[inline(always)]
     fn from(val: Tccpresc) -> u8 {
         Tccpresc::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Tccprssel {
+    #[doc = "PRS Channel 0 selected."]
+    Prsch0 = 0x0,
+    #[doc = "PRS Channel 1 selected."]
+    Prsch1 = 0x01,
+    #[doc = "PRS Channel 2 selected."]
+    Prsch2 = 0x02,
+    #[doc = "PRS Channel 3 selected."]
+    Prsch3 = 0x03,
+    #[doc = "PRS Channel 4 selected."]
+    Prsch4 = 0x04,
+    #[doc = "PRS Channel 5 selected."]
+    Prsch5 = 0x05,
+    #[doc = "PRS Channel 6 selected."]
+    Prsch6 = 0x06,
+    #[doc = "PRS Channel 7 selected."]
+    Prsch7 = 0x07,
+    #[doc = "PRS Channel 8 selected."]
+    Prsch8 = 0x08,
+    #[doc = "PRS Channel 9 selected."]
+    Prsch9 = 0x09,
+    #[doc = "PRS Channel 10 selected."]
+    Prsch10 = 0x0a,
+    #[doc = "PRS Channel 11 selected."]
+    Prsch11 = 0x0b,
+    #[doc = "PRS Channel 12 selected."]
+    Prsch12 = 0x0c,
+    #[doc = "PRS Channel 13 selected."]
+    Prsch13 = 0x0d,
+    #[doc = "PRS Channel 14 selected."]
+    Prsch14 = 0x0e,
+    #[doc = "PRS Channel 15 selected."]
+    Prsch15 = 0x0f,
+    #[doc = "PRS Channel 16 selected."]
+    Prsch16 = 0x10,
+    #[doc = "PRS Channel 17 selected."]
+    Prsch17 = 0x11,
+    #[doc = "PRS Channel 18 selected."]
+    Prsch18 = 0x12,
+    #[doc = "PRS Channel 19 selected."]
+    Prsch19 = 0x13,
+    #[doc = "PRS Channel 20 selected."]
+    Prsch20 = 0x14,
+    #[doc = "PRS Channel 21 selected."]
+    Prsch21 = 0x15,
+    #[doc = "PRS Channel 22 selected."]
+    Prsch22 = 0x16,
+    #[doc = "PRS Channel 23 selected."]
+    Prsch23 = 0x17,
+    _RESERVED_18 = 0x18,
+    _RESERVED_19 = 0x19,
+    _RESERVED_1a = 0x1a,
+    _RESERVED_1b = 0x1b,
+    _RESERVED_1c = 0x1c,
+    _RESERVED_1d = 0x1d,
+    _RESERVED_1e = 0x1e,
+    _RESERVED_1f = 0x1f,
+}
+impl Tccprssel {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Tccprssel {
+        unsafe { core::mem::transmute(val & 0x1f) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Tccprssel {
+    #[inline(always)]
+    fn from(val: u8) -> Tccprssel {
+        Tccprssel::from_bits(val)
+    }
+}
+impl From<Tccprssel> for u8 {
+    #[inline(always)]
+    fn from(val: Tccprssel) -> u8 {
+        Tccprssel::to_bits(val)
     }
 }
