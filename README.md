@@ -2,6 +2,7 @@
 
 [![crates.io](https://img.shields.io/crates/v/efm32-s1-pac.svg)](https://crates.io/crates/efm32-s1-pac)
 [![docs.rs](https://docs.rs/efm32-s1-pac/badge.svg)](https://docs.rs/efm32-s1-pac)
+[![license](https://img.shields.io/crates/l/efm32-s1-pac.svg)](#license)
 
 Low-level register mappings for the Series 1 of the Silicon Labs EFM32 Gecko microcontrollers (ARM Cortex-M), written in
 Rust. The code is generated automatically from vendor-supplied SVD files using [chiptool](https://github.com/embassy-rs/chiptool).
