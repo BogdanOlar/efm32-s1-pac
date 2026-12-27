@@ -19,3 +19,6 @@ Cargo.lock
 
 # build artefact
 device.x
+
+# Local notes for Claude Code
+/CLAUDE.local.md
