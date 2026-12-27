@@ -1,3 +1,12 @@
+//! Peripheral access crate (PAC) for the Series 1 of the Silicon Labs EFM32 Gecko microcontrollers, generated from the vendor's
+//! SVD files with [chiptool](https://github.com/embassy-rs/chiptool).
+//!
+//! Enable exactly one chip feature: `efm32pg1b` (Pearl Gecko, the default) or `efm32gg11` (Giant Gecko). This documentation
+//! only shows the chip which it was built for.
+//!
+//! See the [README](https://github.com/BogdanOlar/efm32-s1-pac) for the features and versions, and
+//! [CLAUDE.md](https://github.com/BogdanOlar/efm32-s1-pac/blob/main/CLAUDE.md) for an example and the pitfalls.
+
 #![no_std]
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]

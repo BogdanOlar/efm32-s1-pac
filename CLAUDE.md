@@ -1,13 +1,13 @@
-# efm32-pac
+# efm32-s1-pac
 
-`no_std` peripheral access crate (PAC) for Silicon Labs EFM32 microcontrollers: typed register definitions, generated from
-the vendor's SVD files with [chiptool](https://github.com/embassy-rs/chiptool). Its main user is
-[`efm32-hal`](https://github.com/BogdanOlar/efm32-hal). To write an application, start with the HAL, and use this crate
-for what the HAL doesn't cover (it re-exports it as `efm32_hal::pac`).
+`no_std` peripheral access crate (PAC) for the Series 1 of the Silicon Labs EFM32 Gecko microcontrollers: typed register
+definitions, generated from the vendor's SVD files with [chiptool](https://github.com/embassy-rs/chiptool). Its main user is
+[`efm32-s1-hal`](https://github.com/BogdanOlar/efm32-s1-hal). To write an application, start with the HAL, and use this
+crate for what the HAL doesn't cover (it re-exports it as `efm32_s1_hal::pac`).
 
 This file is for people and agents who use the crate or work on it.
 
-**Status:** under development, not published on crates.io, and names still change.
+**Status:** under development, released only on GitHub, not on crates.io, and names still change.
 
 | Chip feature | Device | State |
 |---|---|---|
@@ -23,7 +23,7 @@ otherwise the build stops with a `compile_error!`:
 
 ```toml
 [dependencies]
-efm32-pac = { path = "../efm32-pac", default-features = false, features = ["efm32gg11", "rt"] }
+efm32-s1-pac = { path = "../efm32-s1-pac", default-features = false, features = ["efm32gg11", "rt"] }
 ```
 
 A library should always use `default-features = false`, and forward its own chip features to the ones of the PAC. For the
@@ -39,7 +39,7 @@ same reason, never build this crate with `--all-features`. The target is `thumbv
 The same code works on both chips:
 
 ```rust
-use efm32_pac::{self as pac, interrupt};
+use efm32_s1_pac::{self as pac, interrupt};
 
 pub fn toggle_led() {
     use pac::gpio::vals::Mode;
@@ -141,11 +141,11 @@ cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,d
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32gg11
 
 # Check the HAL, with both repositories next to each other. It uses a commit of this crate from GitHub, so without the patch
-# it wouldn't see local changes. The output must have a line with the local path of `efm32-pac`
-cd ../efm32-hal
-P='patch."https://github.com/BogdanOlar/efm32-pac".efm32-pac.path="../efm32-pac"'
+# it wouldn't see local changes. The output must have a line with the local path of `efm32-s1-pac`
+cd ../efm32-s1-hal
+P='patch."https://github.com/BogdanOlar/efm32-s1-pac".efm32-s1-pac.path="../efm32-s1-pac"'
 cargo check --config "$P" --features efm32pg1b,defmt,qfn48
-cargo check --config "$P" --features efm32-pac/efm32gg11,defmt    # fails: the HAL doesn't support this chip yet
+cargo check --config "$P" --features efm32-s1-pac/efm32gg11,defmt    # fails: the HAL doesn't support this chip yet
 ```
 
 There are no tests. Running `./update.sh` without changes to `svd/` must leave `git diff` empty. `rustfmt` warns about
@@ -173,9 +173,17 @@ and some errors (`erasing_op`), about generated code which is correct.
 - If the interrupts change, update `device-<chip>.x` by hand: `update.sh` throws away the one which chiptool generates.
 - Commit the transforms together with the generated code.
 
+### Releases
+
+Releases are only on GitHub, as a tag `v<version>`: `publish = false` in `Cargo.toml` prevents publishing on crates.io by
+mistake. Cargo treats `0.2` and `0.3` as incompatible, so a breaking change needs a new minor version. Change the version in
+`Cargo.toml`, the `tag` in `README.md`, and the title in `CHANGELOG.md`.
+
+The tag `hal-pre-embassy` is the last commit which works with the HAL from before its Embassy style peripherals (`5e7d222`).
+
 ### What the HAL depends on
 
-A change to any of these needs a change in `efm32-hal`:
+A change to any of these needs a change in `efm32-s1-hal`:
 
 - The names of blocks, registers, fields and enums. A rename is a breaking change.
 - `common::Reg` and `common::Access`, with `Reg::as_ptr()`: the HAL implements bit set and bit clear access with them.
@@ -184,6 +192,10 @@ A change to any of these needs a change in `efm32-hal`:
 - The names of the chip features.
 
 ### Adding a chip
+
+This crate targets the EFM32 Gecko Series 1: EFM32PG1B, JG1B, PG12B, JG12B, GG11B, GG12B and TG11B. The families of Series 0
+(such as the EFM32GG, without a number) and Series 2 (such as the EFM32PG22) don't fit: they select pins in another way, and
+need other drivers.
 
 Add `svd/<chip>.svd`, `svd/<chip>.yaml` (start from `efm32pg1b.yaml`) and `device-<chip>.x`, then the chip's name to:
 `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh` (loop and `cargo check`), and

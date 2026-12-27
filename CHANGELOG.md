@@ -2,7 +2,16 @@
 
 ## [Unreleased]
 
-* Renamed the crate from `efm32xg-pac` to `efm32-pac`.
+## v0.2.0 - 2026-12-27
+
+Released on GitHub only. Versions of `efm32-s1-hal` (then `efm32-hal`) from before its Embassy style peripherals don't
+compile with this version. The last of them, its commit `5e7d222`, works with the tag `hal-pre-embassy` of this repository.
+
+The PG1B part is used by the on-device tests of the HAL. The GG11 part compiles, and is checked against the SVD file, but
+wasn't tested on hardware yet.
+
+* **Breaking:** renamed the crate from `efm32xg-pac` to `efm32-s1-pac`, for the EFM32 Series 1. In between, it was called
+  `efm32-pac`.
 * Edition 2024, and `defmt` 1.2.
 * **Breaking:** repeated registers and fields are arrays, and their types and enums are merged:
   * GPIO: `port(n)`, and `mode(n)` in `Model` and `Modeh`

@@ -1,10 +1,11 @@
-# EFM32 Peripheral Access Crate (PAC)
+# EFM32 Gecko Series 1 Peripheral Access Crate (PAC)
 
-Low-level register mappings for Silicon Labs EFM32 ARM Cortex-M microcontrollers, written in Rust.
-The code is generated automatically from vendor-supplied SVD files using [chiptool](https://github.com/embassy-rs/chiptool).
+Low-level register mappings for the Series 1 of the Silicon Labs EFM32 Gecko microcontrollers (ARM Cortex-M), written in
+Rust. The code is generated automatically from vendor-supplied SVD files using [chiptool](https://github.com/embassy-rs/chiptool).
 
-This crate is under development, and not published on crates.io yet. Its main user is
-[`efm32-hal`](https://github.com/BogdanOlar/efm32-hal), a hardware abstraction layer which supports the EFM32PG1B so far.
+This crate is under development, and its releases are only on GitHub, not on crates.io yet. Its main user is
+[`efm32-s1-hal`](https://github.com/BogdanOlar/efm32-s1-hal), a hardware abstraction layer which supports the EFM32PG1B so far.
+The EFM32GG11 part wasn't tested on hardware yet.
 
 ## Supported chips
 
@@ -13,6 +14,26 @@ This crate is under development, and not published on crates.io yet. Its main us
 | `efm32pg1b`   | [EFM32PG1B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
 | `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko)   | Cortex-M4 |
 
+### Series 1
+
+Silicon Labs groups the Gecko microcontrollers into series. The families of one series have mostly the same peripherals, and
+select the pins of their signals in the same way, so one crate and one HAL can support them. This crate targets the EFM32
+families of Series 1:
+
+| Family                               | State                         |
+| ------------------------------------ | ----------------------------- |
+| EFM32PG1B Pearl Gecko                | Supported, tested on hardware |
+| EFM32GG11B Giant Gecko               | Supported, not tested yet     |
+| EFM32JG1B, EFM32JG12B Jade Gecko     | Not yet                       |
+| EFM32PG12B Pearl Gecko               | Not yet                       |
+| EFM32GG12B Giant Gecko               | Not yet                       |
+| EFM32TG11B Tiny Gecko                | Not yet                       |
+
+Watch the names: the same Gecko can be in more than one series. The older Giant Gecko (EFM32GG, without a number) is in
+Series 0, and the EFM32PG22 Pearl Gecko in Series 2. Both series are out of scope, and so are the EFR32 wireless chips.
+
+### Chip features
+
 Enable exactly one chip feature. The default feature set is `rt` and `efm32pg1b`, so use `default-features = false` for any
 other chip. Both chips have the same names for the peripherals they share, and
 [svd/differences.txt](svd/differences.txt) lists where they are different.
@@ -20,8 +41,9 @@ other chip. Both chips have the same names for the peripherals they share, and
 ## Usage
 
 ```toml
-[dependencies.efm32-pac]
-git = "https://github.com/BogdanOlar/efm32-pac"
+[dependencies.efm32-s1-pac]
+git = "https://github.com/BogdanOlar/efm32-s1-pac"
+tag = "v0.2.0"
 default-features = false
 features = ["efm32gg11", "rt"]   # pick your chip
 ```
@@ -32,6 +54,15 @@ Optional features:
 - `defmt` — `defmt::Format` impls for all registers and enums
 
 [CLAUDE.md](CLAUDE.md) has an example, the pitfalls, and more about working on this crate.
+
+## Versions
+
+Names still change between versions, so depend on a tag, and not on the `main` branch. [CHANGELOG.md](CHANGELOG.md) lists
+the changes.
+
+`efm32-s1-hal` selects the commit it needs by itself. Only older versions, from when it was called `efm32-hal`, expect
+this repository in a folder `efm32-pac` next to them, and need a matching version of it. The last one from before the
+Embassy style peripherals, its commit `5e7d222`, works with the tag `hal-pre-embassy`.
 
 ## Regenerating the PAC
 

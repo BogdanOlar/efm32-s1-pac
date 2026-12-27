@@ -1,14 +1,16 @@
 [package]
-name = "efm32-pac"
-version = "0.1.0"
+name = "efm32-s1-pac"
+version = "0.2.0"
 edition = "2024"
 authors = ["Bogdan Olar <olar.bogdan.dev@gmail.com>"]
-description = "Peripheral access API for Silicon Labs EFM32 microcontrollers (EFM32PG1B, EFM32GG11)"
+description = "Peripheral access API for the Silicon Labs EFM32 Gecko Series 1 microcontrollers (EFM32PG1B, EFM32GG11)"
 keywords = ["pac", "arm", "cortex-m", "efm32", "chiptool"]
 categories = ["embedded", "hardware-support", "no-std"]
 readme = "README.md"
 license = "MIT/Apache-2.0"
-repository = "https://github.com/BogdanOlar/efm32-pac"
+repository = "https://github.com/BogdanOlar/efm32-s1-pac"
+# Releases are only on GitHub for now
+publish = false
 
 [dependencies]
 cortex-m = "0.7.9"
@@ -17,7 +19,7 @@ defmt = { version = "1.2", optional = true }
 
 [package.metadata.docs.rs]
 features = ['rt', 'efm32pg1b']
-default-target = "thumbv7m-none-eabi"
+default-target = "thumbv7em-none-eabihf"
 targets = []
 
 [features]
