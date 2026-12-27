@@ -8,10 +8,16 @@ fn main() {
 
         let device_x = if env::var_os("CARGO_FEATURE_EFM32PG1B").is_some() {
             include_bytes!("device-efm32pg1b.x").as_slice()
+        } else if env::var_os("CARGO_FEATURE_EFM32JG1B").is_some() {
+            include_bytes!("device-efm32jg1b.x").as_slice()
+        } else if env::var_os("CARGO_FEATURE_EFM32PG12B").is_some() {
+            include_bytes!("device-efm32pg12b.x").as_slice()
+        } else if env::var_os("CARGO_FEATURE_EFM32JG12B").is_some() {
+            include_bytes!("device-efm32jg12b.x").as_slice()
         } else if env::var_os("CARGO_FEATURE_EFM32GG11").is_some() {
             include_bytes!("device-efm32gg11.x").as_slice()
         } else {
-            panic!("No chip feature enabled. Enable either `efm32pg1b` or `efm32gg11`.");
+            panic!("No chip feature enabled, see `Cargo.toml`.");
         };
 
         File::create(out.join("device.x"))
@@ -20,6 +26,9 @@ fn main() {
             .unwrap();
         println!("cargo:rustc-link-search={}", out.display());
         println!("cargo:rerun-if-changed=device-efm32pg1b.x");
+        println!("cargo:rerun-if-changed=device-efm32jg1b.x");
+        println!("cargo:rerun-if-changed=device-efm32pg12b.x");
+        println!("cargo:rerun-if-changed=device-efm32jg12b.x");
         println!("cargo:rerun-if-changed=device-efm32gg11.x");
     }
     println!("cargo:rerun-if-changed=build.rs");

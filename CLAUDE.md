@@ -12,7 +12,12 @@ This file is for people and agents who use the crate or work on it.
 | Chip feature | Device | State |
 |---|---|---|
 | `efm32pg1b` | Pearl Gecko, Cortex-M4F | The reference for how the API should look |
-| `efm32gg11` | Giant Gecko, Cortex-M4F | Same names and shapes as PG1B. The peripherals which PG1B doesn't have are less refined |
+| `efm32jg1b` | Jade Gecko, Cortex-M3 | The PG1B without the FPU. Not tested on hardware |
+| `efm32pg12b` | Pearl Gecko, Cortex-M4F | More peripherals than PG1B, which are less refined. Not tested on hardware |
+| `efm32jg12b` | Jade Gecko, Cortex-M3 | The PG12B without the FPU. Not tested on hardware |
+| `efm32gg11` | Giant Gecko, Cortex-M4F | The one with the most peripherals. Those which PG1B doesn't have are less refined |
+
+The names and shapes are the same on all of them.
 
 ## Using the crate
 
@@ -27,7 +32,8 @@ efm32-s1-pac = { version = "0.2", default-features = false, features = ["efm32gg
 ```
 
 A library should always use `default-features = false`, and forward its own chip features to the ones of the PAC. For the
-same reason, never build this crate with `--all-features`. The target is `thumbv7em-none-eabihf`.
+same reason, never build this crate with `--all-features`. The target is `thumbv7em-none-eabihf`, and `thumbv7m-none-eabi` for
+the Cortex-M3 chips.
 
 | Feature | Effect |
 |---|---|
@@ -36,7 +42,7 @@ same reason, never build this crate with `--all-features`. The target is `thumbv
 
 ### Example
 
-The same code works on both chips:
+The same code works on all of the chips:
 
 ```rust
 use efm32_s1_pac::{self as pac, interrupt};
@@ -79,7 +85,8 @@ fn GPIO_EVEN() {
   HAL.
 - `modify()` isn't atomic. Use a critical section, or the bit set (`address + 0x0600_0000`) and bit clear
   (`address + 0x0400_0000`) aliases of the register. Some peripherals don't have these aliases (reference manuals,
-  table 4.1). PG1B: EMU, RMU, CRYOTIMER. GG11: also ETH, SDIO, CAN, QSPI, USB, TRNG.
+  table 4.1): EMU, RMU and CRYOTIMER on all of the chips, TRNG on PG12B, JG12B and GG11, and ETH, SDIO, CAN, QSPI and USB
+  on GG11. On PG1B and JG1B they also don't work for WDOG, PCNT, LEUART, LETIMER and RTCC (errata EFR_E201).
 - Array indices are checked with `assert!`: an index out of range panics.
 - Enums have `_RESERVED_x` variants for the values which the SVD doesn't define, so a `match` has to handle them.
 - The external interrupt pin selection has an enum per group of 4 interrupts (`gpio::vals::Extipinsel4to7`), since the same
@@ -87,29 +94,31 @@ fn GPIO_EVEN() {
 
 ### Differences between the chips
 
-These come from the hardware, so code for both chips has to handle them. `svd/differences.txt` has the complete list, these
-are the most important ones. The first group gives compile errors:
+These come from the hardware, so code for more than one chip has to handle them. `svd/differences.txt` has the complete list,
+these are the most important ones. JG1B and JG12B aren't mentioned, since they are the same as PG1B and PG12B, except for the
+missing `FPUEH` with its interrupt. The first group gives compile errors:
 
 - Enums can have other variants: `cmu::vals::Hfclklepresc` has more on GG11, and the pin locations have less (`Loc0` to
   `Loc7` for the timers, instead of `Loc0` to `Loc31`).
-- The channel masks of the LDMA are `u8` on PG1B (8 channels), and `u32` on GG11 (24 channels).
+- The channel masks of the LDMA are `u8` on PG1B and PG12B (8 channels), and `u32` on GG11 (24 channels).
+- The clock enables of WTIMER, VDAC and CSEN are in `CMU_HFPERCLKEN0` on PG12B, and in `CMU_HFPERCLKEN1` on GG11.
 
-The second group **compiles on both chips, but does something else**:
+The second group **compiles on all of the chips, but does something else**:
 
-- The same pin location is another pin.
+- The same pin location is another pin on GG11. PG12B has the same pins as PG1B, and more signals.
 - Fields can be at other bit positions, for example in `CMU_HFBUSCLKEN0` and `CMU_HFPERCLKEN0`, so use the setters instead of
   raw masks.
 - Enum variants can have other values, for example the sources in `prs::vals::ChCtrlSourcesel` and
   `ldma::vals::ChReqselSourcesel`, so use the names instead of raw numbers.
 - The number of instances, channels, GPIO ports and PRS channels: an index which is too high panics.
 
-GG11 also has peripherals which share the types of others, so that one driver can support both:
+Some peripherals which PG1B doesn't have share the types of others, so that one driver can support both:
 
-- The timers `WTIMER0` to `WTIMER3` are 32 bits wide, and the `TIMER`s 16 bits, on both chips. `wtimer::Wtimer` has the same
-  names as `timer::Timer`, and uses its types. Only the registers with counter values have their own types in `wtimer::regs`,
-  with `u32` fields instead of `u16`: `Cnt`, `Top`, `Topb`, `CcCcv`, `CcCcvp` and `CcCcvb`.
-- `UART0` and `UART1` are `pac::usart::Usart`, but they are only asynchronous: the fields for SPI, the chip select, the bit
-  order, SmartCard and IrDA always stay 0 (reference manual, table 20.1).
+- The `WTIMER`s (PG12B and GG11) are 32 bits wide, and the `TIMER`s 16 bits, on all of the chips. `wtimer::Wtimer` has the
+  same names as `timer::Timer`, and uses its types. Only the registers with counter values have their own types in
+  `wtimer::regs`, with `u32` fields instead of `u16`: `Cnt`, `Top`, `Topb`, `CcCcv`, `CcCcvp` and `CcCcvb`.
+- `UART0` and `UART1` (GG11) are `pac::usart::Usart`, but they are only asynchronous: the fields for SPI, the chip select,
+  the bit order, SmartCard and IrDA always stay 0 (reference manual, table 20.1).
 
 ## Working on the crate
 
@@ -134,12 +143,13 @@ cargo install --git https://github.com/embassy-rs/chiptool --rev bcf538a2e7b8584
 cargo install form
 # And Python 3 with PyYAML, for svd/check.py
 
-# Generate both chips again, check that nothing got lost, format, and check that they compile
+# Generate all of the chips again, check that nothing got lost, format, and check that they compile
 ./update.sh
 
 # Check without generating
-cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32pg1b
-cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32gg11
+for chip in efm32pg1b efm32jg1b efm32pg12b efm32jg12b efm32gg11; do
+    cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,$chip
+done
 
 # Check the HAL, with both repositories next to each other. It uses this crate from crates.io, so without the patch it
 # wouldn't see local changes. The output must have a line with the local path of `efm32-s1-pac`
@@ -196,7 +206,7 @@ A change to any of these needs a change in `efm32-s1-hal`:
 - The names of blocks, registers, fields and enums. A rename is a breaking change.
 - `common::Reg` and `common::Access`, with `Reg::as_ptr()`: the HAL implements bit set and bit clear access with them.
 - The `Interrupt` enum and the `interrupt` attribute, for its `bind_interrupts!`.
-- `NVIC_PRIO_BITS`, which is 3 on both chips. The HAL has this number in its `Cargo.toml` (`prio-bits-3`).
+- `NVIC_PRIO_BITS`, which is 3 on all of the chips. The HAL has this number in its `Cargo.toml` (`prio-bits-3`).
 - The names of the chip features.
 
 ### Adding a chip
@@ -206,5 +216,11 @@ as the EFM32GG, without a number) and Series 2 (such as the EFM32PG22) don't fit
 other drivers. The EFM32TG11B is in Series 1, but out of scope too: it has a Cortex-M0+, without the atomic operations which
 the HAL needs, 2 interrupt priority bits instead of 3, and one interrupt for each USART instead of two.
 
-Add `svd/<chip>.svd` and `device-<chip>.x`, then the chip's name to: `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and
-`compile_error!`s), `build.rs`, `update.sh` (`CHIPS`), `svd/check.py`, and the tables in `README.md` and in this file.
+1. Add `svd/<chip>.svd`. The SVD files are in the CMSIS packs of Silicon Labs (`SiliconLabs.GeckoPlatform_EFM32<family>_DFP`,
+   listed in <https://www.keil.com/pack/index.pidx>). There is one for each part number: check that the registers are the same
+   in all of them, otherwise take the largest part.
+2. Add the chip's name to `Cargo.toml` (feature), `src/lib.rs` (`cfg`s and `compile_error!`s), `build.rs`, `update.sh`
+   (`CHIPS`), `svd/check.py` (`CHIPS`, `COMPARED`, `INTENDED` and `RENAMED`), and the tables in `README.md` and in this file.
+3. Run `update.sh`. The first time, it fails without a `device-<chip>.x`: use the `device.x` in `target/generate/<chip>/`.
+4. Look at the new parts of `svd/differences.txt`. What isn't a difference of the hardware needs a transform. Also look for
+   fields and modules with a number at the end, which should be arrays or merged.

@@ -133,7 +133,7 @@ transforms:
     from: leuart\d+
     to: leuart
   - !MakeFieldArray
-    fieldsets: cmu::regs::Hfperclken1
+    fieldsets: cmu::regs::Hfperclken[01]
     from: wtimer\d+
     to: wtimer
   - !MakeFieldArray
@@ -145,13 +145,17 @@ transforms:
     from: can\d+
     to: can
   - !MakeFieldArray
-    fieldsets: cmu::regs::Hfperclken1
+    fieldsets: cmu::regs::Hfperclken[01]
     from: vdac\d+
     to: vdac
   - !MakeFieldArray
     fieldsets: cmu::regs::Hfbusclken0
     from: crypto\d*
     to: crypto
+  # The EFM32PG12B has no other register with an enum for a MODE field, so its name doesn't have the register in it
+  - !Rename
+      from: "cmu::vals::Mode"
+      to: "cmu::vals::LfxoctrlMode"
 
   # ===========================================================================
   # CRYPTO

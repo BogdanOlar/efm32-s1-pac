@@ -5,8 +5,8 @@
    enums. The transforms can only change names and group things. chiptool doesn't report mistakes like a `Delete` which
    matches too much, or a merge of enums which aren't the same. Exits with an error if there is a problem.
 
-2. Writes `svd/differences.txt`: what the EFM32PG1B has, but the other chip doesn't have, or has in another form. This file is
-   committed, so that new differences are visible in `git diff`.
+2. Writes `svd/differences.txt`: what one chip has, but another chip doesn't have, or has in another form (see `COMPARED`).
+   This file is committed, so that new differences are visible in `git diff`.
 """
 
 import re
@@ -21,20 +21,33 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = "efm32pg1b"
-CHIPS = [REFERENCE, "efm32gg11"]
+CHIPS = [REFERENCE, "efm32jg1b", "efm32pg12b", "efm32jg12b", "efm32gg11"]
 
-# Fields which are different from the SVD file on purpose: (chip, register, SVD bits, bits in the PAC), bits as (offset, size)
-INTENDED = [
-    # The TIMERs are 16 bits wide, the SVD file has the 32 bits of the WTIMERs (reference manual, 22.1)
-    ("efm32gg11", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
+# The chips to compare for `svd/differences.txt`. If the second one is also compared with the reference, then the comparison
+# with another chip only has what the reference doesn't have
+COMPARED = [
+    (REFERENCE, "efm32jg1b"),
+    (REFERENCE, "efm32pg12b"),
+    ("efm32pg12b", "efm32jg12b"),
+    (REFERENCE, "efm32gg11"),
+    ("efm32pg12b", "efm32gg11"),
 ]
 
-# Names which are different from the SVD file on purpose: (chip, "interrupt" or the field of the enum, {SVD name: PAC name})
+# Fields which are different from the SVD file on purpose: (pattern for the chips, register, SVD bits, bits in the PAC), with
+# the bits as (offset, size)
+INTENDED = [
+    # The TIMERs are 16 bits wide, the SVD files have the 32 bits of the WTIMERs (reference manuals, 19.1 for the EFM32PG12
+    # and EFM32JG12, and 22.1 for the EFM32GG11)
+    (r"efm32([pj]g12b|gg11)", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
+]
+
+# Names which are different from the SVD file on purpose: (pattern for the chips, "interrupt" or the field of the enum,
+# {SVD name: PAC name})
 RENAMED = [
     # Has only one, without a number. The other chips have a CRYPTO0, and some of them also a CRYPTO1
-    ("efm32pg1b", r"interrupt|LDMA\.CH\d_REQSEL\.SOURCESEL", {"CRYPTO": "CRYPTO0"}),
+    (r"efm32[pj]g1b", r"interrupt|LDMA\.CH\d_REQSEL\.SOURCESEL", {"CRYPTO": "CRYPTO0"}),
     # PRSH is another group of channels on each chip
-    ("efm32pg1b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRSH": "PRSCH8TO15"}),
+    (r"efm32[pj]g12?b", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRSH": "PRSCH8TO15"}),
     ("efm32gg11", r"PRS\.CH\d+_CTRL\.SOURCESEL", {"PRSL": "PRSCH0TO7", "PRS": "PRSCH8TO15", "PRSH": "PRSCH16TO23"}),
 ]
 
@@ -91,9 +104,9 @@ def normalized(name):
 
 def renamed(chip, where, name):
     """The name which something of the SVD file has in the PAC."""
-    for renamed_chip, pattern, names in RENAMED:
-        if chip == renamed_chip and re.fullmatch(pattern, where):
-            name = names.get(name, name)
+    for chips, pattern, new_names in RENAMED:
+        if re.fullmatch(chips, chip) and re.fullmatch(pattern, where):
+            name = new_names.get(name, name)
     return name
 
 
@@ -147,8 +160,8 @@ def check_svd(chip, ir):
                 count["fields"] += 1
                 bits = (int(svd_field.findtext("bitOffset"), 0), int(svd_field.findtext("bitWidth"), 0))
                 field_name = f"{name}.{svd_field.findtext('name')}"
-                for intended_chip, pattern, svd_bits, pac_bits in INTENDED:
-                    if chip == intended_chip and bits == svd_bits and re.fullmatch(pattern, name):
+                for chips, pattern, svd_bits, pac_bits in INTENDED:
+                    if re.fullmatch(chips, chip) and bits == svd_bits and re.fullmatch(pattern, name):
                         bits = pac_bits
                 if "fieldset" not in register and bits == (0, 32):
                     continue  # Plain `u32` register
@@ -256,6 +269,18 @@ def differences(a, b):
     return compile_errors, silent
 
 
+def names(ir):
+    """The names of everything in a PAC, in the way `differences()` writes them."""
+    result = {peripheral["name"] for peripheral in ir.device["peripherals"]}
+    result |= {f"Interrupt::{interrupt['name']}" for interrupt in ir.device["interrupts"]}
+    result |= {*ir.blocks, *ir.fieldsets, *ir.enums}
+    for name, block in ir.blocks.items():
+        result |= {f"{name}.{item['name']}({n})" for item in block["items"] for n in ("", "n")}
+    for name, fieldset in ir.fieldsets.items():
+        result |= {f"{name}.{field['name']}({n})" for field in fieldset.get("fields", []) for n in ("", "n")}
+    return result
+
+
 def main():
     irs = {chip: Ir(chip) for chip in CHIPS}
     # Not `all()` of a generator, to see the problems of all of the chips
@@ -263,14 +288,24 @@ def main():
 
     lines = [
         "Generated by svd/check.py, don't edit.",
-        f"What {REFERENCE} has, but the other chip doesn't have, or has in another form. Things which only the other chip has",
-        "aren't listed, except for enum variants, since a `match` has to handle them.",
+        "What the first chip has, but the second one doesn't have, or has in another form. Things which only the second one",
+        "has aren't listed, except for enum variants, since a `match` has to handle them.",
     ]
-    for chip in CHIPS[1:]:
-        compile_errors, silent = differences(irs[REFERENCE], irs[chip])
-        lines += ["", f"# {chip}: code which uses these for {REFERENCE} doesn't compile", "", *sorted(compile_errors)]
-        lines += ["", f"# {chip}: compiles, but the positions, values or sizes are different", "", *sorted(silent)]
-        print(f"{chip}: {len(compile_errors) + len(silent)} differences from {REFERENCE}, see svd/differences.txt")
+    for first, second in COMPARED:
+        compile_errors, silent = differences(irs[first], irs[second])
+        title = f"{first} -> {second}"
+        if first != REFERENCE and (REFERENCE, second) in COMPARED:
+            known = names(irs[REFERENCE])
+            compile_errors, silent = (
+                [line for line in part if line.split(": ")[0] not in known] for part in (compile_errors, silent)
+            )
+            title += f", what {REFERENCE} doesn't have"
+        for what, found in (
+            ("doesn't compile", compile_errors),
+            ("compiles, but the positions, values or sizes are different", silent),
+        ):
+            lines += ["", f"# {title}: {what}", "", *(sorted(found) or ["Nothing"])]
+        print(f"{title}: {len(compile_errors) + len(silent)} differences, see svd/differences.txt")
     (ROOT / "svd" / "differences.txt").write_text("\n".join(lines) + "\n")
 
     sys.exit(0 if ok else 1)

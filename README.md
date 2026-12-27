@@ -9,14 +9,19 @@ Rust. The code is generated automatically from vendor-supplied SVD files using [
 
 This crate is under development, and names still change between versions. Its main user is
 [`efm32-s1-hal`](https://github.com/BogdanOlar/efm32-s1-hal), a hardware abstraction layer which supports the EFM32PG1B so far.
-The EFM32GG11 part wasn't tested on hardware yet.
+Only the EFM32PG1B part was tested on hardware so far.
 
 ## Supported chips
 
 | Feature       | Device family                                         | Core            |
 | ------------- | ----------------------------------------------------- | --------------- |
 | `efm32pg1b`   | [EFM32PG1B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
+| `efm32jg1b`   | EFM32JG1B Jade Gecko                                  | Cortex-M3 |
+| `efm32pg12b`  | [EFM32PG12B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
+| `efm32jg12b`  | EFM32JG12B Jade Gecko                                 | Cortex-M3 |
 | `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko)   | Cortex-M4 |
+
+The target is `thumbv7em-none-eabihf` for a Cortex-M4, and `thumbv7m-none-eabi` for a Cortex-M3.
 
 ### Series 1
 
@@ -28,8 +33,8 @@ families of Series 1:
 | ------------------------------------ | ----------------------------- |
 | EFM32PG1B Pearl Gecko                | Supported, tested on hardware |
 | EFM32GG11B Giant Gecko               | Supported, not tested yet     |
-| EFM32JG1B, EFM32JG12B Jade Gecko     | Not yet                       |
-| EFM32PG12B Pearl Gecko               | Not yet                       |
+| EFM32JG1B, EFM32JG12B Jade Gecko     | Supported, not tested yet     |
+| EFM32PG12B Pearl Gecko               | Supported, not tested yet     |
 | EFM32GG12B Giant Gecko               | Not yet                       |
 
 Watch the names: the same Gecko can be in more than one series. The older Giant Gecko (EFM32GG, without a number) is in
@@ -41,7 +46,7 @@ has a Cortex-M0+ core instead of a Cortex-M3 or M4, and one interrupt for each U
 ### Chip features
 
 Enable exactly one chip feature. The default feature set is `rt` and `efm32pg1b`, so use `default-features = false` for any
-other chip. Both chips have the same names for the peripherals they share, and
+other chip. The chips have the same names for the peripherals they share, and
 [svd/differences.txt](svd/differences.txt) lists where they are different.
 
 ## Usage
@@ -58,7 +63,7 @@ Optional features:
 - `rt` — interrupt vector table via `cortex-m-rt` (enabled by default)
 - `defmt` — `defmt::Format` impls for all registers and enums
 
-The documentation on docs.rs shows the EFM32PG1B. For the EFM32GG11, build it with
+The documentation on docs.rs shows the EFM32PG1B. For another chip, build it with its feature, for example
 `cargo doc --no-default-features --features rt,efm32gg11`.
 
 [CLAUDE.md](CLAUDE.md) has an example, the pitfalls, and more about working on this crate.
@@ -92,7 +97,7 @@ Then run:
 
 This regenerates `src/common.rs` and the per-chip modules under `src/efm32*/`,
 checks that nothing of the SVD files got lost, updates `svd/differences.txt`,
-and checks that both chip features compile.
+and checks that all of the chip features compile.
 
 ## Documentation
 
@@ -103,6 +108,24 @@ Vendor supplied documents:
 - [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32pg1-datasheet.pdf)
 - [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/EFM32PG1-ReferenceManual.pdf)
 - [Errata](https://www.silabs.com/documents/public/errata/efm32pg1-errata.pdf)
+
+### EFM32JG1B
+
+- [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32jg1-datasheet.pdf)
+- [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/efm32jg1-rm.pdf)
+- [Errata](https://www.silabs.com/documents/public/errata/efm32jg1-errata.pdf)
+
+### EFM32PG12B
+
+- [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32pg12-datasheet.pdf)
+- [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/efm32pg12-rm.pdf)
+- [Errata](https://www.silabs.com/documents/public/errata/efm32pg12-errata.pdf)
+
+### EFM32JG12B
+
+- [Datasheet](https://www.silabs.com/documents/public/data-sheets/efm32jg12-datasheet.pdf)
+- [Reference Manual](https://www.silabs.com/documents/public/reference-manuals/efm32jg12-rm.pdf)
+- [Errata](https://www.silabs.com/documents/public/errata/efm32jg12-errata.pdf)
 
 ### EFM32GG11
 

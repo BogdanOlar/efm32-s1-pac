@@ -23,7 +23,7 @@ if ! python3 -c "import yaml" &> /dev/null; then
     exit 1
 fi
 
-CHIPS="efm32pg1b efm32gg11"
+CHIPS="efm32pg1b efm32jg1b efm32pg12b efm32jg12b efm32gg11"
 
 # Generates the code of one chip. It only writes to its own folders, so this can run for all of the chips at the same time
 generate() {
