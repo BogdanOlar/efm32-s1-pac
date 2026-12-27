@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.1 - 2026-12-28
+
+* Only the documentation changed, the code is the same as in 0.4.0. In the README, each chip links to its own page or datasheet
+  at Silicon Labs, and it doesn't list anymore which chips were tested on hardware, since this crate has no tests.
+
 ## v0.4.0 - 2026-12-28
 
 * **Breaking:** there is no default chip anymore. `efm32pg1b` was a default feature, so code for this chip has to enable it

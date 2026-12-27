@@ -1,6 +1,6 @@
 [package]
 name = "efm32-s1-pac"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 authors = ["Bogdan Olar <olar.bogdan.dev@gmail.com>"]
 description = "Peripheral access API for the Silicon Labs EFM32 Gecko Series 1 microcontrollers (PG1B, JG1B, PG12B, JG12B, GG11B, GG12B)"
