@@ -18,7 +18,7 @@ unsafe extern "C" {
     fn PCNT0();
     fn CMU();
     fn MSC();
-    fn CRYPTO();
+    fn CRYPTO0();
     fn LETIMER0();
     fn RTCC();
     fn CRYOTIMER();
@@ -66,7 +66,7 @@ pub static __INTERRUPTS: [Vector; 34] = [
     Vector { _handler: PCNT0 },
     Vector { _handler: CMU },
     Vector { _handler: MSC },
-    Vector { _handler: CRYPTO },
+    Vector { _handler: CRYPTO0 },
     Vector { _handler: LETIMER0 },
     Vector { _reserved: 0 },
     Vector { _reserved: 0 },

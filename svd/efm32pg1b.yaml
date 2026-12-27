@@ -105,6 +105,24 @@ transforms:
     fieldsets: cmu::regs::Lfbclken0
     from: leuart\d+
     to: leuart
+  # `crypto` has no number here, see CRYPTO
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfbusclken0
+    from: crypto
+    to: crypto
+
+  # ===========================================================================
+  # CRYPTO
+  # ===========================================================================
+
+  # The chips with more than one CRYPTO call this one CRYPTO0 (same address), and so does the EFM32GG11, which has only one.
+  # Use this name on all of the chips. The names which are different from the SVD file are in `RENAMED` in check.py
+  - !RenamePeripherals
+      from: CRYPTO
+      to: CRYPTO0
+  - !RenameInterrupts
+      from: CRYPTO
+      to: CRYPTO0
 
   # ===========================================================================
   # GPIO
@@ -244,6 +262,11 @@ transforms:
       from: "ldma::vals::Ch(\\d+)(.+)"
       to: "ldma::vals::Ch$2"
       check: Names
+  # Same name as the peripheral, see CRYPTO
+  - !RenameEnumVariants
+      enum: ldma::vals::ChReqselSourcesel
+      from: Crypto
+      to: Crypto0
   # 'loop' is a Rust keyword — rename to 'loop_'
   - !RenameRegisters
       block: "ldma::Channel"

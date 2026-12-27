@@ -67,6 +67,7 @@ fn GPIO_EVEN() {
 - Repeated registers and fields are arrays, where the transforms make them so: `GPIO.port(n)`, `TIMER0.cc(n)`,
   `LDMA.ch(n)`, `set_mode(n, ..)`.
 - Names which are Rust keywords get an underscore: `if_()`, `loop_()`.
+- The CRYPTO of the PG1B is `CRYPTO0`, although its reference manual has no number: other chips of the series have two.
 - Register access is `read()`, `write(|w| ..)`, `write_value(v)` and `modify(|w| ..)`. The raw value is the public field
   `.0`.
 
@@ -89,7 +90,6 @@ fn GPIO_EVEN() {
 These come from the hardware, so code for both chips has to handle them. `svd/differences.txt` has the complete list, these
 are the most important ones. The first group gives compile errors:
 
-- The CRYPTO interrupt is `CRYPTO` on PG1B, and `CRYPTO0` on GG11.
 - Enums can have other variants: `cmu::vals::Hfclklepresc` has more on GG11, and the pin locations have less (`Loc0` to
   `Loc7` for the timers, instead of `Loc0` to `Loc31`).
 - The channel masks of the LDMA are `u8` on PG1B (8 channels), and `u32` on GG11 (24 channels).
@@ -156,6 +156,8 @@ and some errors (`erasing_op`), about generated code which is correct.
 
 - The same peripheral must have the **same names and shape on both chips**, so that a HAL driver can support both. Apply a
   change to both YAML files, unless the hardware is different.
+- A peripheral has a number if any chip of the series has more than one of them, even where the SVD file doesn't have it
+  (`CRYPTO0`). This is also for its interrupt and its DMA source, and its clock enable is an array.
 - Write patterns which don't depend on the number of instances: `timer\d+`, not `timer[01]`. They match the whole path, so
   `timer\d+::Timer\d+` doesn't match `wtimer0::Wtimer0`.
 - The order matters: a transform sees the names which the ones above it produced.
@@ -166,7 +168,8 @@ and some errors (`erasing_op`), about generated code which is correct.
 - After a `MergeBlocks`, `Rename` and `Delete`, look for modules which were left behind (such as `timer2`). `Delete` also
   removes the peripherals which use a deleted block, without any error.
 - `svd/check.py` finds what got lost, and enums which got other names or values, but not bad names. If a field has to be
-  different from the SVD file, add it to `INTENDED` in the script, with the reason.
+  different from the SVD file, add it to `INTENDED` in the script, with the reason. Interrupts and enum values with another
+  name go in `RENAMED`.
 - Look at the diff of `svd/differences.txt`: a new line has to be a difference of the hardware.
 - Look at the diff of the generated code, not only at whether it compiles. `target/ir_<chip>.yaml` has chiptool's
   intermediate representation, for when a transform doesn't do what you expect.

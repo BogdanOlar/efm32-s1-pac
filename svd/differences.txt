@@ -4,7 +4,6 @@ aren't listed, except for enum variants, since a `match` has to handle them.
 
 # efm32gg11: code which uses these for efm32pg1b doesn't compile
 
-Interrupt::CRYPTO: missing
 acmp::vals::Outloc: missing Loc8..Loc31
 adc::vals::ScanctrlxPrssel: also has Prsch12..Prsch23
 adc::vals::SinglectrlxPrssel: also has Prsch12..Prsch23
@@ -100,8 +99,7 @@ ldma::regs::Reqclear.reqclear(): u8 -> u32
 ldma::regs::Reqdis.reqdis(): u8 -> u32
 ldma::regs::Reqpend.reqpend(): u8 -> u32
 ldma::regs::Swreq.swreq(): u8 -> u32
-ldma::vals::ChReqselSourcesel: also has Adc1, Crypto0, Csen, Ebi, I2c1..I2c2, Lesense, Leuart1, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Vdac0, Wtimer0..Wtimer3
-ldma::vals::ChReqselSourcesel: missing Crypto
+ldma::vals::ChReqselSourcesel: also has Adc1, Csen, Ebi, I2c1..I2c2, Lesense, Leuart1, Timer2..Timer6, Uart0..Uart1, Usart2..Usart5, Vdac0, Wtimer0..Wtimer3
 letimer::vals::Out0loc: missing Loc8..Loc31
 letimer::vals::Out1loc: missing Loc8..Loc31
 letimer::vals::Prsclearsel: also has Prsch12..Prsch23

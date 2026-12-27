@@ -292,7 +292,7 @@ pub enum ChReqselSourcesel {
     #[doc = "Memory System Controller."]
     Msc = 0x30,
     #[doc = "Advanced Encryption Standard Accelerator."]
-    Crypto = 0x31,
+    Crypto0 = 0x31,
     _RESERVED_32 = 0x32,
     _RESERVED_33 = 0x33,
     _RESERVED_34 = 0x34,

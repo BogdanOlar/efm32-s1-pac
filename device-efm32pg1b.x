@@ -1,7 +1,7 @@
 PROVIDE(MSC = DefaultHandler);
 PROVIDE(EMU = DefaultHandler);
 PROVIDE(CMU = DefaultHandler);
-PROVIDE(CRYPTO = DefaultHandler);
+PROVIDE(CRYPTO0 = DefaultHandler);
 PROVIDE(GPIO_EVEN = DefaultHandler);
 PROVIDE(GPIO_ODD = DefaultHandler);
 PROVIDE(LDMA = DefaultHandler);

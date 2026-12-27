@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+* **Breaking:** the CRYPTO peripheral is `CRYPTO0` on both chips, since other chips of the series have two of them:
+  * EFM32PG1B: `CRYPTO`, `Interrupt::CRYPTO` and `ldma::vals::ChReqselSourcesel::Crypto` are now `CRYPTO0`, `CRYPTO0` and
+    `Crypto0`
+  * EFM32GG11: `CRYPTO` is now `CRYPTO0`. The interrupt and the DMA source already had this name
+  * Both: the clock enable in `cmu::regs::Hfbusclken0` is an array, `crypto(n)`
+
 ## v0.2.0 - 2026-12-27
 
 The first version on crates.io under the name `efm32-s1-pac`.

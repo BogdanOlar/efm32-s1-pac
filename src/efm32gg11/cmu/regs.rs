@@ -794,14 +794,18 @@ impl Hfbusclken0 {
     #[doc = "Advanced Encryption Standard Accelerator Clock Enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn crypto(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn crypto(&self, n: usize) -> bool {
+        assert!(n < 1usize);
+        let offs = 1usize + n * 0usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Advanced Encryption Standard Accelerator Clock Enable."]
     #[inline(always)]
-    pub const fn set_crypto(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+    pub const fn set_crypto(&mut self, n: usize, val: bool) {
+        assert!(n < 1usize);
+        let offs = 1usize + n * 0usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "External Bus Interface Clock Enable."]
     #[must_use]
@@ -922,7 +926,7 @@ impl core::fmt::Debug for Hfbusclken0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Hfbusclken0")
             .field("le", &self.le())
-            .field("crypto", &self.crypto())
+            .field("crypto[0]", &self.crypto(0usize))
             .field("ebi", &self.ebi())
             .field("eth", &self.eth())
             .field("sdio", &self.sdio())
@@ -940,9 +944,9 @@ impl defmt::Format for Hfbusclken0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Hfbusclken0 {{ le: {=bool:?}, crypto: {=bool:?}, ebi: {=bool:?}, eth: {=bool:?}, sdio: {=bool:?}, gpio: {=bool:?}, prs: {=bool:?}, ldma: {=bool:?}, gpcrc: {=bool:?}, qspi0: {=bool:?}, usb: {=bool:?} }}",
+            "Hfbusclken0 {{ le: {=bool:?}, crypto[0]: {=bool:?}, ebi: {=bool:?}, eth: {=bool:?}, sdio: {=bool:?}, gpio: {=bool:?}, prs: {=bool:?}, ldma: {=bool:?}, gpcrc: {=bool:?}, qspi0: {=bool:?}, usb: {=bool:?} }}",
             self.le(),
-            self.crypto(),
+            self.crypto(0usize),
             self.ebi(),
             self.eth(),
             self.sdio(),

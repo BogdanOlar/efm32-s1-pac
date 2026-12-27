@@ -29,6 +29,12 @@ INTENDED = [
     ("efm32gg11", r"TIMER\d\.(CNT|TOPB?|CC\d_CCV[PB]?)", (0, 32), (0, 16)),
 ]
 
+# Names which are different from the SVD file on purpose: (chip, "interrupt" or the field of the enum, {SVD name: PAC name})
+RENAMED = [
+    # Has only one, without a number. The other chips have a CRYPTO0, and some of them also a CRYPTO1
+    ("efm32pg1b", r"interrupt|LDMA\.CH\d_REQSEL\.SOURCESEL", {"CRYPTO": "CRYPTO0"}),
+]
+
 ACCESS = {"read-only": "Read", "write-only": "Write", "read-write": "ReadWrite"}
 
 
@@ -80,6 +86,14 @@ def normalized(name):
     return name.replace("_", "").lower()
 
 
+def renamed(chip, where, name):
+    """The name which something of the SVD file has in the PAC."""
+    for renamed_chip, pattern, names in RENAMED:
+        if chip == renamed_chip and re.fullmatch(pattern, where):
+            name = names.get(name, name)
+    return name
+
+
 def check_svd(chip, ir):
     svd = ET.parse(ROOT / "svd" / f"{chip}.svd").getroot()
     problems = []
@@ -91,7 +105,9 @@ def check_svd(chip, ir):
         problems.append("derivedFrom isn't supported by this script")
 
     interrupts = {(i["name"], i["value"]) for i in ir.device["interrupts"]}
-    svd_interrupts = {(i.findtext("name"), int(i.findtext("value"), 0)) for i in svd.iter("interrupt")}
+    svd_interrupts = {
+        (renamed(chip, "interrupt", i.findtext("name")), int(i.findtext("value"), 0)) for i in svd.iter("interrupt")
+    }
     problems += [f"interrupt {name} = {value}: only on one side" for name, value in interrupts ^ svd_interrupts]
     handlers = set(re.findall(r"PROVIDE\((\w+) = ", (ROOT / f"device-{chip}.x").read_text()))
     problems += [f"interrupt {name}: device-{chip}.x isn't up to date" for name in handlers ^ {i[0] for i in interrupts}]
@@ -139,7 +155,7 @@ def check_svd(chip, ir):
                     continue
 
                 values = {
-                    int(value.findtext("value"), 0): normalized(value.findtext("name"))
+                    int(value.findtext("value"), 0): normalized(renamed(chip, field_name, value.findtext("name")))
                     for value in svd_field.iter("enumeratedValue")
                     if value.findtext("value")
                 }

@@ -146,20 +146,15 @@ transforms:
     fieldsets: cmu::regs::Hfperclken1
     from: vdac\d+
     to: vdac
-  # Same name as on the EFM32PG1B
-  - !RenameFields
-      fieldset: cmu::regs::Hfbusclken0
-      from: crypto0
-      to: crypto
+  - !MakeFieldArray
+    fieldsets: cmu::regs::Hfbusclken0
+    from: crypto\d+
+    to: crypto
 
   # ===========================================================================
   # CRYPTO
   # ===========================================================================
 
-  # There is only one, which is called CRYPTO on the EFM32PG1B
-  - !RenamePeripherals
-      from: CRYPTO0
-      to: CRYPTO
   # CRYPTO0 + ... + CRYPTOn -> crypto::Crypto
   - !MergeBlocks
       from: crypto\d+::Crypto\d+
