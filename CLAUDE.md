@@ -33,7 +33,6 @@ same reason, never build this crate with `--all-features`. The target is `thumbv
 |---|---|
 | `rt` (default) | Interrupt vector table, `device.x` for the linker, and the `interrupt` attribute, through `cortex-m-rt` |
 | `defmt` | `defmt::Format` for the register and enum types |
-| `critical-section` (default), `atomics` | Only add the dependency: the generated code doesn't use them |
 
 ### Example
 

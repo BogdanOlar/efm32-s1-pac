@@ -17,6 +17,8 @@
   have 16 bit counter fields, and IDAC, VDAC, QSPI and TRNG are now `IDAC0`, `VDAC0`, `QSPI0` and `TRNG0`.
 * **Breaking:** the UARTs of the EFM32GG11 have the types of the USARTs, `usart::Usart`, and the `uart` module is gone. The
   WTIMERs use the types of the TIMERs, except for the registers with counter values, which are 32 bits wide.
+* **Breaking:** removed the features `critical-section` and `atomics`, and their dependencies. The generated code didn't use
+  them.
 * `update.sh` checks that the transforms don't lose anything of the SVD files, and writes the differences between the chips
   to `svd/differences.txt`.
 

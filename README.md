@@ -13,8 +13,8 @@ This crate is under development, and not published on crates.io yet. Its main us
 | `efm32pg1b`   | [EFM32PG1B Pearl Gecko](https://www.silabs.com/mcu/32-bit/efm32-pearl-gecko) | Cortex-M4 |
 | `efm32gg11`   | [EFM32GG11 Giant Gecko](https://www.silabs.com/mcu/32-bit/efm32-giant-gecko)   | Cortex-M4 |
 
-Enable exactly one chip feature. The default feature set is `critical-section`, `rt`, and `efm32pg1b`, so use
-`default-features = false` for any other chip. Both chips have the same names for the peripherals they share, and
+Enable exactly one chip feature. The default feature set is `rt` and `efm32pg1b`, so use `default-features = false` for any
+other chip. Both chips have the same names for the peripherals they share, and
 [svd/differences.txt](svd/differences.txt) lists where they are different.
 
 ## Usage
@@ -30,8 +30,6 @@ Optional features:
 
 - `rt` — interrupt vector table via `cortex-m-rt` (enabled by default)
 - `defmt` — `defmt::Format` impls for all registers and enums
-- `critical-section` (enabled by default) and `atomics` — only add the `critical-section` and `portable-atomic`
-  dependencies, the generated code doesn't use them
 
 [CLAUDE.md](CLAUDE.md) has an example, the pitfalls, and more about working on this crate.
 

@@ -11,21 +11,18 @@ license = "MIT/Apache-2.0"
 repository = "https://github.com/BogdanOlar/efm32-pac"
 
 [dependencies]
-critical-section = { version = "1.2", optional = true }
 cortex-m = "0.7.9"
 cortex-m-rt = { version = "0.7.6", optional = true }
 defmt = { version = "1.2", optional = true }
-portable-atomic = { version = "1.15", default-features = false, optional = true }
 
 [package.metadata.docs.rs]
-features = ['critical-section', 'rt', 'efm32pg1b']
+features = ['rt', 'efm32pg1b']
 default-target = "thumbv7m-none-eabi"
 targets = []
 
 [features]
-default = ["critical-section", "rt", "efm32pg1b"]
+default = ["rt", "efm32pg1b"]
 efm32pg1b = []
 efm32gg11 = []
 rt = ["cortex-m-rt/device"]
 defmt = ["dep:defmt"]
-atomics = ["dep:portable-atomic"]
