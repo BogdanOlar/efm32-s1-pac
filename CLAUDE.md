@@ -140,10 +140,10 @@ cargo install form
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32pg1b
 cargo check --target thumbv7em-none-eabihf --no-default-features --features rt,defmt,efm32gg11
 
-# Check the HAL, with both repositories next to each other. It uses a commit of this crate from GitHub, so without the patch
-# it wouldn't see local changes. The output must have a line with the local path of `efm32-s1-pac`
+# Check the HAL, with both repositories next to each other. It uses this crate from crates.io, so without the patch it
+# wouldn't see local changes. The output must have a line with the local path of `efm32-s1-pac`
 cd ../efm32-s1-hal
-P='patch."https://github.com/BogdanOlar/efm32-s1-pac".efm32-s1-pac.path="../efm32-s1-pac"'
+P='patch.crates-io.efm32-s1-pac.path="../efm32-s1-pac"'
 cargo check --config "$P" --features efm32pg1b,defmt,qfn48
 cargo check --config "$P" --features efm32-s1-pac/efm32gg11,defmt    # fails: the HAL doesn't support this chip yet
 ```
