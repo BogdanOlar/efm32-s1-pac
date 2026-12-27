@@ -141,6 +141,7 @@ Some peripherals which PG1B doesn't have share the types of others, so that one 
 | `src/<chip>/`, `src/common.rs` | **Generated: never edit by hand**, `update.sh` deletes or overwrites them |
 | `src/lib.rs`, `build.rs` | Hand written: chip selection, and `device.x` for the linker |
 | `device-<chip>.x` | Hand maintained list of default interrupt handlers |
+| `.github/` | The workflow which makes the releases on GitHub, and its script for the text |
 
 ### Commands
 
@@ -212,6 +213,18 @@ A release is a version on crates.io, and a tag `v<version>` on the same commit. 
 incompatible, so a breaking change needs a new minor version. Change the version in `Cargo.toml`, the dependency lines in
 `README.md` and in this file, and the title in `CHANGELOG.md`. A version on crates.io can't be changed or deleted, so check
 `cargo publish --dry-run` first. The files for generating the code aren't part of the package (`exclude` in `Cargo.toml`).
+
+The version change is the last commit before the release. Publish that commit, then push its tag:
+
+```sh
+cargo publish
+git tag -a v<version> -m "efm32-s1-pac <version>" -m "See CHANGELOG.md for the changes."
+git push origin main v<version>
+```
+
+The tag starts `.github/workflows/release.yml`, which makes the release on GitHub, with the section of the version in
+`CHANGELOG.md` as its text. It fails if the tag isn't the version in `Cargo.toml`. To see the text before, run
+`.github/release_notes.py v<version>`.
 
 The tag `hal-pre-embassy` is the last commit which works with the HAL from before its Embassy style peripherals (`5e7d222`).
 

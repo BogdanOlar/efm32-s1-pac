@@ -9,8 +9,8 @@ categories = ["embedded", "hardware-support", "no-std"]
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/BogdanOlar/efm32-s1-pac"
-# Only needed for generating the code
-exclude = ["/svd/*.svd", "/svd/*.yaml", "/svd/*.py", "/CMSIS-SVD.xsd", "/update.sh"]
+# Only needed for generating the code, and for the releases on GitHub
+exclude = ["/.github", "/svd/*.svd", "/svd/*.yaml", "/svd/*.py", "/CMSIS-SVD.xsd", "/update.sh"]
 
 [dependencies]
 cortex-m = "0.7.9"
