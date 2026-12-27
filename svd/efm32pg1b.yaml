@@ -221,13 +221,29 @@ transforms:
   # LDMA
   # ===========================================================================
 
-  # collapse the 8 flat CH0_*..CH7_* channel registers into a cluster.
+  # merge the CH0_*, CH1_*, ... fieldsets into Ch (identical layout)
+  - !MergeFieldsets
+      from: "ldma::regs::Ch(\\d+)(.+)"
+      to: "ldma::regs::Ch$2"
+      main: "ldma::regs::Ch.*"
+      check: NoCheck
+  # collapse the flat CH0_*, CH1_*, ... channel registers into a cluster
   - !MakeBlock
       blocks: "ldma::Ldma"
       from: "ch(\\d+)_(.+)"
       to_outer: "ch$1"
       to_inner: "$2"
       to_block: "ldma::Channel"
+  # Create a single ch register array
+  - !MakeRegisterArray
+      blocks: ldma::Ldma
+      from: ch\d+
+      to: ch
+  # merge the channel enums
+  - !MergeEnums
+      from: "ldma::vals::Ch(\\d+)(.+)"
+      to: "ldma::vals::Ch$2"
+      check: Names
   # 'loop' is a Rust keyword — rename to 'loop_'
   - !RenameRegisters
       block: "ldma::Channel"

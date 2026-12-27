@@ -15,22 +15,22 @@ impl Channel {
     }
     #[doc = "Channel Peripheral Request Select Register."]
     #[inline(always)]
-    pub const fn reqsel(self) -> crate::common::Reg<regs::Ch7Reqsel, crate::common::RW> {
+    pub const fn reqsel(self) -> crate::common::Reg<regs::ChReqsel, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Channel Configuration Register."]
     #[inline(always)]
-    pub const fn cfg(self) -> crate::common::Reg<regs::Ch7Cfg, crate::common::RW> {
+    pub const fn cfg(self) -> crate::common::Reg<regs::ChCfg, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Channel Loop Counter Register."]
     #[inline(always)]
-    pub const fn loop_(self) -> crate::common::Reg<regs::Ch7Loop, crate::common::RW> {
+    pub const fn loop_(self) -> crate::common::Reg<regs::ChLoop, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Channel Descriptor Control Word Register."]
     #[inline(always)]
-    pub const fn ctrl(self) -> crate::common::Reg<regs::Ch7Ctrl, crate::common::RW> {
+    pub const fn ctrl(self) -> crate::common::Reg<regs::ChCtrl, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Channel Descriptor Source Data Address Register."]
@@ -45,7 +45,7 @@ impl Channel {
     }
     #[doc = "Channel Descriptor Link Structure Address Register."]
     #[inline(always)]
-    pub const fn link(self) -> crate::common::Reg<regs::Ch7Link, crate::common::RW> {
+    pub const fn link(self) -> crate::common::Reg<regs::ChLink, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
 }
@@ -146,36 +146,9 @@ impl Ldma {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
     }
     #[inline(always)]
-    pub const fn ch0(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch1(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0xb0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch2(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0xe0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch3(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch4(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch5(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x0170usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch6(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x01a0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn ch7(self) -> Channel {
-        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x01d0usize) as _) }
+    pub const fn ch(self, n: usize) -> Channel {
+        assert!(n < 8usize);
+        unsafe { Channel::from_ptr(self.ptr.wrapping_add(0x80usize + n * 48usize) as _) }
     }
 }
 pub mod regs;
