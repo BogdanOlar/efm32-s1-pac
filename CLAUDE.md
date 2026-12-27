@@ -29,7 +29,7 @@ Enable exactly one chip feature. There is no default chip, and without one, or w
 
 ```toml
 [dependencies]
-efm32-s1-pac = { version = "0.3", features = ["efm32gg11"] }
+efm32-s1-pac = { version = "0.4", features = ["efm32gg11"] }
 ```
 
 A library shouldn't choose the chip, but forward its own chip features to the ones of the PAC. Cargo combines the features of

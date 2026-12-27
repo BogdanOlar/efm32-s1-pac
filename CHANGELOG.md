@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## v0.4.0 - 2026-12-28
 
 * **Breaking:** there is no default chip anymore. `efm32pg1b` was a default feature, so code for this chip has to enable it
   now, with `features = ["efm32pg1b"]`. The other chips don't need `default-features = false` anymore, but nothing changes for

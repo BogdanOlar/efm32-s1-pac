@@ -53,7 +53,7 @@ Enable exactly one chip feature, there is no default. The chips have the same na
 
 ```toml
 [dependencies.efm32-s1-pac]
-version = "0.3"
+version = "0.4"
 features = ["efm32gg11"]   # pick your chip
 ```
 
@@ -69,7 +69,7 @@ The documentation on docs.rs shows the EFM32PG1B. For another chip, build it wit
 
 ## Versions
 
-[CHANGELOG.md](CHANGELOG.md) lists the changes. Before version 1.0, a new minor version (such as 0.3) can break code which
+[CHANGELOG.md](CHANGELOG.md) lists the changes. Before version 1.0, a new minor version (such as 0.4) can break code which
 uses the crate.
 
 `efm32-s1-hal` selects the version it needs by itself. Only older versions, from when it was called `efm32-hal`, expect
